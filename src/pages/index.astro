@@ -373,7 +373,7 @@ const certifications = [
       if (!root) return;
       root.scrollTop = 0;
       window.cancelAnimationFrame(animation);
-      root.style.setProperty('scroll-behavior', 'auto', 'important');
+      if (root instanceof HTMLElement) root.style.setProperty('scroll-behavior', 'auto', 'important');
       doc.documentElement.style.setProperty('scroll-behavior', 'auto', 'important');
       const start = performance.now() + 150;
       let previous = start;
@@ -384,7 +384,7 @@ const certifications = [
         const elapsed = Math.max(0, Math.min(40, now - previous));
         previous = Math.max(start, now);
         position = Math.min(max, position + elapsed * 0.16);
-        root.scrollTo({ top: position, behavior: "instant" });
+        root.scrollTop = position;
         if (position < max || now < start) animation = window.requestAnimationFrame(tick);
       };
       animation = window.requestAnimationFrame(tick);
