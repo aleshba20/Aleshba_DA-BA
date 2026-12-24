@@ -312,3 +312,8 @@ em{font-family:var(--serif);font-weight:400}
   @view-transition { navigation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+
+/* Page scroll indicator — the transform follows the actual document position. */
+.scroll-progress { position: absolute; inset: 0 0 auto; height: 3px; overflow: hidden; pointer-events: none; z-index: 2; }
+.scroll-progress > span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #bd2637, #ff9aa3); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left center; }
+.embedded-preview .scroll-progress { display: none; }

@@ -29,6 +29,7 @@ const nav = [
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="header">
+      <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
       <div class="shell header-inner">
         <a class="identity" href={home}><span>AR</span>Aleshba Riaz Ali</a>
         <nav class="nav" id="navigation" aria-label="Main navigation">
@@ -60,6 +61,32 @@ const nav = [
             button.focus();
           }
         });
+      }
+
+      // Reflect current scroll position in both directions, including changes
+      // to document height from filters, fonts and responsive layouts.
+      const progressLine = document.querySelector<HTMLElement>('[data-scroll-progress]');
+      if (progressLine && window.self === window.top) {
+        let progressPending = false;
+        const updateProgress = () => {
+          progressPending = false;
+          const root = document.scrollingElement || document.documentElement;
+          const maxScroll = root.scrollHeight - root.clientHeight;
+          const progress = maxScroll > 0 ? Math.max(0, Math.min(1, root.scrollTop / maxScroll)) : 0;
+          progressLine.style.setProperty('--scroll-progress', String(progress));
+        };
+        const scheduleProgress = () => {
+          if (!progressPending) {
+            progressPending = true;
+            window.requestAnimationFrame(updateProgress);
+          }
+        };
+        updateProgress();
+        window.addEventListener('scroll', scheduleProgress, { passive: true });
+        window.addEventListener('resize', scheduleProgress);
+        window.addEventListener('pageshow', scheduleProgress);
+        document.addEventListener('portfolio:filter', scheduleProgress);
+        if ('ResizeObserver' in window) new ResizeObserver(scheduleProgress).observe(document.body);
       }
 
       // Keep navigation synchronized with the visible homepage section without
