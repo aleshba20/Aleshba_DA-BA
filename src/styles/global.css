@@ -139,3 +139,13 @@ em{font-family:var(--serif);font-weight:400}
   }
 }
 }
+
+/* Education and professional updates */
+.milestone-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.milestone p:not(.eyebrow):not(.company){color:var(--muted);margin:8px 0 12px}
+.milestone-update{grid-column:1/-1}
+.milestone-update .tags{margin-top:14px}
+@media(max-width:640px){.milestone-grid{grid-template-columns:1fr}.milestone-update{grid-column:auto}}
+@media(min-width:861px) and (max-width:1050px){.header-contact{display:none}.nav a{padding-inline:9px}}
+
+@media(min-width:641px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
