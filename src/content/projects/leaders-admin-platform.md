@@ -2,7 +2,7 @@
 title: Leaders Training Centre Admin Platform
 summary: A role-based admin dashboard for managing website content and reducing manual publishing work.
 tags: [Business Analysis, REST APIs, UAT]
-order: 3
+order: 4
 image: images/leaders-admin-platform.webp
 ---
 
