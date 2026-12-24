@@ -1,5 +1,6 @@
 import Chart from 'chart.js/auto';
 import { type ChartConfiguration } from 'chart.js';
+import { createOverview } from './overview';
 import { aggregate, cloneDataset, columnKind, csvText, dropMissing, fillMissing, LIMITS, profile, quoteSql, removeDuplicates, renameColumn, sampleDataset, trimText, type Dataset, type Cell } from './data';
 
 type Sheet = { label: string; dataset: Dataset };
@@ -21,6 +22,8 @@ export function initializeStudio() {
   let importWorker: Worker | null = null, importTimer = 0, sqlWorker: Worker | null = null, sqlTimer = 0;
   let queryResult: Result | null = null, chartResult: Result | null = null, chart: Chart | null = null;
   let stats = profile(dataset);
+  let overviewCharts: Chart[] = [];
+  const advanced = el<HTMLDetailsElement>('advanced');
 
   function table(id: string, columns: string[], rows: (Cell | HTMLElement)[][]) {
     const host = el(id); host.replaceChildren();
@@ -73,11 +76,56 @@ export function initializeStudio() {
     stopQuery(); queryResult = null; button('export-query').disabled = true;
     el('query-table').replaceChildren(); status('sql-status', 'Run a query to view the current dataset.');
   }
+  function renderOverview() {
+    const overview = createOverview(dataset, stats);
+    overviewCharts.forEach(c => c.destroy()); overviewCharts = [];
+    el('overview-metrics').replaceChildren(...overview.metrics.map(metric => {
+      const card = document.createElement('div'); card.className = 'studio-overview-metric';
+      const label = document.createElement('span'), value = document.createElement('strong'), detail = document.createElement('small');
+      label.textContent = metric.label; value.textContent = metric.value; detail.textContent = metric.detail;
+      card.append(label, value, detail); return card;
+    }));
+    for (let i = 0; i < 2; i++) {
+      const host = el('auto-chart-' + i), item = overview.charts[i];
+      host.hidden = !item;
+      if (!item) continue;
+      host.querySelector('h3')!.textContent = item.title; host.querySelector('p')!.textContent = item.note;
+      const canvas = host.querySelector('canvas')!;
+      canvas.setAttribute('aria-label', item.title);
+      const tableHost = host.querySelector<HTMLElement>('.studio-table-scroll')!;
+      tableHost.id = 'studio-auto-data-' + i;
+      table('auto-data-' + i, ['Group', item.measure], item.labels.map((label, j) => [label, num(item.values[j])]));
+      const horizontal = item.type === 'bar';
+      const isCompleteness = item.measure === 'Completeness (%)';
+      const config: ChartConfiguration = {
+        type: item.type, data: { labels: item.labels, datasets: [{
+          label: item.measure, data: item.values,
+          backgroundColor: horizontal ? '#e78296c9' : '#ff879820',
+          borderColor:'#ff93a5', borderWidth: horizontal ? 1 : 2, borderRadius: 4,
+          fill: !horizontal, tension: .2, pointRadius: 3
+        }] },
+        options: { indexAxis: horizontal ? 'y' : 'x', responsive: true, maintainAspectRatio: false, animation: false,
+          plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => item.measure + ': ' + num(horizontal ? ctx.parsed.x : ctx.parsed.y) } } },
+          scales: {
+            x: { beginAtZero: horizontal, ...(isCompleteness ? {max:100} : {}), ticks: { color:'#bcb6c0', maxTicksLimit: horizontal ? 6 : 8 }, grid: { color:'#ffffff0c' } },
+            y: { ticks: { color:'#bcb6c0', maxTicksLimit: 8, callback: function(value) { const text = horizontal ? this.getLabelForValue(Number(value)) : num(Number(value)); return text.length > 24 ? text.slice(0,23) + '…' : text; } }, grid:{ color:'#ffffff0c' } }
+          }
+        }
+      };
+      overviewCharts.push(new Chart(canvas, config));
+    }
+    el('overview-charts').hidden = !overview.charts.length;
+    el('findings').replaceChildren(...overview.findings.map(finding => {
+      const li = document.createElement('li'), title = document.createElement('strong'), detail = document.createElement('p');
+      title.textContent = finding.title; detail.textContent = finding.detail; li.append(title,detail); return li;
+    }));
+  }
   function renderDataset(fresh = false) {
     stats = profile(dataset);
+    renderOverview();
     el('source').textContent = dataset.sample ? 'SAMPLE DATASET · SYNTHETIC' : 'IMPORTED DATASET';
     el('name').textContent = dataset.name;
-    el('shape').textContent = fmt.format(dataset.rows.length * dataset.columns.length) + ' cells · ' + (history.length ? 'Working copy modified' : 'Original dataset');
+    el('shape').textContent = dataset.sample ? 'Explore a fictional retail business' + (history.length ? ' · Edited data' : '') : (history.length ? 'Updated working copy' : 'Your uploaded file');
     [['rows', dataset.rows.length], ['cols', dataset.columns.length], ['missing', stats.missing], ['duplicates', stats.duplicates]].forEach(([id, value]) => el(String(id)).textContent = fmt.format(Number(value)));
     table('profile-table', ['Column', 'Type', 'Unique', 'Missing', 'Completeness', 'Min', 'Max', 'Mean'], stats.columns.map(c => {
       const completeness = dataset.rows.length ? 100 * (1 - c.missing / dataset.rows.length) : 0;
@@ -103,9 +151,10 @@ export function initializeStudio() {
       return b;
     }));
     renderHistory(); chartControls(fresh); invalidateQuery();
-    if (tab === 'chart') renderChart();
+    if (tab === 'chart' && advanced.open) renderChart();
   }
   function load(next: Dataset) {
+    advanced.open = false;
     dataset = cloneDataset(next); original = cloneDataset(next); undo = []; history = []; page = 0;
     status('clean-status', 'No changes applied.'); renderDataset(true);
   }
@@ -225,6 +274,7 @@ export function initializeStudio() {
     document.querySelectorAll<HTMLElement>('[data-studio-panel]').forEach(p => { p.hidden = p.dataset.studioPanel !== next; });
     if (next === 'chart') { chartControls(); renderChart(); }
   }
+  advanced.addEventListener('toggle', () => { if (advanced.open && tab === 'chart') renderChart(); });
   tabs.forEach((b, i) => {
     b.addEventListener('click', () => activate(b.dataset.studioTab!));
     b.addEventListener('keydown', e => {
@@ -237,7 +287,7 @@ export function initializeStudio() {
   el('drop').addEventListener('dragover', e => { e.preventDefault(); el('drop').classList.add('dragging'); });
   el('drop').addEventListener('dragleave', e => { if (!el('drop').contains(e.relatedTarget as Node)) el('drop').classList.remove('dragging'); });
   el('drop').addEventListener('drop', e => { e.preventDefault(); el('drop').classList.remove('dragging'); const file = e.dataTransfer?.files[0]; if (file) importFile(file); });
-  on('sample', () => { stopImport(); setSheets([]); load(sampleDataset()); status('message', 'Synthetic sample loaded with two missing cells and one duplicate row.', 'success'); });
+  on('sample', () => { stopImport(); setSheets([]); load(sampleDataset()); status('message', 'Sample report ready. Upload your own file to see new insights.', 'success'); });
   change('sheet', () => { const sheet = sheets[Number(select('sheet').value)]; if (sheet) { load(sheet.dataset); status('message', 'Loaded worksheet: ' + sheet.label + '. Previous working-copy changes cleared.', 'success'); } });
   on('prev', () => { if (page) { page--; preview(); } }); on('next', () => { page++; preview(); });
   on('dedupe', () => clean(() => removeDuplicates(dataset), 'Removed duplicate rows'));
@@ -263,5 +313,5 @@ export function initializeStudio() {
   on('export-chart', () => { if (chartResult) downloadCSV(chartResult, fileBase() + '-chart.csv'); });
   on('download-chart', () => { if (chart) el<HTMLCanvasElement>('chart').toBlob(blob => { if (blob) download(blob, fileBase() + '-chart.png'); }, 'image/png'); });
   window.addEventListener('pagehide', () => { stopImport(); stopQuery(); });
-  setSheets([]); renderDataset(true); status('message', 'Synthetic sample loaded with two missing cells and one duplicate row.', 'success');
+  setSheets([]); renderDataset(true); status('message', 'Sample report ready. Upload your own file to see new insights.', 'success');
 }

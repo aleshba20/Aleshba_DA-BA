@@ -9,23 +9,23 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <div>
         <a class="studio-back" href={base}>← Back to portfolio</a>
         <h1>Data <em>Studio.</em></h1>
-        <p>Bring a dataset. Explore its quality, query it with SQL and turn it into insights.</p>
+        <p>Upload a spreadsheet and instantly see the story behind your data.</p>
       </div>
-      <div class="studio-private"><span aria-hidden="true"></span> Local processing <small>Your files stay in this browser session.</small></div>
+      <div class="studio-private"><span aria-hidden="true"></span> Private by design <small>Files are never uploaded to a server.</small></div>
     </header>
     <noscript><p class="studio-notice">Enable JavaScript to use Data Studio. Your browser processes data locally.</p></noscript>
     <section class="studio-import studio-card" aria-labelledby="import-heading" id="studio-drop">
       <div class="studio-import-copy">
         <div class="studio-upload-icon" aria-hidden="true">↑</div>
         <div>
-          <h2 id="import-heading">Import a dataset</h2>
-          <p>Drag and drop CSV or XLSX · First row is the header · Up to 10 MB, 20,000 rows and 100 columns (500,000 cells).</p>
+          <h2 id="import-heading">Explore your data</h2>
+          <p>Choose or drop a CSV or Excel file (up to 10 MB).</p>
         </div>
       </div>
       <div class="studio-actions">
         <input type="file" id="studio-file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
-        <button type="button" id="studio-choose" class="studio-button accent">Choose file <span aria-hidden="true">↑</span></button>
-        <button type="button" id="studio-sample" class="studio-button">Load sample data</button>
+        <button type="button" id="studio-choose" class="studio-button accent">Upload your data <span aria-hidden="true">↑</span></button>
+        <button type="button" id="studio-sample" class="studio-button">Try sample data</button>
       </div>
       <div class="studio-sheet" id="studio-sheet-wrap" hidden>
         <label for="studio-sheet">Worksheet</label>
@@ -41,16 +41,32 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <h2 id="studio-name">Sample retail dataset</h2>
           <p id="studio-shape" class="studio-muted"></p>
         </div>
-        <button type="button" class="studio-button" id="studio-export">Export current CSV <span aria-hidden="true">↓</span></button>
+        <button type="button" class="studio-button" id="studio-export">Download data <span aria-hidden="true">↓</span></button>
       </div>
+      <div class="studio-overview-metrics" id="studio-overview-metrics" aria-label="Key numbers"></div>
+      <div class="studio-overview-charts" id="studio-overview-charts">
+        <article class="studio-overview-chart studio-card" id="studio-auto-chart-0" hidden>
+          <h3></h3><p></p><div class="studio-insight-canvas"><canvas role="img"></canvas></div>
+          <details class="studio-chart-data"><summary>View chart data</summary><div class="studio-table-scroll"></div></details>
+        </article>
+        <article class="studio-overview-chart studio-card" id="studio-auto-chart-1" hidden>
+          <h3></h3><p></p><div class="studio-insight-canvas"><canvas role="img"></canvas></div>
+          <details class="studio-chart-data"><summary>View chart data</summary><div class="studio-table-scroll"></div></details>
+        </article>
+      </div>
+      <section class="studio-findings studio-card" aria-labelledby="studio-findings-heading">
+        <div class="studio-findings-head"><h2 id="studio-findings-heading">What the data tells us</h2><span>Automatically calculated</span></div>
+        <ul id="studio-findings"></ul>
+      </section>
+    </section>
+    <details class="studio-advanced" id="studio-advanced">
+      <summary><span><strong>Advanced Analytics</strong><small>Explore the raw data, clean records, run SQL or create your own charts.</small></span><span class="studio-chevron" aria-hidden="true"></span></summary>
       <div class="studio-metrics" aria-label="Data quality metrics">
         <div class="studio-metric"><span>Rows</span><strong id="studio-rows">—</strong></div>
         <div class="studio-metric"><span>Columns</span><strong id="studio-cols">—</strong></div>
         <div class="studio-metric"><span>Missing cells</span><strong id="studio-missing">—</strong></div>
         <div class="studio-metric"><span>Duplicate rows</span><strong id="studio-duplicates">—</strong></div>
       </div>
-    </section>
-
     <div class="studio-workspace studio-card">
       <div class="studio-tabs" role="tablist" aria-label="Data Studio modules">
         <button type="button" id="studio-tab-profile" role="tab" aria-controls="studio-panel-profile" aria-selected="true" data-studio-tab="profile">Data Profile</button>
@@ -111,7 +127,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
         <div class="studio-table-scroll" id="studio-chart-table" tabindex="0" aria-label="Chart data"></div>
       </section>
     </div>
-    <p class="studio-footnote">Session-only workspace. The app does not save imported data; refreshing clears the workspace. CSV exports escape text that could be interpreted as spreadsheet formulas. The sample dataset is synthetic and is provided for demonstration.</p>
+    </details>
+    <p class="studio-footnote">Results describe the current dataset; no records are removed automatically. The sample is synthetic. Your data stays in this browser and refreshing resets the workspace.</p>
   </div>
 </Site>
 <script>
