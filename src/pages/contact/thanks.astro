@@ -2,15 +2,15 @@
 import Site from '../../layouts/Site.astro';
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
-<Site title="Message submitted | Aleshba Riaz Ali" description="Thank you for contacting Aleshba Riaz Ali.">
+<Site title="Contact | Aleshba Riaz Ali" description="Contact Aleshba Riaz Ali.">
   <section class="contact-page grid-backdrop">
     <div class="shell contact-thanks">
       <p class="eyebrow">Contact</p>
-      <h1>Thank <em>you.</em></h1>
-      <p>Your message was submitted. If needed, you can also reach me directly at <a href="mailto:aleshba.riaz@gmail.com">aleshba.riaz@gmail.com</a>.</p>
+      <h1>Let’s <em>talk.</em></h1>
+      <p>You can reach me directly at <a href="mailto:aleshba20@gmail.com">aleshba20@gmail.com</a>.</p>
       <div class="actions">
         <a class="button primary" href={home}>Back to portfolio</a>
-        <a class="button" href={home + 'contact/'}>Send another message</a>
+        <a class="button" href={home + 'contact/'}>Contact page</a>
       </div>
     </div>
   </section>
