@@ -341,7 +341,7 @@ const certifications = [
   function positionPreview(link: HTMLAnchorElement) {
     if (!preview) return;
     const rect = link.getBoundingClientRect();
-    const width = Math.min(540, window.innerWidth - 32);
+    const width = Math.min(640, window.innerWidth - 32);
     const height = Math.min(480, window.innerHeight - 32);
     const left = rect.right + width + 16 <= window.innerWidth ? rect.right + 12 : rect.left - width - 12 >= 16 ? rect.left - width - 12 : Math.max(16, Math.min(rect.left + 24, window.innerWidth - width - 16));
     preview.style.left = left + 'px';
@@ -372,11 +372,11 @@ const certifications = [
       if (!root) return;
       root.scrollTop = 0;
       window.cancelAnimationFrame(animation);
-      const start = performance.now() + 400;
+      const start = performance.now() + 200;
       const tick = (now: number) => {
         if (!active || preview.hidden || !motion.matches) return;
         const max = Math.max(0, root.scrollHeight - root.clientHeight);
-        root.scrollTop = Math.min(max, Math.max(0, now - start) * 0.13);
+        root.scrollTop = Math.min(max, Math.max(0, now - start) * 0.28);
         if (root.scrollTop < max || now < start) animation = window.requestAnimationFrame(tick);
       };
       animation = window.requestAnimationFrame(tick);
@@ -389,7 +389,7 @@ const certifications = [
 </script>
 <style>
   .case-preview[hidden] { display: none; }
-  .case-preview { position: fixed; z-index: 1000; width: min(540px, calc(100vw - 32px)); height: min(480px, calc(100vh - 32px)); background: #101012; border: 1px solid #66505a; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 60px #000a; pointer-events: none; }
+  .case-preview { position: fixed; z-index: 1000; width: min(640px, calc(100vw - 32px)); height: min(480px, calc(100vh - 32px)); background: #101012; border: 1px solid #66505a; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 60px #000a; pointer-events: none; }
   .case-preview-label { height: 38px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; letter-spacing: .12em; color: #ed98a8; }
   .case-preview-window { height: calc(100% - 38px); overflow: hidden; }
   .case-preview iframe { display: block; border: 0; width: 100%; height: 100%; background: #101012; pointer-events: none; }
