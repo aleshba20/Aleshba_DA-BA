@@ -2,9 +2,22 @@
 import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
+import FeaturedCaseStudy from '../components/FeaturedCaseStudy.astro';
+import ProjectGallery from '../components/ProjectGallery.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featuredProject = projects.find(project => project.id === 'apple-financial-analytics');
+const otherProjects = projects.filter(project => project.id !== featuredProject?.id);
+const gallerySlides = projects.flatMap(({id, data}) => data.image ? [{
+  image: data.image, alt: data.imageAlt || data.title, title: data.title, href: base + 'projects/' + id + '/',
+}] : []);
+const contributions = [
+  { title: 'Data Analytics', summary: 'Prepared and analysed historical financial data, built SQL queries and visualised trends in an interactive dashboard.', skills: ['Python', 'SQL', 'Data Visualisation'], evidence: 'Apple Financial Analytics', link: 'apple-financial-analytics' },
+  { title: 'Business Analysis', summary: 'Identified training demand, structured course information and translated prospective student needs into an improved enquiry experience.', skills: ['Requirements Analysis', 'Process Analysis', 'Content Strategy'], evidence: 'Leaders Training Centre', link: 'leaders-training-centre-website' },
+  { title: 'Software Engineering', summary: 'Developed responsive web applications, implemented relational data storage and REST APIs, and independently built institutional websites.', skills: ['React', 'FastAPI', 'Web Development'], evidence: 'Leaders Education Centre', link: 'leaders-education-centre' },
+  { title: 'Applied AI', summary: 'Evaluated predictive models against a baseline and developed computer vision solutions for detection and tracking.', skills: ['Machine Learning', 'Computer Vision', 'Model Evaluation'], evidence: 'Apple forecast evaluation', link: 'apple-financial-analytics' },
+];
 const skillStrip = [
   'Data Analytics', 'Business Analysis', 'Business Intelligence', 'Power BI', 'SQL', 'Python', 'Advanced Excel', 'Data Visualisation', 'Data Modelling', 'KPI Reporting', 'Machine Learning', 'Computer Vision', 'React', 'FastAPI',
 ];
@@ -15,7 +28,17 @@ const experience = [
     company: 'Leaders Training Centre',
     employment: 'Full-time · Doha, Qatar',
     detail: 'Played a foundational role in establishing and developing the IT department. Identified market demand, developed curricula and expanded training across data analytics, Microsoft Office, Python and web development. Independently designed and developed two institutional websites for Leaders Training Centre and Leaders Education Centre, alongside content strategy and technical SEO.',
-    metrics: [{ value: '2', label: 'Institutional websites' }],
+    metrics: [{ value: '5+', label: 'Technical disciplines' }, { value: '2', label: 'Institutional websites' }],
+    skills: ['Data Analytics', 'Python', 'Web Development', 'Technical SEO'],
+  },
+  {
+    date: 'Project-based',
+    role: 'Applied AI Developer',
+    company: 'Freelance · Computer Vision',
+    employment: 'Remote · Client project',
+    detail: 'Developed a real-time computer vision system for kitchen operations, using object detection and tracking to monitor cooking stages and generate operational alerts.',
+    metrics: [{ value: '1,000+', label: 'Dataset images' }],
+    skills: ['Python', 'YOLO', 'OpenCV', 'Object Tracking'],
   },
   {
     date: 'Oct 2023 – Jan 2024',
@@ -24,6 +47,7 @@ const experience = [
     employment: 'Internship · Doha, Qatar · On-site',
     detail: 'Maintained and audited relational student and academic databases using SQL and Advanced Excel; optimised SQL queries, validated assessment records and built summary tracking sheets for student performance and course completion.',
     metrics: [],
+    skills: ['SQL', 'Advanced Excel', 'Data Quality'],
   },
   {
     date: 'Nov 2022 – Dec 2022',
@@ -32,6 +56,7 @@ const experience = [
     employment: 'Part-time · Doha, Qatar · On-site',
     detail: 'Reconciled and audited passenger records with Advanced Excel and airport management systems. Validated shift logs and crew schedules during peak flight periods and collaborated with terminal operations teams to resolve reporting bottlenecks.',
     metrics: [{ value: '1,000+', label: 'Daily passenger records' }, { value: '99.5%', label: 'Data accuracy' }, { value: '20%', label: 'Shorter shift handovers' }],
+    skills: ['Advanced Excel', 'Data Validation', 'Operational Reporting'],
   },
   {
     date: 'Oct 2020 – Apr 2021',
@@ -40,6 +65,7 @@ const experience = [
     employment: 'Part-time',
     detail: 'Analysed sales trends, customer behaviour and website traffic to inform marketing campaigns and product positioning. Audited product catalogue listings and built automated SQL and Excel KPI dashboards.',
     metrics: [{ value: '3,500+', label: 'Monthly transactions' }, { value: '1,500+', label: 'Listings audited' }, { value: '25%', label: 'Fewer discrepancies' }, { value: '3 hrs', label: 'Reporting time saved weekly' }],
+    skills: ['SQL', 'Excel', 'KPI Reporting'],
   },
 ];
 const certifications = [
@@ -142,8 +168,10 @@ const certifications = [
   </section>
   <section class="shell section" id="projects">
     <p class="eyebrow">Projects</p><h2>Selected <em>case studies.</em></h2>
-    <div class="project-grid">
-      {projects.map(({ id, data }) => (
+    {featuredProject && <FeaturedCaseStudy project={featuredProject} />}
+    {otherProjects.length > 0 && <h3 class="other-projects-heading">More case studies</h3>}
+    <div class="project-grid other-projects">
+      {otherProjects.map(({ id, data }) => (
         <article class:list={['project-card', { featured: data.featured }]}>
           <a class="card-link" href={base + 'projects/' + id + '/'} aria-label={'View case study: ' + data.title}>
             <ProjectVisual project={data} />
@@ -157,18 +185,33 @@ const certifications = [
         </article>
       ))}
     </div>
+    {gallerySlides.length > 0 && <div class="homepage-gallery"><ProjectGallery slides={gallerySlides} heading="Explore project screenshots" /></div>}
   </section>
   <aside id="case-preview" class="case-preview" hidden aria-hidden="true">
     <div class="case-preview-label">LIVE CASE STUDY PREVIEW <span>↗</span></div>
     <div class="case-preview-window"><iframe title="Case study preview" tabindex="-1" loading="lazy"></iframe></div>
   </aside>
+  <section class="shell section" id="contributions">
+    <h2>What I <em>deliver.</em></h2>
+    <div class="contribution-grid">
+      {contributions.map(({title, summary, skills, evidence, link}) => (
+        <article class="contribution-card">
+          <h3>{title}</h3>
+          <p>{summary}</p>
+          <div class="tags">{skills.map(skill => <span>{skill}</span>)}</div>
+          <a class="read-link" href={base + 'projects/' + link + '/'}>{evidence} <span aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </section>
   <section class="shell section" id="experience">
     <p class="eyebrow">Experience</p><h2>Where I’ve <em>worked.</em></h2>
-    <div class="timeline">{experience.map(({ date, role, company, employment, detail, metrics }) => (
+    <div class="timeline">{experience.map(({ date, role, company, employment, detail, metrics, skills }) => (
       <article>
         <div><p class="eyebrow">{date}</p><p class="experience-type">{employment}</p></div>
         <div>
           <h3>{role}</h3><p class="company">{company}</p><p>{detail}</p>
+          <div class="tags career-skills">{skills.map(skill => <span>{skill}</span>)}</div>
           {metrics.length > 0 && (
             <dl class="metrics experience-metrics">
               {metrics.map(({value, label}, i) => (
@@ -347,7 +390,7 @@ const certifications = [
     preview.style.left = left + 'px';
     preview.style.top = Math.max(16, Math.min(rect.top, window.innerHeight - height - 16)) + 'px';
   }
-  document.querySelectorAll<HTMLAnchorElement>('#projects .card-link').forEach(link => {
+  document.querySelectorAll<HTMLAnchorElement>('#projects .card-link, #projects [data-case-preview]').forEach(link => {
     link.addEventListener('pointerenter', () => {
       if (!motion.matches || window.innerWidth < 850 || !preview || !frame) return;
       hidePreview();
@@ -460,7 +503,7 @@ const certifications = [
 
 <script>
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
+    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #projects .homepage-gallery, #projects > .other-projects-heading, #projects > .featured-study, #contributions > h2, #contributions .contribution-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -483,5 +526,32 @@ const certifications = [
     .page-reveal.page-revealed { opacity: 1; translate: 0 0; }
     .project-card.page-reveal:nth-child(even), .certification-card.page-reveal:nth-child(even) { transition-delay: .12s; }
     .page-reveal:focus-within { opacity: 1; translate: 0 0; transition-delay: 0s; }
+  }
+</style>
+
+
+<style>
+  .other-projects-heading { font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 620; letter-spacing: -.03em; margin: 0 0 14px; }
+  .homepage-gallery { margin-top: 32px; padding: clamp(15px, 3vw, 28px); background: var(--panel); border: 1px solid var(--line); border-radius: 22px; }
+  .contribution-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  .contribution-card { display: flex; flex-direction: column; gap: 13px; align-items: start; background: linear-gradient(140deg,#1e171d,var(--panel) 72%); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px,3vw,30px); min-width: 0; }
+  .contribution-card h3 { color: #ff9aa3; font-size: clamp(1.25rem, 2.5vw, 1.65rem); font-weight: 620; letter-spacing: -.035em; }
+  .contribution-card p { color: var(--muted); }
+  .contribution-card .read-link { margin-top: auto; padding-top: 8px; }
+  .timeline { position: relative; margin-left: 6px; padding-left: 28px; }
+  .timeline article { position: relative; padding: 24px 0 28px; }
+  .timeline article::before { content: ''; position: absolute; top: 33px; left: -28px; height: 12px; width: 12px; border: 2px solid #ff9aa3; border-radius: 50%; background: #ff5260; box-shadow: 0 0 0 5px #ff526023; z-index: 1; }
+  .timeline article:not(:last-child)::after { content: ''; position: absolute; top: 45px; bottom: -33px; left: -23px; width: 2px; background: #ff7181; }
+  .career-skills { margin-top: 13px; }
+  @media (min-width: 950px) { .other-projects { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media (max-width: 640px) { .contribution-grid { grid-template-columns: 1fr; } .timeline { padding-left: 23px; } .timeline article::before { left: -23px; } .timeline article:not(:last-child)::after { left: -18px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .contribution-card { transition: border-color .2s ease, box-shadow .2s ease; }
+    .contribution-card.page-reveal { transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1), border-color .2s ease, box-shadow .2s ease; }
+    .contribution-card:hover { border-color: #a0505b; box-shadow: 0 8px 28px #bd26371a; }
+    .timeline article.page-reveal::before { background: #17171b; border-color: #62515a; box-shadow: none; transition: background .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .timeline article.page-reveal.page-revealed::before { background: #ff5260; border-color: #ff9aa3; box-shadow: 0 0 0 5px #ff526023; }
+    .timeline article.page-reveal:not(:last-child)::after { transform-origin: top; transform: scaleY(0); transition: transform .7s ease .18s; }
+    .timeline article.page-reveal.page-revealed:not(:last-child)::after { transform: scaleY(1); }
   }
 </style>

@@ -11,6 +11,7 @@ const projects = defineCollection({
     featured: z.boolean().default(false),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    gallery: z.array(z.object({ image: z.string(), alt: z.string(), title: z.string() })).default([]),
     metrics: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
     live: z.string().url().optional(),
     source: z.string().url().optional(),

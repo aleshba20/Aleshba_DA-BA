@@ -1,0 +1,145 @@
+---
+interface Props {
+  project: {
+    id: string;
+    data: { title: string; summary: string; tags: string[]; image?: string; imageAlt?: string; live?: string };
+  };
+}
+const { project } = Astro.props;
+const { data } = project;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const tabs = ['Overview', 'Architecture', 'Dashboard', 'Results'];
+const caseUrl = base + 'projects/' + project.id + '/';
+const steps = [
+  ['Historical data', '1,464 daily stock records'],
+  ['Python · Pandas', 'Clean data, returns and moving averages'],
+  ['MySQL', 'Relational storage and SQL window functions'],
+  ['FastAPI', 'REST API serving processed data'],
+  ['React · Recharts', 'Interactive financial dashboard'],
+];
+---
+<article class="featured-study" data-featured-study aria-labelledby="featured-title">
+  <header class="study-header">
+    <div>
+      <p class="eyebrow">Featured case study</p>
+      <h3 id="featured-title">{data.title}</h3>
+      <p class="study-summary">{data.summary}</p>
+      <div class="tags">{data.tags.map(tag => <span>{tag}</span>)}</div>
+    </div>
+    <a class="button primary study-case-link" data-case-preview href={caseUrl}>Full case study <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="study-tabs" data-study-tabs hidden aria-label="Explore featured case study" role="tablist">
+    {tabs.map((tab, index) => (
+      <button type="button" role="tab" id={'featured-tab-' + index} aria-controls={'featured-panel-' + index} aria-selected={index === 0} tabindex={index === 0 ? 0 : -1}>{tab}</button>
+    ))}
+  </div>
+  <div class="study-panels">
+    <section class="study-panel overview-panel" role="tabpanel" id="featured-panel-0" aria-labelledby="featured-tab-0" tabindex="0">
+      <div class="study-overview">
+        <div>
+          <h4>Business objective</h4>
+          <p>Analyse historical stock performance, compare price with recent trends and evaluate whether a machine learning model improves on a simple forecasting baseline.</p>
+          <dl class="study-metrics">
+            <div><dt>Daily records analysed</dt><dd>1,464</dd></div>
+            <div><dt>Trading-day moving averages</dt><dd>20 / 50</dd></div>
+          </dl>
+        </div>
+        {data.image && <figure class="study-screen"><img src={base + data.image} alt={data.imageAlt || data.title} loading="lazy" /><figcaption>Financial analytics dashboard</figcaption></figure>}
+      </div>
+    </section>
+    <section class="study-panel" role="tabpanel" id="featured-panel-1" aria-labelledby="featured-tab-1" tabindex="0">
+      <h4>From raw data to insight</h4>
+      <ol class="architecture-flow">
+        {steps.map(([name, description]) => <li><strong>{name}</strong><span>{description}</span></li>)}
+      </ol>
+    </section>
+    <section class="study-panel" role="tabpanel" id="featured-panel-2" aria-labelledby="featured-tab-2" tabindex="0">
+      <div class="study-overview dashboard-panel">
+        <div>
+          <h4>Explore the dashboard</h4>
+          <ul class="dashboard-features">
+            <li>Historical closing prices</li><li>20- and 50-day moving averages</li><li>Daily returns and trading volume</li><li>Date-range filtering</li>
+          </ul>
+          {data.live && <a class="button" href={data.live} target="_blank" rel="noopener noreferrer">Open live dashboard <span aria-hidden="true">→</span></a>}
+        </div>
+        {data.image && <figure class="study-screen"><a href={base + data.image} target="_blank" rel="noopener noreferrer"><img src={base + data.image} alt={data.imageAlt || data.title} loading="lazy" /></a><figcaption>Open original dashboard screenshot</figcaption></figure>}
+      </div>
+    </section>
+    <section class="study-panel" role="tabpanel" id="featured-panel-3" aria-labelledby="featured-tab-3" tabindex="0">
+      <h4>Forecast evaluation</h4>
+      <dl class="study-metrics results-metrics">
+        <div><dt>Random Forest return MAE (reported)</dt><dd>3.14</dd></div>
+        <div><dt>Naïve return baseline MAE (reported)</dt><dd>3.142</dd></div>
+        <div><dt>Close vs. 50-day average · 29 Oct</dt><dd>+4.70%</dd></div>
+      </dl>
+      <p>The return errors were nearly identical at the reported precision; the Random Forest showed no clear advantage over the baseline. Return-error units still need confirmation against the original model outputs.</p>
+    </section>
+  </div>
+</article>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-featured-study]').forEach(study => {
+    const tablist = study.querySelector<HTMLElement>('[data-study-tabs]');
+    const tabs = Array.from(study.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(study.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    if (!tablist || !tabs.length || tabs.length !== panels.length) return;
+    const activate = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(i === index));
+        tab.tabIndex = i === index ? 0 : -1;
+        panels[i].hidden = i !== index;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(i));
+      tab.addEventListener('keydown', event => {
+        const next = event.key === 'ArrowRight' ? (i + 1) % tabs.length : event.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+        if (next < 0) return;
+        event.preventDefault();
+        activate(next, true);
+      });
+    });
+    activate(0);
+    tablist.hidden = false;
+  });
+</script>
+<style>
+  .featured-study { border: 1px solid #67404a; border-radius: 24px; background: radial-gradient(ellipse at 100% 0%, #48232d80, transparent 47%), var(--panel); margin-bottom: 32px; overflow: hidden; }
+  .study-header { display: flex; align-items: start; justify-content: space-between; gap: 22px; padding: clamp(20px, 3.6vw, 36px); }
+  .study-header .eyebrow { color: #ff9aa3; margin-bottom: 8px; }
+  .study-header h3 { font-size: clamp(1.65rem, 4vw, 2.7rem); letter-spacing: -.045em; line-height: 1.13; font-weight: 620; }
+  .study-summary { max-width: 70ch; color: var(--muted); margin: 10px 0 15px; }
+  .study-case-link { flex-shrink: 0; margin-top: 6px; }
+  .study-tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0 clamp(12px, 3.6vw, 36px); border-bottom: 1px solid var(--line); gap: 4px; }
+  .study-tabs button { padding: 13px 6px; min-height: 48px; border-bottom: 2px solid transparent; color: var(--muted); font-size: clamp(.77rem, 1.5vw, .95rem); font-weight: 600; cursor: pointer; }
+  .study-tabs button:hover { color: var(--text); background: #ffffff07; }
+  .study-tabs button[aria-selected="true"] { color: #ff9aa3; border-bottom-color: #ff5260; background: #ff526009; }
+  .study-panel { padding: clamp(20px, 3.6vw, 36px); min-width: 0; }
+  .study-panel h4 { font-size: 1.12rem; font-weight: 650; margin: 0 0 10px; }
+  .study-panel p { color: var(--muted); }
+  .study-overview { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(18px, 4vw, 42px); align-items: center; }
+  .study-metrics { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 20px 0 0; }
+  .study-metrics > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 16px; border: 1px solid #51404a; border-radius: 12px; background: #101014; min-width: 0; }
+  .study-metrics dt { color: var(--muted); font-size: .8rem; line-height: 1.4; }
+  .study-metrics dd { margin: 0; font-size: clamp(1.5rem, 3vw, 2.3rem); color: #ff9aa3; font-weight: 650; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .study-metrics small { font-size: .65em; }
+  .study-screen { margin: 0; min-width: 0; }
+  .study-screen img { width: 100%; display: block; height: auto; border: 1px solid #48434b; border-radius: 12px; background: #101014; }
+  .study-screen figcaption { color: var(--muted); margin-top: 8px; font-size: .75rem; }
+  .architecture-flow { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 21px; }
+  .architecture-flow li { position: relative; display: flex; flex-direction: column; gap: 6px; border: 1px solid #51404a; background: #101014; padding: 16px 12px; border-radius: 12px; min-width: 0; }
+  .architecture-flow li:not(:last-child)::after { content: '›'; position: absolute; right: -17px; top: 50%; transform: translateY(-50%); color: #ff9aa3; font-size: 1.5rem; }
+  .architecture-flow strong { color: #ff9aa3; font-size: .92rem; font-weight: 650; }
+  .architecture-flow span { color: var(--muted); font-size: .8rem; }
+  .dashboard-features { margin: 0 0 20px; padding-left: 1.1em; display: grid; gap: 7px; list-style: disc; color: var(--muted); }
+  .results-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 12px 0 16px; }
+  @media (max-width: 760px) {
+    .study-header { flex-direction: column; gap: 14px; }
+    .study-overview { grid-template-columns: 1fr; }
+    .architecture-flow { grid-template-columns: 1fr; gap: 22px; }
+    .architecture-flow li:not(:last-child)::after { content: '↓'; top: auto; bottom: -23px; right: 50%; transform: translateX(50%); font-size: 1rem; }
+    .results-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width: 400px) { .study-metrics > div { padding: 12px; } .study-tabs { padding-inline: 6px; } .study-tabs button { padding-inline: 2px; } }
+  @media (prefers-reduced-motion: no-preference) { .study-panel:not([hidden]) { animation: study-enter .25s ease both; } @keyframes study-enter { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } } }
+</style>

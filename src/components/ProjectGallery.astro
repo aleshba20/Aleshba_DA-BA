@@ -1,0 +1,117 @@
+---
+interface Slide { image: string; alt: string; title: string; href?: string }
+interface Props { slides: Slide[]; heading?: string }
+const { slides, heading } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const first = slides[0];
+---
+{first && <section class="project-gallery" data-project-gallery aria-label={heading || 'Project screenshots'}>
+  {heading && <h3 class="gallery-heading">{heading}</h3>}
+  <div class="gallery-stage">
+    <a class="gallery-image-link" data-gallery-open href={base + first.image} target="_blank" rel="noopener noreferrer" aria-label={'Enlarge ' + first.title + ' screenshot'}>
+      <img class="gallery-image" data-gallery-image src={base + first.image} alt={first.alt} loading="lazy" />
+      <span class="gallery-expand">Enlarge <span aria-hidden="true">→</span></span>
+    </a>
+  </div>
+  <div class="gallery-caption">
+    <div><p class="gallery-title" data-gallery-title>{first.title}</p>{first.href && <a class="gallery-case-link" data-gallery-case href={first.href}>View case study <span aria-hidden="true">→</span></a>}</div>
+    {slides.length > 1 && <div class="gallery-controls" data-gallery-controls hidden>
+      <button type="button" data-gallery-prev aria-label="Previous screenshot">←</button>
+      <span aria-live="polite" data-gallery-count>1 / {slides.length}</span>
+      <button type="button" data-gallery-next aria-label="Next screenshot">→</button>
+    </div>}
+  </div>
+  {slides.length > 1 && <div class="gallery-thumbs" data-gallery-thumbs aria-label="Choose screenshot">
+    {slides.map((slide, i) => <a href={base + slide.image} data-gallery-slide data-image={base + slide.image} data-title={slide.title} data-alt={slide.alt} data-href={slide.href || ''} aria-label={'Show ' + slide.title} aria-current={i === 0 ? 'true' : undefined}>
+      <img src={base + slide.image} alt="" loading="lazy" /><span>{slide.title}</span>
+    </a>)}
+  </div>}
+  <dialog class="gallery-dialog" data-gallery-dialog aria-label="Enlarged project screenshot">
+    <div class="gallery-lightbox">
+      <header><strong data-lightbox-title>{first.title}</strong><button type="button" data-gallery-close aria-label="Close enlarged screenshot">×</button></header>
+      <img data-lightbox-image src={base + first.image} alt={first.alt} loading="lazy" />
+      {slides.length > 1 && <div class="gallery-lightbox-controls"><button type="button" data-gallery-prev aria-label="Previous enlarged screenshot">←</button><button type="button" data-gallery-next aria-label="Next enlarged screenshot">→</button></div>}
+    </div>
+  </dialog>
+</section>}
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-gallery]').forEach(gallery => {
+    const thumbnails = Array.from(gallery.querySelectorAll<HTMLAnchorElement>('[data-gallery-slide]'));
+    const image = gallery.querySelector<HTMLImageElement>('[data-gallery-image]');
+    const title = gallery.querySelector<HTMLElement>('[data-gallery-title]');
+    const opener = gallery.querySelector<HTMLAnchorElement>('[data-gallery-open]');
+    const caseLink = gallery.querySelector<HTMLAnchorElement>('[data-gallery-case]');
+    const count = gallery.querySelector<HTMLElement>('[data-gallery-count]');
+    const controls = gallery.querySelector<HTMLElement>('[data-gallery-controls]');
+    const dialog = gallery.querySelector<HTMLDialogElement>('[data-gallery-dialog]');
+    const largeImage = gallery.querySelector<HTMLImageElement>('[data-lightbox-image]');
+    const largeTitle = gallery.querySelector<HTMLElement>('[data-lightbox-title]');
+    if (!image || !title || !opener) return;
+    let current = 0;
+    const select = (index: number) => {
+      if (!thumbnails.length) return;
+      current = (index + thumbnails.length) % thumbnails.length;
+      const slide = thumbnails[current].dataset;
+      if (!slide.image) return;
+      image.src = slide.image;
+      image.alt = slide.alt || '';
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof image.animate === 'function') {
+        image.getAnimations().forEach(animation => animation.cancel());
+        image.animate([{opacity: .55}, {opacity: 1}], {duration: 200, easing: 'ease-out'});
+      }
+      title.textContent = slide.title || '';
+      opener.href = slide.image;
+      opener.setAttribute('aria-label', 'Enlarge ' + slide.title + ' screenshot');
+      if (caseLink) { caseLink.hidden = !slide.href; if (slide.href) caseLink.href = slide.href; }
+      if (largeImage) { largeImage.src = slide.image; largeImage.alt = image.alt; }
+      if (largeTitle) largeTitle.textContent = title.textContent;
+      if (count) count.textContent = (current + 1) + ' / ' + thumbnails.length;
+      thumbnails.forEach((thumb, i) => { if (i === current) thumb.setAttribute('aria-current','true'); else thumb.removeAttribute('aria-current'); });
+    };
+    thumbnails.forEach((thumb, i) => thumb.addEventListener('click', event => { event.preventDefault(); select(i); }));
+    gallery.querySelectorAll('[data-gallery-prev]').forEach(button => button.addEventListener('click', () => select(current - 1)));
+    gallery.querySelectorAll('[data-gallery-next]').forEach(button => button.addEventListener('click', () => select(current + 1)));
+    if (controls) controls.hidden = false;
+    if (dialog && typeof dialog.showModal === 'function') {
+      opener.addEventListener('click', event => { event.preventDefault(); dialog.showModal(); });
+      gallery.querySelector('[data-gallery-close]')?.addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+      dialog.addEventListener('keydown', event => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault(); select(current + (event.key === 'ArrowRight' ? 1 : -1));
+        }
+      });
+      dialog.addEventListener('close', () => opener.focus({ preventScroll: true }));
+    }
+  });
+</script>
+<style>
+  .project-gallery { min-width: 0; }
+  .gallery-heading { margin: 0 0 14px; font-size: clamp(1.35rem, 2.4vw, 1.8rem); font-weight: 620; letter-spacing: -.03em; }
+  .gallery-stage { border: 1px solid #4e3b45; border-radius: 16px; background: #101014; overflow: hidden; }
+  .gallery-image-link { display: grid; place-items: center; position: relative; min-width: 0; }
+  .gallery-image-link:focus-visible { outline-offset: -4px; }
+  .gallery-image { display: block; width: 100%; height: auto; max-height: 410px; object-fit: contain; }
+  .gallery-expand { position: absolute; bottom: 10px; right: 10px; background: #151519ed; border: 1px solid #6d5963; border-radius: 999px; padding: 6px 12px; font-size: .76rem; color: #f3f2f4; }
+  .gallery-caption { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; }
+  .gallery-title { font-weight: 620; font-size: .95rem; }
+  .gallery-case-link { color: #ff9aa3; font-size: .8rem; }
+  .gallery-case-link:hover { text-decoration: underline; }
+  .gallery-controls { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+  .gallery-controls span { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .gallery-controls button, .gallery-lightbox-controls button, .gallery-lightbox header button { border: 1px solid #51434d; background: #19191e; width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: grid; place-items: center; }
+  .gallery-controls button:hover, .gallery-lightbox-controls button:hover, .gallery-lightbox header button:hover { border-color: #ff9aa3; color: #ff9aa3; }
+  .gallery-thumbs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; }
+  .gallery-thumbs a { display: grid; gap: 6px; min-width: 0; border: 1px solid var(--line); padding: 6px; border-radius: 10px; background: #151519; transition: border-color .2s ease; }
+  .gallery-thumbs a[aria-current="true"] { border-color: #ff7181; background: #ff526015; }
+  .gallery-thumbs img { display: block; width: 100%; height: 76px; object-fit: contain; border-radius: 5px; background: #101014; }
+  .gallery-thumbs span { font-size: .72rem; line-height: 1.3; overflow-wrap: anywhere; color: var(--muted); padding: 2px; }
+  .gallery-dialog { border: 1px solid #64434e; border-radius: 18px; padding: 0; color: var(--text); background: #101014; width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); margin: auto; overflow: auto; }
+  .gallery-dialog::backdrop { background: #000d; backdrop-filter: blur(6px); }
+  .gallery-lightbox { padding: 14px; }
+  .gallery-lightbox header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .gallery-lightbox header button { flex-shrink: 0; }
+  .gallery-lightbox > img { display: block; width: 100%; max-height: calc(100dvh - 165px); height: auto; object-fit: contain; }
+  .gallery-lightbox-controls { display: flex; justify-content: center; gap: 10px; margin-top: 10px; }
+  @media (max-width: 560px) { .gallery-thumbs { grid-template-columns: repeat(2,minmax(0,1fr)); } .gallery-caption { align-items: start; } .gallery-controls { gap: 6px; } .gallery-controls button { width: 36px; height: 36px; } }
+</style>

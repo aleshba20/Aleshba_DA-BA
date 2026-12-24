@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map(project => ({
@@ -16,6 +17,10 @@ const { title, summary, tags, metrics, live, source } = project.data;
 const isApple = project.id === 'apple-financial-analytics';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projectsLink = `${base}#projects`;
+const gallerySlides = [
+  ...(project.data.image ? [{image: project.data.image, alt: project.data.imageAlt || title, title}] : []),
+  ...project.data.gallery,
+];
 
 const methodology = [
   {
@@ -51,8 +56,10 @@ const methodology = [
             <h2 id="apple-finding">Apple closed 4.70% above its 50-day average</h2>
             <p>{summary}</p>
           </div>
-          <ProjectVisual project={project.data} />
+          {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
         </section>
+      ) : gallerySlides.length > 0 ? (
+        <ProjectGallery slides={gallerySlides} />
       ) : (
         <ProjectVisual project={project.data} />
       )}
