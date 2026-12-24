@@ -3,15 +3,11 @@ import { getCollection } from 'astro:content';
 import Site from '../layouts/Site.astro';
 import ProjectVisual from '../components/ProjectVisual.astro';
 import FeaturedCaseStudy from '../components/FeaturedCaseStudy.astro';
-import ProjectGallery from '../components/ProjectGallery.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featuredProject = projects.find(project => project.id === 'apple-financial-analytics');
 const otherProjects = projects.filter(project => project.id !== featuredProject?.id);
-const gallerySlides = projects.flatMap(({id, data}) => data.image ? [{
-  image: data.image, alt: data.imageAlt || data.title, title: data.title, href: base + 'projects/' + id + '/',
-}] : []);
 const contributions = [
   { title: 'Data Analytics', summary: 'Prepared and analysed historical financial data, built SQL queries and visualised trends in an interactive dashboard.', skills: ['Python', 'SQL', 'Data Visualisation'], evidence: 'Apple Financial Analytics', link: 'apple-financial-analytics' },
   { title: 'Business Analysis', summary: 'Identified training demand, structured course information and translated prospective student needs into an improved enquiry experience.', skills: ['Requirements Analysis', 'Process Analysis', 'Content Strategy'], evidence: 'Leaders Training Centre', link: 'leaders-training-centre-website' },
@@ -30,15 +26,6 @@ const experience = [
     detail: 'Played a foundational role in establishing and developing the IT department. Identified market demand, developed curricula and expanded training across data analytics, Microsoft Office, Python and web development. Independently designed and developed two institutional websites for Leaders Training Centre and Leaders Education Centre, alongside content strategy and technical SEO.',
     metrics: [{ value: '5+', label: 'Technical disciplines' }, { value: '2', label: 'Institutional websites' }],
     skills: ['Data Analytics', 'Python', 'Web Development', 'Technical SEO'],
-  },
-  {
-    date: 'Project-based',
-    role: 'Applied AI Developer',
-    company: 'Freelance · Computer Vision',
-    employment: 'Remote · Client project',
-    detail: 'Developed a real-time computer vision system for kitchen operations, using object detection and tracking to monitor cooking stages and generate operational alerts.',
-    metrics: [{ value: '1,000+', label: 'Dataset images' }],
-    skills: ['Python', 'YOLO', 'OpenCV', 'Object Tracking'],
   },
   {
     date: 'Oct 2023 – Jan 2024',
@@ -185,7 +172,6 @@ const certifications = [
         </article>
       ))}
     </div>
-    {gallerySlides.length > 0 && <div class="homepage-gallery"><ProjectGallery slides={gallerySlides} heading="Explore project screenshots" /></div>}
   </section>
   <aside id="case-preview" class="case-preview" hidden aria-hidden="true">
     <div class="case-preview-label">LIVE CASE STUDY PREVIEW <span>↗</span></div>
@@ -503,7 +489,7 @@ const certifications = [
 
 <script>
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #projects .homepage-gallery, #projects > .other-projects-heading, #projects > .featured-study, #contributions > h2, #contributions .contribution-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
+    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #projects > .other-projects-heading, #projects > .featured-study, #contributions > h2, #contributions .contribution-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -532,7 +518,6 @@ const certifications = [
 
 <style>
   .other-projects-heading { font-size: clamp(1.35rem, 2.5vw, 1.8rem); font-weight: 620; letter-spacing: -.03em; margin: 0 0 14px; }
-  .homepage-gallery { margin-top: 32px; padding: clamp(15px, 3vw, 28px); background: var(--panel); border: 1px solid var(--line); border-radius: 22px; }
   .contribution-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
   .contribution-card { display: flex; flex-direction: column; gap: 13px; align-items: start; background: linear-gradient(140deg,#1e171d,var(--panel) 72%); border: 1px solid var(--line); border-radius: 18px; padding: clamp(20px,3vw,30px); min-width: 0; }
   .contribution-card h3 { color: #ff9aa3; font-size: clamp(1.25rem, 2.5vw, 1.65rem); font-weight: 620; letter-spacing: -.035em; }
