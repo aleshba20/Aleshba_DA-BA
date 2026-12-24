@@ -125,7 +125,7 @@ const certifications = [
       <p>I combine business understanding, analytical thinking and technical expertise to develop practical solutions and support data-driven decision-making.</p>
       <div class="about-focus">
         <p class="eyebrow">Professional focus</p>
-        <div class="focus-labels"><div><strong>70%</strong><span>Data &amp; Business Analytics</span></div><div><strong>30%</strong><span>Software Engineering</span></div></div>
+        <div class="focus-labels"><div><strong><span data-count-value="70%" aria-hidden="true">70%</span><span class="metric-sr">70%</span></strong><span>Data &amp; Business Analytics</span></div><div><strong><span data-count-value="30%" aria-hidden="true">30%</span><span class="metric-sr">30%</span></strong><span>Software Engineering</span></div></div>
         <div class="focus-track" aria-hidden="true"><span></span><span></span></div>
       </div>
       <dl class="about-stats">
@@ -138,7 +138,7 @@ const certifications = [
           ['1,000+', 'Computer vision dataset images'],
           ['129', 'Automated software tests passed'],
           ['First Class', 'Honours degree classification'],
-        ].map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+        ].map(([value, label]) => <div><dt>{label}</dt><dd><span data-count-value={value} aria-hidden="true">{value}</span><span class="metric-sr">{value}</span></dd></div>)}
       </dl>
     </div>
   </section>
@@ -290,7 +290,7 @@ const certifications = [
         observer.unobserve(entry.target);
       });
     }, { threshold: 0.22 });
-    document.querySelectorAll('.experience-metrics').forEach(group => observer.observe(group));
+    document.querySelectorAll('.experience-metrics, .about-stats, .about-focus').forEach(group => observer.observe(group));
     const educationObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -310,7 +310,7 @@ const certifications = [
   .focus-labels > div:last-child { text-align: right; }
   .focus-labels strong { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; color: #ed98a8; }
   .focus-labels > div:last-child strong { color: inherit; }
-  .focus-labels span { font-size: .9rem; }
+  .focus-labels > div > span { font-size: .9rem; }
   .focus-track { display: flex; height: 10px; border-radius: 10px; overflow: hidden; gap: 3px; }
   .focus-track span:first-child { flex: 7; background: #ed98a8; }
   .focus-track span:last-child { flex: 3; background: #77747e; }
@@ -318,5 +318,5 @@ const certifications = [
   .about-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .45rem; padding: 1.2rem 0; border-bottom: 1px solid #38343b; min-width: 0; }
   .about-stats dd { margin: 0; font-size: clamp(1.5rem,3.5vw,2.5rem); font-weight: 700; color: #ed98a8; line-height: 1.15; }
   .about-stats dt { font-size: .9rem; line-height: 1.5; }
-  @media (max-width: 480px) { .about-stats { gap: 0 .8rem; } .focus-labels span { font-size: .8rem; } }
+  @media (max-width: 480px) { .about-stats { gap: 0 .8rem; } .focus-labels > div > span { font-size: .8rem; } }
 </style>
