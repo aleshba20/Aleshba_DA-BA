@@ -51,6 +51,44 @@ const experience = [
     metrics: [{ value: '3,500+', label: 'Monthly transactions' }, { value: '1,500+', label: 'Listings audited' }, { value: '25%', label: 'Fewer discrepancies' }, { value: '3 hrs', label: 'Reporting time saved weekly' }],
   },
 ];
+const certifications = [
+  {
+    title: 'Atlassian Credentialed in JSM Fundamentals with AI',
+    issuer: 'Atlassian',
+    issued: 'Oct 2026',
+    expires: 'Oct 2027',
+    credentialId: '6501cf8949874f0c9a71c54273947356',
+    skills: ['Jira Service Management', 'ITSM', 'AI'],
+    detail: 'Passed the ACH-815 assessment.',
+  },
+  {
+    title: 'IBM Data Fundamentals',
+    issuer: 'IBM',
+    issued: 'Oct 2026',
+    expires: '',
+    credentialId: '80e32e3c-56cc-417d-bb98-bd0f4cc2443a',
+    skills: ['Data Analysis', 'Data Visualization', 'Data Cleaning'],
+    detail: 'IBM SkillsBuild credential covering data analytics concepts and data science methodologies.',
+  },
+  {
+    title: 'Specialization in Spreadsheet Mastery',
+    issuer: 'Saylor University',
+    issued: 'Oct 2026',
+    expires: '',
+    credentialId: '8637952670AR',
+    skills: ['Microsoft Excel', 'Data Analysis', 'Spreadsheets'],
+    detail: 'A 36-hour professional development specialization comprising four courses.',
+  },
+  {
+    title: 'Business Analysis – Foundation',
+    issuer: 'Alison',
+    issued: 'Oct 2026',
+    expires: '',
+    credentialId: '7375-61250954',
+    skills: ['Business Analysis', 'Requirements Gathering'],
+    detail: 'Foundation course in business analysis with CPD certification recognition.',
+  },
+];
 ---
 <Site title="Aleshba Riaz Ali | Analytics & Software Engineering" description="Portfolio of Aleshba Riaz Ali: data analytics, business intelligence, software engineering, machine learning and IT training.">
   <section class="hero grid-backdrop" id="home">
@@ -113,7 +151,7 @@ const experience = [
     ))}</div>
   </section>
   <section class="shell section" id="milestones">
-    <p class="eyebrow">Education &amp; professional updates</p><h2>Qualifications <em>and learning.</em></h2>
+    <p class="eyebrow">Education</p><h2>Academic <em>qualifications.</em></h2>
     <div class="milestone-grid">
       <article class="panel milestone">
         <p class="eyebrow">Sep 2021 – Jun 2025</p>
@@ -136,16 +174,23 @@ const experience = [
         <p>Graduated with honours, securing third position in the Federal Board of Intermediate and Secondary Education (FBISE) examination. Awarded the High Achiever’s Shield in recognition of academic excellence.</p>
         <div class="tags"><span>FBISE third position</span><span>High Achiever’s Shield</span></div>
       </article>
-      <article class="panel milestone milestone-update">
-        <p class="eyebrow">LinkedIn update · Certification</p>
-        <h3>Digital marketing certification</h3>
-        <p>Completed training covering social media marketing, search engine optimisation, content planning, paid advertising and performance measurement.</p>
-        <div class="tags">
-          {['SEO', 'PPC', 'Social Media', 'Content Strategy', 'Analytics'].map(tag => <span>{tag}</span>)}
-        </div>
-        <a class="read-link" href="https://www.linkedin.com/in/aleshbaali/">View my LinkedIn profile <span aria-hidden="true">↗</span></a>
-      </article>
+
     </div>
+  </section>
+  <section class="shell section" id="certifications">
+    <h2>Professional <em>certifications.</em></h2>
+    <div class="cert-grid">
+      {certifications.map(({title, issuer, issued, expires, credentialId, skills, detail}) => (
+        <article class="panel certification-card">
+          <div class="cert-meta"><p class="company">{issuer}</p><p class="eyebrow">Issued {issued}{expires && ' · Expires ' + expires}</p></div>
+          <h3>{title}</h3>
+          <p class="cert-detail">{detail}</p>
+          <div class="tags">{skills.map(skill => <span>{skill}</span>)}</div>
+          <p class="cert-id"><span>Credential ID</span> {credentialId}</p>
+        </article>
+      ))}
+    </div>
+    <div class="actions"><a class="button" href="https://www.linkedin.com/in/aleshbaali/">View credentials on LinkedIn <span aria-hidden="true">↗</span></a></div>
   </section>
   <section class="shell section" id="contact">
     <div class="contact panel">

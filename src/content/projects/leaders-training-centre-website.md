@@ -4,6 +4,8 @@ summary: Course content strategy and technical SEO for the original institutiona
 tags: [Content Strategy, Technical SEO, Web Development, Keyword Research]
 order: 3
 live: https://leaders.qa/
+image: images/leaders-training-centre-website.webp
+imageAlt: Leaders Training Centre website about section with training information
 ---
 
 **Project period:** Oct 2025 – Apr 2026

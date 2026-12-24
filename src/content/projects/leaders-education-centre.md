@@ -5,6 +5,7 @@ tags: [HTML, CSS, JavaScript, PHP, Technical SEO]
 order: 2
 live: https://leadersedu.qa/
 image: images/leaders-education-centre.webp
+imageAlt: Leaders Education Centre website homepage showing tuition programmes
 ---
 
 **Project period:** Jun 2025 – Sep 2025
