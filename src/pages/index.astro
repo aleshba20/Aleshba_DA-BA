@@ -371,10 +371,11 @@ const certifications = [
       if (!doc || !win) return;
       const root = doc.scrollingElement;
       if (!root) return;
-      root.scrollTop = 0;
       window.cancelAnimationFrame(animation);
-      if (root instanceof HTMLElement) root.style.setProperty('scroll-behavior', 'auto', 'important');
-      doc.documentElement.style.setProperty('scroll-behavior', 'auto', 'important');
+      const override = doc.createElement('style');
+      override.textContent = 'html, body, * { scroll-behavior: auto !important; overflow-anchor: none !important; scroll-snap-type: none !important; }';
+      doc.head.appendChild(override);
+      win.scrollTo(0, 0);
       const start = performance.now() + 150;
       let previous = start;
       let position = 0;
@@ -383,8 +384,8 @@ const certifications = [
         const max = Math.max(0, root.scrollHeight - root.clientHeight);
         const elapsed = Math.max(0, Math.min(40, now - previous));
         previous = Math.max(start, now);
-        position = Math.min(max, position + elapsed * 0.16);
-        root.scrollTop = position;
+        position = Math.min(max, position + elapsed * 0.20);
+        win.scrollTo(0, position);
         if (position < max || now < start) animation = window.requestAnimationFrame(tick);
       };
       animation = window.requestAnimationFrame(tick);
