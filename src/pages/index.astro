@@ -155,9 +155,9 @@ const certifications = [
         <div>
           <h3>{role}</h3><p class="company">{company}</p><p>{detail}</p>
           {metrics.length > 0 && (
-            <dl class:list={['metrics', 'experience-metrics', { 'single-metric': metrics.length === 1 }]} style={`--metric-columns: ${metrics.length}`}>
+            <dl class="metrics experience-metrics">
               {metrics.map(({value, label}, i) => (
-                <div class="experience-metric-card" style={`--metric-delay: ${i * 80}ms`}>
+                <div class="experience-metric" style={`--metric-delay: ${i * 80}ms`}>
                   <dt>{label}</dt>
                   <dd><span class="experience-metric-value" data-count-value={value} aria-hidden="true">{value}</span><span class="metric-sr">{value}</span></dd>
                 </div>
@@ -170,29 +170,43 @@ const certifications = [
   </section>
   <section class="shell section" id="milestones">
     <p class="eyebrow">Education</p><h2>Academic <em>qualifications.</em></h2>
-    <div class="milestone-grid">
-      <article class="panel milestone">
-        <p class="eyebrow">Sep 2021 – Jun 2025</p>
-        <h3>BSc (Hons) Information Technology</h3>
-        <p class="company">Middlesex University Dubai</p>
-        <p>First Class Honours</p>
+    <div class="education-list">
+      <article class="education-entry">
+        <div class="education-school">
+          <h3>Middlesex University Dubai</h3>
+          <p class="eyebrow">Sep 2021 – Jun 2025</p>
+        </div>
+        <div class="education-content">
+          <h4>BSc (Hons) Information Technology</h4>
+          <p class="education-grade">First Class Honours</p>
+          <p>Graduated with First Class Honours in BSc Information Technology from Middlesex University Dubai, developing a strong foundation in software development, information systems and emerging technologies.</p>
+          <p>Coursework included full-stack development, strategic information systems management, technology, innovation management and entrepreneurship, and enterprise systems. Applied structured relational data modelling, systems engineering and agile project methodologies to end-to-end software solutions.</p>
+        </div>
       </article>
-      <article class="panel milestone">
-        <p class="eyebrow">Oct 2021 – Sep 2024</p>
-        <h3>Advanced Diploma in Software Engineering</h3>
-        <p class="company">Aptech Learning</p>
-        <p>Distinction (86% &amp; 79%)</p>
-        <p>Coursework in database administration, SQL optimisation and software engineering.</p>
+      <article class="education-entry">
+        <div class="education-school">
+          <h3>Aptech Learning</h3>
+          <p class="eyebrow">Oct 2021 – Sep 2024</p>
+        </div>
+        <div class="education-content">
+          <h4>Advanced Diploma in Software Engineering</h4>
+          <p class="education-grade">Distinction (86% &amp; 79%)</p>
+          <p>Rigorous coursework in database administration, SQL optimisation, software engineering principles and server environments.</p>
+          <p>Achieved <strong>96%</strong> in practical database architecture and software development comprehensive examinations.</p>
+        </div>
       </article>
-      <article class="panel milestone milestone-update">
-        <p class="eyebrow">Apr 2016 – Apr 2021</p>
-        <h3>High School Diploma</h3>
-        <p class="company">Pakistan International School Qatar</p>
-        <p>Accounting, Finance and Computer Science · Grade A1 (84%)</p>
-        <p>Graduated with honours, securing third position in the Federal Board of Intermediate and Secondary Education (FBISE) examination. Awarded the High Achiever’s Shield in recognition of academic excellence.</p>
-        <div class="tags"><span>FBISE third position</span><span>High Achiever’s Shield</span></div>
+      <article class="education-entry">
+        <div class="education-school">
+          <h3>Pakistan International School Qatar</h3>
+          <p class="eyebrow">Apr 2016 – Apr 2021</p>
+        </div>
+        <div class="education-content">
+          <h4>High School Diploma</h4>
+          <p class="education-grade">Grade A1 (84%)</p>
+          <p>Accounting, Finance and Computer Science. Graduated with honours, securing third position in the Federal Board of Intermediate and Secondary Education (FBISE) examination. Awarded the High Achiever’s Shield in recognition of academic excellence.</p>
+          <div class="tags"><span>FBISE third position</span><span>High Achiever’s Shield</span></div>
+        </div>
       </article>
-
     </div>
   </section>
   <section class="shell section" id="certifications">
@@ -267,5 +281,13 @@ const certifications = [
       });
     }, { threshold: 0.22 });
     document.querySelectorAll('.experience-metrics').forEach(group => observer.observe(group));
+    const educationObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('education-revealed');
+        educationObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.education-entry').forEach(entry => educationObserver.observe(entry));
   }
 </script>
