@@ -412,3 +412,23 @@ const certifications = [
   @keyframes skills-loop { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @media (prefers-reduced-motion: reduce) { .skills-track { animation: none; width: 100%; } .skills-marquee .skills-track ul:first-child { flex-wrap: wrap; width: 100%; justify-content: center; padding: 0 1rem; } .skills-marquee .skills-track ul[aria-hidden] { display: none; } }
 </style>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > .badge { animation: hero-enter .65s ease-out both; }
+    .hero-copy > .intro { animation: hero-enter .65s .12s ease-out both; }
+    .hero-copy > h1 { animation: hero-enter .85s .23s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-copy > .hero-description { animation: hero-enter .7s .42s ease-out both; }
+    .hero-copy > .hero-tools { animation: hero-enter .7s .53s ease-out both; }
+    .hero-copy > .actions { animation: hero-enter .7s .64s ease-out both; }
+    .hero-grid > .portrait { animation: portrait-enter .95s .25s cubic-bezier(.2,.7,.2,1) both; }
+    .hero-copy > .badge i { animation: location-pulse 2.8s ease-out infinite; }
+    .hero-copy .actions a { transition: transform .22s ease, box-shadow .22s ease; }
+    .hero-copy .actions a:hover { transform: translateY(-3px); box-shadow: 0 8px 24px #b9203930; }
+    .hero-grid > .portrait img { transition: scale .55s ease; }
+    .hero-grid > .portrait:hover img { scale: 1.025; }
+  }
+  @keyframes hero-enter { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes portrait-enter { from { opacity: 0; transform: translateX(24px) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
+  @keyframes location-pulse { 0%,100% { box-shadow: 0 0 0 0 #ed526d00; } 35% { box-shadow: 0 0 0 6px #ed526d30; } 75% { box-shadow: 0 0 0 9px #ed526d00; } }
+</style>
