@@ -9,27 +9,58 @@ const skillStrip = [
   'Power BI', 'SQL', 'Python', 'Advanced Excel', 'DAX', 'Power Query',
   'Data Modelling', 'Dashboard Design', 'Data Storytelling', 'KPI Reporting',
   'Business Analysis', 'Requirements Gathering', 'Process Mapping', 'UAT',
+  'React', 'FastAPI', 'JavaScript', 'Machine Learning', 'SEO',
 ];
 const skills = [
   ['Analysis & reporting', 'Power BI', 'Power Query', 'Advanced Excel', 'KPI reporting'],
   ['Data & development', 'SQL', 'MySQL', 'Python', 'Pandas', 'FastAPI'],
-  ['Business analysis', 'Requirements gathering', 'Process mapping', 'UAT', 'Stakeholder reporting'],
+  ['Software engineering & AI', 'React', 'Vite', 'Tailwind CSS', 'JavaScript', 'REST APIs', 'scikit-learn', 'Model evaluation'],
+  ['Business analysis', 'Requirements gathering', 'Process mapping', 'UAT', 'Stakeholder reporting', 'Content strategy', 'Technical SEO'],
 ];
 const experience = [
-  ['Jun 2025 – Present', 'Business Analyst & IT Trainer', 'Leaders Training Centre', 'Translate stakeholder requirements into web and reporting improvements, deliver KPI reporting, and teach practical IT skills.'],
-  ['Nov 2022 – Jan 2023', 'Data Analyst', 'Hamad International Airport', 'Reconciled passenger records and validated shift logs and crew schedules for terminal operations.'],
-  ['Oct 2020 – Apr 2021', 'Data Analyst', 'Qatar Online', 'Analysed e-commerce activity and built SQL and Excel reports for conversion, retention, and inventory turnover.'],
+  {
+    date: 'Jun 2025 – Present',
+    role: 'Department Analyst & IT Trainer',
+    company: 'Leaders Training Centre',
+    employment: 'Full-time · Doha, Qatar',
+    detail: 'Played a foundational role in establishing and developing the IT department. Identified market demand, developed curricula and expanded training across data analytics, Microsoft Office, Python and web development. Independently designed and developed two institutional websites for Leaders Training Centre and Leaders Education Centre, alongside content strategy and technical SEO.',
+    metrics: [{ value: '2', label: 'Institutional websites' }],
+  },
+  {
+    date: 'Oct 2023 – Jan 2024',
+    role: 'Data Analyst',
+    company: 'Aptech Computer Education Center',
+    employment: 'Internship · Doha, Qatar · On-site',
+    detail: 'Maintained and audited relational student and academic databases using SQL and Advanced Excel; optimised SQL queries, validated assessment records and built summary tracking sheets for student performance and course completion.',
+    metrics: [],
+  },
+  {
+    date: 'Nov 2022 – Dec 2022',
+    role: 'Data Analyst',
+    company: 'Hamad International Airport',
+    employment: 'Part-time · Doha, Qatar · On-site',
+    detail: 'Reconciled and audited passenger records with Advanced Excel and airport management systems. Validated shift logs and crew schedules during peak flight periods and collaborated with terminal operations teams to resolve reporting bottlenecks.',
+    metrics: [{ value: '1,000+', label: 'Daily passenger records' }, { value: '99.5%', label: 'Data accuracy' }, { value: '20%', label: 'Shorter shift handovers' }],
+  },
+  {
+    date: 'Oct 2020 – Apr 2021',
+    role: 'Data Analyst',
+    company: 'Qatar Online',
+    employment: 'Part-time',
+    detail: 'Analysed sales trends, customer behaviour and website traffic to inform marketing campaigns and product positioning. Audited product catalogue listings and built automated SQL and Excel KPI dashboards.',
+    metrics: [{ value: '3,500+', label: 'Monthly transactions' }, { value: '1,500+', label: 'Listings audited' }, { value: '25%', label: 'Fewer discrepancies' }, { value: '3 hrs', label: 'Reporting time saved weekly' }],
+  },
 ];
 ---
-<Site title="Aleshba Riaz Ali | Analytics Portfolio" description="Business analytics, business intelligence, and IT training portfolio of Aleshba Riaz Ali.">
+<Site title="Aleshba Riaz Ali | Analytics & Software Engineering" description="Portfolio of Aleshba Riaz Ali: data analytics, business intelligence, software engineering, machine learning and IT training.">
   <section class="hero grid-backdrop" id="home">
     <div class="shell hero-grid">
       <div class="hero-copy">
         <span class="eyebrow badge"><i></i> Based in Doha, Qatar</span>
         <p class="intro">Hi, I’m</p>
         <h1>Aleshba <span class="hero-surname">Riaz Ali</span></h1>
-        <p class="hero-description">I build dashboards and reports that help teams <em>make sense of their data.</em></p>
-        <p class="hero-tools">Business Analytics · Business Intelligence · IT Trainer</p>
+        <p class="hero-description">I build dashboards and software that turn business requirements into <em>practical, data-driven solutions.</em></p>
+        <p class="hero-tools">Data Analytics · Software Engineering · IT Training</p>
         <div class="actions"><a class="button primary" href="#projects">See my work <span aria-hidden="true">↘</span></a><a class="button" href="#contact">Get in touch</a></div>
       </div>
       <figure class="portrait">
@@ -45,7 +76,7 @@ const experience = [
   </div>
   <section class="shell section about" id="about">
     <p class="eyebrow">About</p>
-    <div><h2>Analytics, web development <em>& IT training.</em></h2><p>I work with business teams to define reporting requirements, check data quality, and build dashboards. My experience spans education, airport operations, and e-commerce, where I’ve used data to answer questions about enrolment, operational records, and sales performance.</p></div>
+    <div><h2>Analytics, software engineering <em>& IT training.</em></h2><p>I work with business teams to define reporting requirements, check data quality, and build dashboards and web applications. My experience spans education, airport operations, and e-commerce, where I’ve used data to answer questions about enrolment, operational records, and sales performance.</p><p>I graduated with First Class Honours in Information Technology from Middlesex University Dubai. My technical work connects data analysis, full-stack development and applied machine learning, including financial trend analysis and forecast evaluation.</p></div>
   </section>
   <section class="shell section" id="projects">
     <p class="eyebrow">Projects</p><h2>Selected <em>case studies.</em></h2>
@@ -71,14 +102,57 @@ const experience = [
   </section>
   <section class="shell section" id="experience">
     <p class="eyebrow">Experience</p><h2>Where I’ve <em>worked.</em></h2>
-    <div class="timeline">{experience.map(([date, role, company, detail]) => <article><p class="eyebrow">{date}</p><div><h3>{role}</h3><p class="company">{company}</p><p>{detail}</p></div></article>)}</div>
+    <div class="timeline">{experience.map(({ date, role, company, employment, detail, metrics }) => (
+      <article>
+        <div><p class="eyebrow">{date}</p><p class="experience-type">{employment}</p></div>
+        <div>
+          <h3>{role}</h3><p class="company">{company}</p><p>{detail}</p>
+          {metrics.length > 0 && <dl class="metrics experience-metrics">{metrics.map(({value, label}) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+        </div>
+      </article>
+    ))}</div>
+  </section>
+  <section class="shell section" id="milestones">
+    <p class="eyebrow">Education &amp; professional updates</p><h2>Qualifications <em>and learning.</em></h2>
+    <div class="milestone-grid">
+      <article class="panel milestone">
+        <p class="eyebrow">Sep 2021 – Jun 2025</p>
+        <h3>BSc (Hons) Information Technology</h3>
+        <p class="company">Middlesex University Dubai</p>
+        <p>First Class Honours</p>
+      </article>
+      <article class="panel milestone">
+        <p class="eyebrow">Oct 2021 – Sep 2024</p>
+        <h3>Advanced Diploma in Software Engineering</h3>
+        <p class="company">Aptech Learning</p>
+        <p>Distinction (86% &amp; 79%)</p>
+        <p>Coursework in database administration, SQL optimisation and software engineering.</p>
+      </article>
+      <article class="panel milestone milestone-update">
+        <p class="eyebrow">Apr 2016 – Apr 2021</p>
+        <h3>High School Diploma</h3>
+        <p class="company">Pakistan International School Qatar</p>
+        <p>Accounting, Finance and Computer Science · Grade A1 (84%)</p>
+        <p>Graduated with honours, securing third position in the Federal Board of Intermediate and Secondary Education (FBISE) examination. Awarded the High Achiever’s Shield in recognition of academic excellence.</p>
+        <div class="tags"><span>FBISE third position</span><span>High Achiever’s Shield</span></div>
+      </article>
+      <article class="panel milestone milestone-update">
+        <p class="eyebrow">LinkedIn update · Certification</p>
+        <h3>Digital marketing certification</h3>
+        <p>Completed training covering social media marketing, search engine optimisation, content planning, paid advertising and performance measurement.</p>
+        <div class="tags">
+          {['SEO', 'PPC', 'Social Media', 'Content Strategy', 'Analytics'].map(tag => <span>{tag}</span>)}
+        </div>
+        <a class="read-link" href="https://www.linkedin.com/in/aleshbaali/">View my LinkedIn profile <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
   </section>
   <section class="shell section" id="contact">
     <div class="contact panel">
   <div>
     <p class="eyebrow">Contact</p>
     <h2>Let’s <em>talk.</em></h2>
-    <p>For analytics roles, dashboard projects, or IT training enquiries.</p>
+    <p>For analytics roles, software projects, business intelligence or IT training enquiries.</p>
   </div>
   <div class="actions">
     <a class="button primary" href="mailto:aleshba.riaz@gmail.com">Email Me <span aria-hidden="true">↗</span></a>
