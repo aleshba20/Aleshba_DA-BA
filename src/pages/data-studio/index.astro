@@ -1,0 +1,120 @@
+---
+import Site from '../../layouts/Site.astro';
+import '../../styles/studio.css';
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<Site title="Data Studio | Aleshba Riaz Ali" description="A browser-based analytics workspace for importing, profiling, cleaning, querying and visualising datasets locally.">
+  <div class="studio shell" id="data-studio">
+    <header class="studio-heading">
+      <div>
+        <a class="studio-back" href={base}>← Back to portfolio</a>
+        <h1>Data <em>Studio.</em></h1>
+        <p>Bring a dataset. Explore its quality, query it with SQL and turn it into insights.</p>
+      </div>
+      <div class="studio-private"><span aria-hidden="true"></span> Local processing <small>Your files stay in this browser session.</small></div>
+    </header>
+    <noscript><p class="studio-notice">Enable JavaScript to use Data Studio. Your browser processes data locally.</p></noscript>
+    <section class="studio-import studio-card" aria-labelledby="import-heading" id="studio-drop">
+      <div class="studio-import-copy">
+        <div class="studio-upload-icon" aria-hidden="true">↑</div>
+        <div>
+          <h2 id="import-heading">Import a dataset</h2>
+          <p>Drag and drop CSV or XLSX · First row is the header · Up to 10 MB, 20,000 rows and 100 columns (500,000 cells).</p>
+        </div>
+      </div>
+      <div class="studio-actions">
+        <input type="file" id="studio-file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
+        <button type="button" id="studio-choose" class="studio-button accent">Choose file <span aria-hidden="true">↑</span></button>
+        <button type="button" id="studio-sample" class="studio-button">Load sample data</button>
+      </div>
+      <div class="studio-sheet" id="studio-sheet-wrap" hidden>
+        <label for="studio-sheet">Worksheet</label>
+        <select id="studio-sheet"></select>
+      </div>
+      <p class="studio-message" id="studio-message" role="status" aria-live="polite">Loading sample dataset…</p>
+    </section>
+
+    <section class="studio-dataset" aria-label="Dataset summary">
+      <div class="studio-dataset-head">
+        <div class="studio-dataset-info">
+          <p id="studio-source" class="studio-kicker">SAMPLE DATASET</p>
+          <h2 id="studio-name">Sample retail dataset</h2>
+          <p id="studio-shape" class="studio-muted"></p>
+        </div>
+        <button type="button" class="studio-button" id="studio-export">Export current CSV <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="studio-metrics" aria-label="Data quality metrics">
+        <div class="studio-metric"><span>Rows</span><strong id="studio-rows">—</strong></div>
+        <div class="studio-metric"><span>Columns</span><strong id="studio-cols">—</strong></div>
+        <div class="studio-metric"><span>Missing cells</span><strong id="studio-missing">—</strong></div>
+        <div class="studio-metric"><span>Duplicate rows</span><strong id="studio-duplicates">—</strong></div>
+      </div>
+    </section>
+
+    <div class="studio-workspace studio-card">
+      <div class="studio-tabs" role="tablist" aria-label="Data Studio modules">
+        <button type="button" id="studio-tab-profile" role="tab" aria-controls="studio-panel-profile" aria-selected="true" data-studio-tab="profile">Data Profile</button>
+        <button type="button" id="studio-tab-clean" role="tab" aria-controls="studio-panel-clean" aria-selected="false" tabindex="-1" data-studio-tab="clean">Clean Data</button>
+        <button type="button" id="studio-tab-sql" role="tab" aria-controls="studio-panel-sql" aria-selected="false" tabindex="-1" data-studio-tab="sql">SQL Workbench</button>
+        <button type="button" id="studio-tab-chart" role="tab" aria-controls="studio-panel-chart" aria-selected="false" tabindex="-1" data-studio-tab="chart">Visualise</button>
+      </div>
+      <section class="studio-panel" id="studio-panel-profile" role="tabpanel" aria-labelledby="studio-tab-profile" data-studio-panel="profile" tabindex="0">
+        <div class="studio-panel-heading"><div><h2>Column profile</h2><p>Inferred data types, completeness, unique values and numeric summaries.</p></div></div>
+        <div class="studio-table-scroll" id="studio-profile-table" tabindex="0" aria-label="Column statistics"></div>
+        <div class="studio-panel-heading studio-space"><div><h2>Data preview</h2><p>Inspect the current dataset before cleaning or querying.</p></div>
+          <div class="studio-pagination"><button type="button" class="studio-icon-button" id="studio-prev" aria-label="Previous rows">←</button><span id="studio-page-info" aria-live="polite"></span><button type="button" class="studio-icon-button" id="studio-next" aria-label="Next rows">→</button></div>
+        </div>
+        <div class="studio-table-scroll" id="studio-preview-table" tabindex="0" aria-label="Data preview"></div>
+      </section>
+      <section class="studio-panel" id="studio-panel-clean" role="tabpanel" aria-labelledby="studio-tab-clean" data-studio-panel="clean" tabindex="0" hidden>
+        <div class="studio-panel-heading"><div><h2>Clean your dataset</h2><p>Apply explicit changes to the working copy. Undo up to 10 recent changes or reset at any time.</p></div></div>
+        <div class="studio-clean-grid">
+          <div class="studio-tool-card"><h3>Duplicate records</h3><p>Keep the first occurrence of each identical row.</p><button type="button" class="studio-button" id="studio-dedupe">Remove duplicates</button></div>
+          <div class="studio-tool-card"><h3>Missing data</h3><label for="studio-drop-col">Column</label><select id="studio-drop-col"></select><button type="button" class="studio-button" id="studio-drop-missing">Drop incomplete rows</button></div>
+          <div class="studio-tool-card"><h3>Fill missing values</h3><label for="studio-fill-col">Column</label><select id="studio-fill-col"></select><label for="studio-fill-value">Replacement</label><input id="studio-fill-value" type="text" placeholder="e.g. 0 or Unknown"/><button type="button" class="studio-button" id="studio-fill">Fill missing cells</button></div>
+          <div class="studio-tool-card"><h3>Rename a column</h3><label for="studio-rename-col">Column</label><select id="studio-rename-col"></select><label for="studio-rename-value">New name</label><input id="studio-rename-value" type="text" placeholder="New column name"/><button type="button" class="studio-button" id="studio-rename">Rename column</button></div>
+          <div class="studio-tool-card"><h3>Text formatting</h3><p>Trim leading and trailing whitespace in text values.</p><button type="button" class="studio-button" id="studio-trim">Trim whitespace</button></div>
+          <div class="studio-tool-card"><h3>Working copy</h3><p>Restore the latest change or return to the imported dataset.</p><button type="button" class="studio-button" id="studio-undo" disabled>Undo last change</button><button type="button" class="studio-button" id="studio-reset">Reset dataset</button></div>
+        </div>
+        <p class="studio-message" id="studio-clean-status" role="status" aria-live="polite">No changes applied.</p>
+        <div class="studio-panel-heading studio-space"><div><h2>Cleaning history</h2><p>Actions applied during this session.</p></div></div>
+        <ol class="studio-history" id="studio-history"><li>No changes yet.</li></ol>
+      </section>
+      <section class="studio-panel" id="studio-panel-sql" role="tabpanel" aria-labelledby="studio-tab-sql" data-studio-panel="sql" tabindex="0" hidden>
+        <div class="studio-panel-heading"><div><h2>SQL Workbench</h2><p>Query the working dataset using local SQLite. Table name: <code>data</code>.</p></div></div>
+        <div class="studio-sql-grid">
+          <div class="studio-editor">
+            <label for="studio-query">SQL query</label><textarea id="studio-query" spellcheck="false" rows="9">SELECT * FROM data LIMIT 25;</textarea>
+            <div class="studio-actions studio-actions-editor">
+              <button type="button" class="studio-button accent" id="studio-run">Run query <span aria-hidden="true">▶</span></button>
+              <button type="button" class="studio-button" id="studio-cancel-query" disabled>Cancel</button>
+              <label class="studio-inline-label" for="studio-template">Examples</label><select id="studio-template"><option value="">Choose query</option><option value="preview">Preview rows</option><option value="count">Count records</option><option value="aggregate">Group and aggregate</option><option value="missing">Find missing values</option></select>
+            </div>
+            <p class="studio-muted studio-note">Read-only SELECT, WITH and EXPLAIN QUERY PLAN. Results capped at 1,000 rows; queries time out after 12 seconds.</p>
+          </div>
+          <aside class="studio-schema"><h3>Table schema</h3><p>Click a column to insert its quoted name into the editor.</p><div id="studio-schema"></div></aside>
+        </div>
+        <div class="studio-panel-heading studio-space"><div><h2>Query results</h2><p class="studio-message" id="studio-sql-status" role="status" aria-live="polite">Run a query to view its results.</p></div><button type="button" class="studio-button" id="studio-export-query" disabled>Export results ↓</button></div>
+        <div class="studio-table-scroll" id="studio-query-table" tabindex="0" aria-label="SQL results"></div>
+      </section>
+      <section class="studio-panel" id="studio-panel-chart" role="tabpanel" aria-labelledby="studio-tab-chart" data-studio-panel="chart" tabindex="0" hidden>
+        <div class="studio-panel-heading"><div><h2>Build a visualisation</h2><p>Choose your dimensions, measures and chart type.</p></div><button type="button" class="studio-button" id="studio-download-chart" disabled>Export chart PNG ↓</button></div>
+        <div class="studio-chart-controls">
+          <div><label for="studio-chart-type">Chart</label><select id="studio-chart-type"><option value="bar">Bar chart</option><option value="line">Line chart</option><option value="scatter">Scatter plot</option></select></div>
+          <div><label for="studio-chart-group" id="studio-chart-group-label">Group by</label><select id="studio-chart-group"></select></div>
+          <div><label for="studio-chart-method">Aggregation</label><select id="studio-chart-method"><option value="count">Count rows</option><option value="sum">Sum</option><option value="average">Average</option></select></div>
+          <div><label for="studio-chart-measure" id="studio-chart-measure-label">Measure</label><select id="studio-chart-measure"></select></div>
+        </div>
+        <p class="studio-message" id="studio-chart-status" role="status" aria-live="polite"></p>
+        <div class="studio-chart-wrap"><canvas id="studio-chart" role="img" aria-label="Data visualisation"></canvas></div>
+        <div class="studio-panel-heading studio-space"><div><h2>Chart data</h2><p>Values used to generate the selected visualisation.</p></div><button type="button" class="studio-button" id="studio-export-chart" disabled>Export chart data ↓</button></div>
+        <div class="studio-table-scroll" id="studio-chart-table" tabindex="0" aria-label="Chart data"></div>
+      </section>
+    </div>
+    <p class="studio-footnote">Session-only workspace. The app does not save imported data; refreshing clears the workspace. CSV exports escape text that could be interpreted as spreadsheet formulas. The sample dataset is synthetic and is provided for demonstration.</p>
+  </div>
+</Site>
+<script>
+  import { initializeStudio } from '../../lib/studio/app';
+  initializeStudio();
+</script>

@@ -317,3 +317,10 @@ em{font-family:var(--serif);font-weight:400}
 .scroll-progress { position: absolute; inset: 0 0 auto; height: 3px; overflow: hidden; pointer-events: none; z-index: 2; }
 .scroll-progress > span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #bd2637, #ff9aa3); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left center; }
 .embedded-preview .scroll-progress { display: none; }
+
+/* Data Studio is an independent workspace, accessible from every page. */
+.header-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.header-studio{border-color:#92505e;color:#ffb7c0;padding-inline:13px}
+.header-studio:hover,.header-studio[aria-current="page"]{background:#45232d;border-color:#b95a6b}
+@media(min-width:1181px){.nav .studio-nav-link{display:none}.header-actions .header-contact{padding-inline:13px}}
+@media(max-width:1180px){.header-actions{display:none}}

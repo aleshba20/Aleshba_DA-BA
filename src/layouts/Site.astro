@@ -6,10 +6,10 @@ import '../styles/global.css';
 const { title, description } = Astro.props;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const path = Astro.url.pathname;
-const activeSection = path === home ? 'home' : path.startsWith(home + 'projects/') ? 'projects' : path.startsWith(home + 'contact/') ? 'contact' : '';
+const activeSection = path === home ? 'home' : path.startsWith(home + 'projects/') ? 'projects' : path.startsWith(home + 'contact/') ? 'contact' : path.startsWith(home + 'data-studio/') ? 'studio' : '';
 const nav = [
   ['Home', 'home'], ['About', 'about'], ['Projects', 'projects'],
-  ['Experience', 'experience'], ['Education', 'milestones'], ['Certifications', 'certifications'], ['Contact', 'contact'],
+  ['Experience', 'experience'], ['Education', 'milestones'], ['Certifications', 'certifications'], ['Contact', 'contact'], ['Data Studio', 'studio'],
 ];
 ---
 <!doctype html>
@@ -33,9 +33,12 @@ const nav = [
       <div class="shell header-inner">
         <a class="identity" href={home}><span>AR</span>Aleshba Riaz Ali</a>
         <nav class="nav" id="navigation" aria-label="Main navigation">
-          {nav.map(([label, id]) => <a href={id === 'contact' ? home + 'contact/' : home + '#' + id} data-nav-section={id} aria-current={id === activeSection ? (id === 'contact' && path === home + 'contact/' ? 'page' : 'location') : undefined}>{label}</a>)}
+          {nav.map(([label, id]) => <a class={id === 'studio' ? 'studio-nav-link' : undefined} href={id === 'studio' ? home + 'data-studio/' : id === 'contact' ? home + 'contact/' : home + '#' + id} data-nav-section={id} aria-current={id === activeSection ? ((id === 'contact' || id === 'studio') ? 'page' : 'location') : undefined}>{label}</a>)}
         </nav>
-        <a class="button header-contact" href={home + 'contact/'}>Let’s talk <span aria-hidden="true">↗</span></a>
+        <div class="header-actions">
+          <a class="button header-studio" href={home + 'data-studio/'} aria-current={activeSection === 'studio' ? 'page' : undefined}>Data Studio <span aria-hidden="true">→</span></a>
+          <a class="button header-contact" href={home + 'contact/'}>Let’s talk <span aria-hidden="true">↗</span></a>
+        </div>
         <button class="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
       </div>
     </header>
