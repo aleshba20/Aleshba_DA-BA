@@ -7,7 +7,7 @@ const { title, description } = Astro.props;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nav = [
   ['Home', 'home'], ['About', 'about'], ['Projects', 'projects'],
-  ['Skills', 'skills'], ['Experience', 'experience'], ['Education', 'milestones'], ['Certifications', 'certifications'], ['Contact', 'contact'],
+  ['Experience', 'experience'], ['Education', 'milestones'], ['Certifications', 'certifications'], ['Contact', 'contact'],
 ];
 ---
 <!doctype html>
@@ -26,9 +26,9 @@ const nav = [
       <div class="shell header-inner">
         <a class="identity" href={home}><span>AR</span>Aleshba Riaz Ali</a>
         <nav class="nav" id="navigation" aria-label="Main navigation">
-          {nav.map(([label, id]) => <a href={home + '#' + id}>{label}</a>)}
+          {nav.map(([label, id]) => <a href={id === 'contact' ? home + 'contact/' : home + '#' + id} aria-current={id === 'contact' && Astro.url.pathname === home + 'contact/' ? 'page' : undefined}>{label}</a>)}
         </nav>
-        <a class="button header-contact" href={home + '#contact'}>Let’s talk <span aria-hidden="true">↗</span></a>
+        <a class="button header-contact" href={home + 'contact/'}>Let’s talk <span aria-hidden="true">↗</span></a>
         <button class="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
       </div>
     </header>

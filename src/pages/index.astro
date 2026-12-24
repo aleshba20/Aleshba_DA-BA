@@ -11,12 +11,6 @@ const skillStrip = [
   'Business Analysis', 'Requirements Gathering', 'Process Mapping', 'UAT',
   'React', 'FastAPI', 'JavaScript', 'Machine Learning', 'SEO',
 ];
-const skills = [
-  ['Analysis & reporting', 'Power BI', 'Power Query', 'Advanced Excel', 'KPI reporting'],
-  ['Data & development', 'SQL', 'MySQL', 'Python', 'Pandas', 'FastAPI'],
-  ['Software engineering & AI', 'React', 'Vite', 'Tailwind CSS', 'JavaScript', 'REST APIs', 'scikit-learn', 'Model evaluation'],
-  ['Business analysis', 'Requirements gathering', 'Process mapping', 'UAT', 'Stakeholder reporting', 'Content strategy', 'Technical SEO'],
-];
 const experience = [
   {
     date: 'Jun 2025 – Present',
@@ -108,7 +102,7 @@ const certifications = [
         <h1>Aleshba <span class="hero-surname">Riaz Ali</span></h1>
         <p class="hero-description">I build dashboards and software that turn business requirements into <em>practical, data-driven solutions.</em></p>
         <p class="hero-tools">Data Analytics · Software Engineering · IT Training</p>
-        <div class="actions"><a class="button primary" href="#projects">See my work <span aria-hidden="true">↘</span></a><a class="button" href="#contact">Get in touch</a></div>
+        <div class="actions"><a class="button primary" href="#projects">See my work <span aria-hidden="true">↘</span></a><a class="button" href={base + "contact/"}>Get in touch</a></div>
       </div>
       <figure class="portrait">
         <img src={base + 'images/portrait.webp'} alt="Aleshba Riaz Ali in a black blazer" width="800" height="1000" fetchpriority="high" />
@@ -142,10 +136,6 @@ const certifications = [
         </article>
       ))}
     </div>
-  </section>
-  <section class="shell section" id="skills">
-    <p class="eyebrow">Skills</p><h2>What I <em>work with.</em></h2>
-    <div class="skill-grid">{skills.map(([title, ...items]) => <article class="panel"><h3>{title}</h3><ul>{items.map(item => <li>{item}</li>)}</ul></article>)}</div>
   </section>
   <section class="shell section" id="experience">
     <p class="eyebrow">Experience</p><h2>Where I’ve <em>worked.</em></h2>
@@ -226,17 +216,14 @@ const certifications = [
   </section>
   <section class="shell section" id="contact">
     <div class="contact panel">
-  <div>
-    <p class="eyebrow">Contact</p>
-    <h2>Let’s <em>talk.</em></h2>
-    <p>For analytics roles, software projects, business intelligence or IT training enquiries.</p>
-  </div>
-  <div class="actions">
-    <a class="button primary" href="mailto:aleshba.riaz@gmail.com">Email Me <span aria-hidden="true">↗</span></a>
-    <a class="button" href="https://www.linkedin.com/in/aleshbaali/">LinkedIn</a>
-    <a class="button" href="https://github.com/aleshba20">GitHub</a>
-  </div>
-</div>
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s <em>talk.</em></h2>
+        <p>For analytics roles, software projects, business intelligence or IT training enquiries.</p>
+      </div>
+      <a class="button primary" href={base + 'contact/'}>Contact me <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
 </Site>
 
 <script>
