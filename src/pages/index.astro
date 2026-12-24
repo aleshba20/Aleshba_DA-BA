@@ -154,7 +154,16 @@ const certifications = [
         <div><p class="eyebrow">{date}</p><p class="experience-type">{employment}</p></div>
         <div>
           <h3>{role}</h3><p class="company">{company}</p><p>{detail}</p>
-          {metrics.length > 0 && <dl class="metrics experience-metrics">{metrics.map(({value, label}) => <div><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+          {metrics.length > 0 && (
+            <dl class:list={['metrics', 'experience-metrics', { 'single-metric': metrics.length === 1 }]} style={`--metric-columns: ${metrics.length}`}>
+              {metrics.map(({value, label}, i) => (
+                <div class="experience-metric-card" style={`--metric-delay: ${i * 80}ms`}>
+                  <dt>{label}</dt>
+                  <dd><span class="experience-metric-value" data-count-value={value} aria-hidden="true">{value}</span><span class="metric-sr">{value}</span></dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </article>
     ))}</div>
@@ -215,3 +224,48 @@ const certifications = [
   </div>
 </div>
 </Site>
+
+<script>
+  // Animate metrics once when they become visible; the full values remain accessible
+  // without JavaScript, and reduced-motion users see the static values immediately.
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const animateValue = (element: HTMLElement, delay: number) => {
+      const raw = element.dataset.countValue || '';
+      const match = raw.match(/^([\d,.]+)(.*)$/);
+      if (!match) return;
+      const number = Number(match[1].replace(/,/g, ''));
+      if (!Number.isFinite(number)) return;
+      const decimals = match[1].split('.')[1]?.length || 0;
+      const format = new Intl.NumberFormat('en-US', {
+        useGrouping: match[1].includes(','),
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+      const duration = 850;
+      const start = performance.now() + delay;
+      const frame = (now: number) => {
+        if (reducedMotion.matches) {
+          element.textContent = raw;
+          return;
+        }
+        const progress = Math.max(0, Math.min(1, (now - start) / duration));
+        const eased = 1 - Math.pow(1 - progress, 3);
+        element.textContent = progress >= 1 ? raw : format.format(number * eased) + match[2];
+        if (progress < 1) window.requestAnimationFrame(frame);
+      };
+      window.requestAnimationFrame(frame);
+    };
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('metrics-revealed');
+        entry.target.querySelectorAll<HTMLElement>('[data-count-value]').forEach((element, i) => {
+          animateValue(element, i * 80);
+        });
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.22 });
+    document.querySelectorAll('.experience-metrics').forEach(group => observer.observe(group));
+  }
+</script>
