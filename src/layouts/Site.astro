@@ -7,7 +7,7 @@ const { title, description } = Astro.props;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const nav = [
   ['Home', 'home'], ['About', 'about'], ['Projects', 'projects'],
-  ['Skills', 'skills'], ['Experience', 'experience'], ['Contact', 'contact'],
+  ['Skills', 'skills'], ['Experience', 'experience'], ['Milestones', 'milestones'], ['Contact', 'contact'],
 ];
 ---
 <!doctype html>
@@ -33,7 +33,7 @@ const nav = [
       </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="shell footer"><span>© {new Date().getFullYear()} Aleshba Riaz Ali</span><span>Business Analytics · Business Intelligence · IT Training</span></footer>
+    <footer class="shell footer"><span>© {new Date().getFullYear()} Aleshba Riaz Ali</span><span>Data Analytics · Software Engineering · IT Training</span></footer>
     <script>
       const button = document.querySelector<HTMLButtonElement>('.menu');
       const navigation = document.querySelector<HTMLElement>('.nav');
