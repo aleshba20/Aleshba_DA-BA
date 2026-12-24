@@ -101,7 +101,7 @@ const certifications = [
         <p class="intro">Hi, I’m</p>
         <h1>Aleshba <span class="hero-surname">Riaz Ali</span></h1>
         <p class="hero-description">I build dashboards and software that turn business requirements into <em>practical, data-driven solutions.</em></p>
-        <p class="hero-tools">Data Analytics · Software Engineering · IT Training</p>
+        <p class="hero-tools">Data Analytics · Business Intelligence · Software Engineering</p>
         <div class="actions"><a class="button primary" href="#projects">See my work <span aria-hidden="true">↘</span></a><a class="button" href={base + "contact/"}>Get in touch</a></div>
       </div>
       <figure class="portrait">
@@ -117,7 +117,30 @@ const certifications = [
   </div>
   <section class="shell section about" id="about">
     <p class="eyebrow">About</p>
-    <div><h2>Analytics, software engineering <em>& IT training.</em></h2><p>I work with business teams to define reporting requirements, check data quality, and build dashboards and web applications. My experience spans education, airport operations, and e-commerce, where I’ve used data to answer questions about enrolment, operational records, and sales performance.</p><p>I graduated with First Class Honours in Information Technology from Middlesex University Dubai. My technical work connects data analysis, full-stack development and applied machine learning, including financial trend analysis and forecast evaluation.</p></div>
+    <div class="about-content">
+      <h2>Data analytics, business intelligence <em>& software engineering.</em></h2>
+      <p>First-Class Honours IT graduate from Middlesex University with 3+ years of experience across technical training, software development and analytics.</p>
+      <p>At Leaders Training Centre, I established the IT department from the ground up, expanded its training portfolio across 5+ technical disciplines, including Data Analytics, Microsoft Office, Python Programming, Web Development and Computer Science, and independently developed two institutional websites.</p>
+      <p>My project portfolio spans financial analytics, full-stack development, machine learning and AI-powered computer vision, with technical expertise in Python, SQL, Power BI, Excel, React and FastAPI.</p>
+      <p>I combine business understanding, analytical thinking and technical expertise to develop practical solutions and support data-driven decision-making.</p>
+      <div class="about-focus">
+        <p class="eyebrow">Professional focus</p>
+        <div class="focus-labels"><div><strong>80%</strong><span>Data &amp; Business Analytics</span></div><div><strong>20%</strong><span>Software Engineering</span></div></div>
+        <div class="focus-track" aria-hidden="true"><span></span><span></span></div>
+      </div>
+      <dl class="about-stats">
+        {[
+          ['3+', 'Years of experience'],
+          ['5+', 'Technical disciplines'],
+          ['2', 'Institutional websites developed'],
+          ['1', 'IT department established'],
+          ['1,464', 'Historical financial records analysed'],
+          ['1,000+', 'Computer vision dataset images'],
+          ['129', 'Automated software tests passed'],
+          ['First Class', 'Honours degree classification'],
+        ].map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    </div>
   </section>
   <section class="shell section" id="projects">
     <p class="eyebrow">Projects</p><h2>Selected <em>case studies.</em></h2>
@@ -278,3 +301,22 @@ const certifications = [
     document.querySelectorAll('.education-entry').forEach(entry => educationObserver.observe(entry));
   }
 </script>
+
+<style>
+  .about-content > p + p { margin-top: 0.85rem; }
+  .about-focus { margin-top: 2rem; padding: 1.5rem 0; border-top: 1px solid #38343b; border-bottom: 1px solid #38343b; }
+  .focus-labels { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+  .focus-labels > div { display: flex; flex-direction: column; gap: .3rem; }
+  .focus-labels > div:last-child { text-align: right; }
+  .focus-labels strong { font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1; color: #ed98a8; }
+  .focus-labels > div:last-child strong { color: inherit; }
+  .focus-labels span { font-size: .9rem; }
+  .focus-track { display: flex; height: 10px; border-radius: 10px; overflow: hidden; gap: 3px; }
+  .focus-track span:first-child { flex: 8; background: #ed98a8; }
+  .focus-track span:last-child { flex: 2; background: #77747e; }
+  .about-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1.5rem; margin: 1rem 0 0; }
+  .about-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .45rem; padding: 1.2rem 0; border-bottom: 1px solid #38343b; min-width: 0; }
+  .about-stats dd { margin: 0; font-size: clamp(1.5rem,3.5vw,2.5rem); font-weight: 700; color: #ed98a8; line-height: 1.15; }
+  .about-stats dt { font-size: .9rem; line-height: 1.5; }
+  @media (max-width: 480px) { .about-stats { gap: 0 .8rem; } .focus-labels span { font-size: .8rem; } }
+</style>
