@@ -432,3 +432,28 @@ const certifications = [
   @keyframes portrait-enter { from { opacity: 0; transform: translateX(24px) scale(.98); } to { opacity: 1; transform: translateX(0) scale(1); } }
   @keyframes location-pulse { 0%,100% { box-shadow: 0 0 0 0 #ed526d00; } 35% { box-shadow: 0 0 0 6px #ed526d30; } 75% { box-shadow: 0 0 0 9px #ed526d00; } }
 </style>
+
+<script>
+  const about = document.querySelector<HTMLElement>('#about');
+  if (about && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const items = about.querySelectorAll<HTMLElement>('.about-content > h2, .about-content > p, .about-focus, .about-stats > div');
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('about-visible');
+        reveal.unobserve(entry.target);
+      }
+    }, { threshold: .12 });
+    items.forEach(item => { item.classList.add('about-animate'); reveal.observe(item); });
+  }
+</script>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .about-animate { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1); }
+    .about-animate.about-visible { opacity: 1; transform: translateY(0); }
+    .about-stats > div:nth-child(even) { transition-delay: .10s; }
+    .about-focus.about-animate .focus-track { transform: scaleX(0); transform-origin: left; transition: transform .95s cubic-bezier(.2,.7,.2,1) .15s; }
+    .about-focus.about-visible .focus-track { transform: scaleX(1); }
+    .about-stats > div:hover dd { filter: brightness(1.18); }
+  }
+</style>
