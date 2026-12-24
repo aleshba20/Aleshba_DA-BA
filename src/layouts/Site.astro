@@ -5,6 +5,8 @@ import '../styles/global.css';
 
 const { title, description } = Astro.props;
 const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const path = Astro.url.pathname;
+const activeSection = path === home ? 'home' : path.startsWith(home + 'projects/') ? 'projects' : path.startsWith(home + 'contact/') ? 'contact' : '';
 const nav = [
   ['Home', 'home'], ['About', 'about'], ['Projects', 'projects'],
   ['Experience', 'experience'], ['Education', 'milestones'], ['Certifications', 'certifications'], ['Contact', 'contact'],
@@ -17,6 +19,10 @@ const nav = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0d0d10" />
+    <script is:inline>
+      // Hover-preview iframes should never share navigation animations.
+      if (window.self !== window.top) document.documentElement.classList.add('embedded-preview');
+    </script>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}favicon.svg`} />
     <title>{title}</title>
   </head>
@@ -26,7 +32,7 @@ const nav = [
       <div class="shell header-inner">
         <a class="identity" href={home}><span>AR</span>Aleshba Riaz Ali</a>
         <nav class="nav" id="navigation" aria-label="Main navigation">
-          {nav.map(([label, id]) => <a href={id === 'contact' ? home + 'contact/' : home + '#' + id} aria-current={id === 'contact' && Astro.url.pathname === home + 'contact/' ? 'page' : undefined}>{label}</a>)}
+          {nav.map(([label, id]) => <a href={id === 'contact' ? home + 'contact/' : home + '#' + id} data-nav-section={id} aria-current={id === activeSection ? (id === 'contact' && path === home + 'contact/' ? 'page' : 'location') : undefined}>{label}</a>)}
         </nav>
         <a class="button header-contact" href={home + 'contact/'}>Let’s talk <span aria-hidden="true">↗</span></a>
         <button class="menu" aria-controls="navigation" aria-expanded="false" hidden>Menu</button>
@@ -54,6 +60,44 @@ const nav = [
             button.focus();
           }
         });
+      }
+
+      // Keep navigation synchronized with the visible homepage section without
+      // modifying the URL or interrupting normal anchor scrolling.
+      const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-section]'));
+      if (document.getElementById('home') && sectionLinks.length) {
+        const sections = sectionLinks.flatMap(link => {
+          const id = link.dataset.navSection;
+          const section = id ? document.getElementById(id) : null;
+          return id && section ? [{ id, section }] : [];
+        });
+        const header = document.querySelector<HTMLElement>('.header');
+        let pending = false;
+        function updateCurrentSection() {
+          pending = false;
+          const boundary = (header?.getBoundingClientRect().bottom || 0) + Math.min(120, window.innerHeight * .18);
+          let active = sections[0]?.id || 'home';
+          for (const { id, section } of sections) {
+            if (section.getBoundingClientRect().top <= boundary) active = id;
+          }
+          if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) active = sections.at(-1)?.id || active;
+          sectionLinks.forEach(link => {
+            if (link.dataset.navSection === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        function scheduleSectionUpdate() {
+          if (!pending) { pending = true; window.requestAnimationFrame(updateCurrentSection); }
+        }
+        updateCurrentSection();
+        window.addEventListener('scroll', scheduleSectionUpdate, { passive: true });
+        window.addEventListener('resize', scheduleSectionUpdate);
+        window.addEventListener('hashchange', scheduleSectionUpdate);
+        window.addEventListener('pageshow', scheduleSectionUpdate);
+        document.fonts?.ready.then(scheduleSectionUpdate);
+        if (header && 'ResizeObserver' in window) new ResizeObserver(scheduleSectionUpdate).observe(header);
+        // Filter changes alter the document's section offsets.
+        document.addEventListener('portfolio:filter', scheduleSectionUpdate);
       }
     </script>
   </body>

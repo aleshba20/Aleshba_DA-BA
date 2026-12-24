@@ -7,6 +7,7 @@ const projects = defineCollection({
     title: z.string(),
     summary: z.string(),
     tags: z.array(z.string()),
+    categories: z.array(z.enum(['data-analytics', 'business-analysis', 'software-engineering'])).default([]),
     order: z.number(),
     featured: z.boolean().default(false),
     image: z.string().optional(),

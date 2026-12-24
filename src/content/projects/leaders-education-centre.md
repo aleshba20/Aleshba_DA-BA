@@ -2,6 +2,7 @@
 title: Leaders Education Centre Website
 summary: Originated the design concept and independently developed the original institutional website, shaping its visual identity, information architecture and enquiry experience.
 tags: [HTML, CSS, JavaScript, PHP, Technical SEO]
+categories: [business-analysis, software-engineering]
 order: 2
 live: https://leadersedu.qa/
 image: images/leaders-education-centre.webp

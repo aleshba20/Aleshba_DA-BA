@@ -2,6 +2,7 @@
 title: PlantPalace — E-commerce Store
 summary: Led the frontend team in designing a responsive e-commerce experience for plant enthusiasts, using React, Vite and Tailwind CSS.
 tags: [React, Vite, Tailwind CSS, JavaScript, UI/UX, Team Leadership]
+categories: [software-engineering]
 order: 4
 image: images/plantpalace.webp
 imageAlt: PlantPalace online store homepage featuring indoor and outdoor plants

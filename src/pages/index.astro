@@ -8,6 +8,18 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featuredProject = projects.find(project => project.id === 'apple-financial-analytics');
 const otherProjects = projects.filter(project => project.id !== featuredProject?.id);
+const projectFilters = [
+  { value: 'all', label: 'All projects' },
+  { value: 'data-analytics', label: 'Data Analytics' },
+  { value: 'business-analysis', label: 'Business Analysis' },
+  { value: 'software-engineering', label: 'Software Engineering' },
+];
+const heroNodes = [
+  [5, 18, 3, 0], [12, 75, 4, 1.3], [19, 39, 2, 2.7],
+  [29, 10, 3, 1.8], [36, 85, 3, 3.2], [50, 23, 4, .6],
+  [57, 60, 3, 2.2], [64, 8, 2, 3.4], [71, 92, 3, 1.2],
+  [83, 14, 4, 2.8], [92, 63, 3, .9], [96, 32, 2, 3.8],
+];
 const contributions = [
   { title: 'Data Analytics', summary: 'Prepared and analysed historical financial data, built SQL queries and visualised trends in an interactive dashboard.', skills: ['Python', 'SQL', 'Data Visualisation'], evidence: 'Apple Financial Analytics', link: 'apple-financial-analytics' },
   { title: 'Business Analysis', summary: 'Identified training demand, structured course information and translated prospective student needs into an improved enquiry experience.', skills: ['Requirements Analysis', 'Process Analysis', 'Content Strategy'], evidence: 'Leaders Training Centre', link: 'leaders-training-centre-website' },
@@ -105,6 +117,11 @@ const certifications = [
 ---
 <Site title="Aleshba Riaz Ali | Analytics & Software Engineering" description="Portfolio of Aleshba Riaz Ali: data analytics, business intelligence, software engineering, machine learning and IT training.">
   <section class="hero grid-backdrop" id="home">
+    <div class="hero-atmosphere" aria-hidden="true">
+      <div class="hero-ambient-glow"></div>
+      <div class="hero-data-grid"></div>
+      {heroNodes.map(([x, y, size, delay]) => <span class="hero-data-node" style={`--x:${x}%;--y:${y}%;--size:${size}px;--delay:${delay}s`}></span>)}
+    </div>
     <div class="shell hero-grid">
       <div class="hero-copy">
         <span class="eyebrow badge"><i></i> Based in Doha, Qatar</span>
@@ -155,11 +172,20 @@ const certifications = [
   </section>
   <section class="shell section" id="projects">
     <p class="eyebrow">Projects</p><h2>Selected <em>case studies.</em></h2>
-    {featuredProject && <FeaturedCaseStudy project={featuredProject} />}
-    {otherProjects.length > 0 && <h3 class="other-projects-heading">More case studies</h3>}
-    <div class="project-grid other-projects">
+    <div class="project-filter-bar" data-project-filters hidden>
+      <div class="project-filter-buttons" role="group" aria-label="Filter projects by discipline">
+        {projectFilters.map(({value, label}) => {
+          const count = value === 'all' ? projects.length : projects.filter(project => project.data.categories.some(category => category === value)).length;
+          return <button type="button" data-project-filter={value} aria-pressed={value === 'all'}>{label}<span class="filter-count" aria-hidden="true">{count}</span></button>;
+        })}
+      </div>
+      <p class="filter-status" role="status" aria-live="polite" data-filter-status>Showing {projects.length} projects</p>
+    </div>
+    {featuredProject && <div class="featured-wrapper" data-featured-filter data-project-filter-item data-categories={featuredProject.data.categories.join(' ')}><FeaturedCaseStudy project={featuredProject} /></div>}
+    {otherProjects.length > 0 && <h3 class="other-projects-heading" data-other-heading>More case studies</h3>}
+    <div class="project-grid other-projects" data-other-projects>
       {otherProjects.map(({ id, data }) => (
-        <article class:list={['project-card', { featured: data.featured }]}>
+        <article class:list={['project-card', { featured: data.featured }]} data-project-filter-item data-categories={data.categories.join(' ')}>
           <a class="card-link" href={base + 'projects/' + id + '/'} aria-label={'View case study: ' + data.title}>
             <ProjectVisual project={data} />
             <div class="card-body">
@@ -172,6 +198,7 @@ const certifications = [
         </article>
       ))}
     </div>
+    <p class="filter-empty" data-filter-empty hidden>No case studies in this category yet.</p>
   </section>
   <aside id="case-preview" class="case-preview" hidden aria-hidden="true">
     <div class="case-preview-label">LIVE CASE STUDY PREVIEW <span>↗</span></div>
@@ -419,6 +446,7 @@ const certifications = [
       animation = window.requestAnimationFrame(tick);
     } catch { /* Preview remains static if frame access is unavailable. */ }
   });
+  document.addEventListener('portfolio:filter', hidePreview);
   window.addEventListener('scroll', hidePreview, { passive: true });
   window.addEventListener('resize', hidePreview);
   window.addEventListener('keydown', e => { if (e.key === 'Escape') hidePreview(); });
@@ -489,7 +517,7 @@ const certifications = [
 
 <script>
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #projects > .other-projects-heading, #projects > .featured-study, #contributions > h2, #contributions .contribution-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
+    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #projects > .other-projects-heading, #projects > .featured-wrapper, #contributions > h2, #contributions .contribution-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
     const reveal = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -538,5 +566,79 @@ const certifications = [
     .timeline article.page-reveal.page-revealed::before { background: #ff5260; border-color: #ff9aa3; box-shadow: 0 0 0 5px #ff526023; }
     .timeline article.page-reveal:not(:last-child)::after { transform-origin: top; transform: scaleY(0); transition: transform .7s ease .18s; }
     .timeline article.page-reveal.page-revealed:not(:last-child)::after { transform: scaleY(1); }
+  }
+</style>
+
+<script>
+  const filterBar = document.querySelector<HTMLElement>('[data-project-filters]');
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-project-filter]'));
+  const filterItems = Array.from(document.querySelectorAll<HTMLElement>('[data-project-filter-item]'));
+  const featuredItem = document.querySelector<HTMLElement>('[data-featured-filter]');
+  const otherHeading = document.querySelector<HTMLElement>('[data-other-heading]');
+  const otherGrid = document.querySelector<HTMLElement>('[data-other-projects]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+  const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
+  if (filterBar && buttons.length && filterItems.length) {
+    const applyFilter = (category: string) => {
+      document.dispatchEvent(new Event('portfolio:filter'));
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.projectFilter === category)));
+      let shown = 0;
+      let shownOthers = 0;
+      filterItems.forEach(item => {
+        const matches = category === 'all' || (item.dataset.categories || '').split(' ').includes(category);
+        item.hidden = !matches;
+        if (matches) {
+          shown++;
+          if (item !== featuredItem) shownOthers++;
+          // A filter action should make its results immediately readable, even if
+          // the page's scroll-reveal observer has not reached those cards yet.
+          item.classList.add('page-revealed');
+        }
+      });
+      if (otherHeading) otherHeading.hidden = !featuredItem || featuredItem.hidden || shownOthers === 0;
+      if (otherGrid) {
+        otherGrid.hidden = shownOthers === 0;
+        otherGrid.dataset.visibleCount = String(shownOthers);
+      }
+      if (empty) empty.hidden = shown > 0;
+      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'project' : 'projects'}`;
+    };
+    filterBar.hidden = false;
+    buttons.forEach(button => button.addEventListener('click', () => applyFilter(button.dataset.projectFilter || 'all')));
+  }
+</script>
+<style>
+  .hero { position: relative; isolation: isolate; overflow: hidden; }
+  .hero-grid { position: relative; z-index: 1; }
+  .hero-atmosphere { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .hero-ambient-glow { position: absolute; inset: -25%; background: radial-gradient(ellipse at 24% 36%, #8f26402f 0%, transparent 48%), radial-gradient(ellipse at 77% 66%, #d2425636 0%, transparent 34%); opacity: .85; }
+  .hero-data-grid { position: absolute; inset: -64px; background-image: linear-gradient(#ff829511 1px, transparent 1px), linear-gradient(90deg,#ff829511 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(125deg,transparent 12%,#0009 45%,#000 100%); opacity: .5; }
+  .hero-data-node { position: absolute; left: var(--x); top: var(--y); width: var(--size); height: var(--size); border-radius: 50%; background: #ff9aa3; box-shadow: 0 0 12px 2px #ff526067; opacity: .30; }
+  .hero-data-node::after { content: ''; position: absolute; left: 50%; top: 50%; height: 1px; width: clamp(35px,7vw,100px); background: linear-gradient(90deg,#ff526059,transparent); transform: translateY(-50%); }
+  .project-filter-bar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: space-between; margin: 0 0 22px; }
+  .project-filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+  .project-filter-buttons button { border: 1px solid var(--line); border-radius: 999px; padding: 9px 13px; font-size: .8rem; font-weight: 600; color: var(--muted); background: var(--panel); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; }
+  .project-filter-buttons button:hover { border-color: #89535f; color: var(--text); }
+  .project-filter-buttons button[aria-pressed="true"] { background: #512630; border-color: #ce5365; color: #ffd5d9; }
+  .filter-count { color: inherit; background: #ffffff12; min-width: 20px; padding: 1px 5px; text-align: center; border-radius: 999px; font-size: .72rem; }
+  .filter-status { font-size: .8rem; color: var(--muted); }
+  @media (min-width: 950px) {
+    .other-projects[data-visible-count="2"] { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .other-projects[data-visible-count="1"] { grid-template-columns: minmax(0,1fr); max-width: 560px; }
+  }
+  .filter-empty { border: 1px solid var(--line); border-radius: 14px; padding: 20px; color: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-ambient-glow { animation: ambient-flow 14s ease-in-out infinite alternate; }
+    .hero-data-grid { animation: grid-drift 24s linear infinite; }
+    .hero-data-node { animation: node-glow 5.5s var(--delay) ease-in-out infinite; }
+    .project-filter-buttons button { transition: color .2s ease, border-color .2s ease, background .2s ease; }
+    @keyframes ambient-flow { from { transform: translate(-3%, -1%) scale(1); opacity: .72; } to { transform: translate(5%, 4%) scale(1.12); opacity: 1; } }
+    @keyframes grid-drift { to { transform: translate(48px, 48px); } }
+    @keyframes node-glow { 0%,100% { opacity: .23; transform: scale(.85); } 50% { opacity: .85; transform: scale(1.18); } }
+  }
+  @media (max-width: 640px) {
+    .project-filter-buttons { gap: 6px; }
+    .project-filter-buttons button { padding: 8px 10px; font-size: .75rem; }
+    .hero-data-node:nth-of-type(even) { display: none; }
   }
 </style>

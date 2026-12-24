@@ -2,6 +2,7 @@
 title: Apple Financial Analytics Dashboard
 summary: I built a dashboard to analyse Apple’s historical stock prices and trading volume, and tested whether a Random Forest forecast improved on a naïve baseline.
 tags: [Python, MySQL, FastAPI, React, scikit-learn]
+categories: [data-analytics, software-engineering]
 order: 1
 featured: true
 image: images/apple-financial-analytics.webp

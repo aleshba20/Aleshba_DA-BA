@@ -288,3 +288,27 @@ em{font-family:var(--serif);font-weight:400}
 .contact-thanks p a {color:#ff9aa3;overflow-wrap:anywhere}
 @media(max-width:760px) {.contact-page-grid {grid-template-columns:1fr;gap:36px}.contact-intro h1,.contact-thanks h1 {font-size:clamp(3.4rem, 12vw, 5rem)}.contact-direct {margin-top:22px}}
 @media(prefers-reduced-motion:no-preference) {.contact-intro,.contact-form {animation:detailEnter 500ms cubic-bezier(.2,.7,.3,1) both}.contact-form {animation-delay:80ms}.contact-field input,.contact-field textarea {transition:border-color 150ms,box-shadow 150ms}}
+
+/* Section-aware navigation retains regular anchor and page links. */
+.nav a[aria-current="location"], .nav a[aria-current="page"] { color: #ffb7c0; background: #45232d; box-shadow: inset 0 0 0 1px #a44d5d80; }
+@media (prefers-reduced-motion: no-preference) {
+  .nav a { transition: color .18s ease, background .18s ease, box-shadow .18s ease; }
+}
+/* Native cross-document transitions on same-origin navigation. No client router,
+   link interception, dependency or network request is needed. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.embedded-preview) .header { view-transition-name: portfolio-header; }
+  ::view-transition-old(root) { animation: portfolio-exit .17s ease-in both; }
+  ::view-transition-new(root) { animation: portfolio-enter .3s cubic-bezier(.2,.7,.2,1) both; }
+  ::view-transition-old(portfolio-header), ::view-transition-new(portfolio-header) { animation: none; mix-blend-mode: normal; }
+  @keyframes portfolio-exit { to { opacity: 0; } }
+  @keyframes portfolio-enter { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  @supports not (view-transition-name: root) {
+    html:not(.embedded-preview) main { animation: portfolio-enter .28s ease-out both; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

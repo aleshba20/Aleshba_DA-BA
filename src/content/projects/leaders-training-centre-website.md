@@ -2,6 +2,7 @@
 title: Leaders Training Centre Website
 summary: Course content strategy and technical SEO for the original institutional website, focused on prospective students and enquiries.
 tags: [Content Strategy, Technical SEO, Web Development, Keyword Research]
+categories: [business-analysis]
 order: 3
 live: https://leaders.qa/
 image: images/leaders-training-centre-website.webp
