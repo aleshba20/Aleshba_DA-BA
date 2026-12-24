@@ -149,3 +149,8 @@ em{font-family:var(--serif);font-weight:400}
 @media(min-width:861px) and (max-width:1050px){.header-contact{display:none}.nav a{padding-inline:9px}}
 
 @media(min-width:641px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.experience-type{font-size:.8rem;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+.experience-metrics{margin-bottom:0;padding-top:5px;gap:12px 24px}
+.experience-metrics dd{color:#ff9aa3;font-variant-numeric:tabular-nums}
+.experience-metrics dt{max-width:23ch}
