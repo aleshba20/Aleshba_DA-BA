@@ -160,6 +160,10 @@ const certifications = [
       ))}
     </div>
   </section>
+  <aside id="case-preview" class="case-preview" hidden aria-hidden="true">
+    <div class="case-preview-label">LIVE CASE STUDY PREVIEW <span>↗</span></div>
+    <div class="case-preview-window"><iframe title="Case study preview" tabindex="-1" loading="lazy"></iframe></div>
+  </aside>
   <section class="shell section" id="experience">
     <p class="eyebrow">Experience</p><h2>Where I’ve <em>worked.</em></h2>
     <div class="timeline">{experience.map(({ date, role, company, employment, detail, metrics }) => (
@@ -319,4 +323,74 @@ const certifications = [
   .about-stats dd { margin: 0; font-size: clamp(1.5rem,3.5vw,2.5rem); font-weight: 700; color: #ed98a8; line-height: 1.15; }
   .about-stats dt { font-size: .9rem; line-height: 1.5; }
   @media (max-width: 480px) { .about-stats { gap: 0 .8rem; } .focus-labels > div > span { font-size: .8rem; } }
+</style>
+
+<script>
+  const preview = document.querySelector<HTMLElement>('#case-preview');
+  const frame = preview?.querySelector('iframe');
+  const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let timer = 0;
+  let animation = 0;
+  let active: HTMLAnchorElement | null = null;
+  function hidePreview() {
+    window.clearTimeout(timer);
+    window.cancelAnimationFrame(animation);
+    active = null;
+    if (preview) preview.hidden = true;
+  }
+  function positionPreview(link: HTMLAnchorElement) {
+    if (!preview) return;
+    const rect = link.getBoundingClientRect();
+    const width = Math.min(420, window.innerWidth - 32);
+    const height = Math.min(480, window.innerHeight - 32);
+    const left = rect.right + width + 16 <= window.innerWidth ? rect.right + 12 : rect.left - width - 12 >= 16 ? rect.left - width - 12 : Math.max(16, Math.min(rect.left + 24, window.innerWidth - width - 16));
+    preview.style.left = left + 'px';
+    preview.style.top = Math.max(16, Math.min(rect.top, window.innerHeight - height - 16)) + 'px';
+  }
+  document.querySelectorAll<HTMLAnchorElement>('#projects .card-link').forEach(link => {
+    link.addEventListener('pointerenter', () => {
+      if (!motion.matches || window.innerWidth < 850 || !preview || !frame) return;
+      hidePreview();
+      active = link;
+      timer = window.setTimeout(() => {
+        if (active !== link) return;
+        positionPreview(link);
+        preview.hidden = false;
+        frame.src = link.href;
+      }, 350);
+    });
+    link.addEventListener('pointerleave', hidePreview);
+    link.addEventListener('click', hidePreview);
+  });
+  frame?.addEventListener('load', () => {
+    if (!active || !preview || preview.hidden) return;
+    try {
+      const doc = frame.contentDocument;
+      const win = frame.contentWindow;
+      if (!doc || !win) return;
+      const root = doc.scrollingElement;
+      if (!root) return;
+      root.scrollTop = 0;
+      window.cancelAnimationFrame(animation);
+      const start = performance.now() + 650;
+      const tick = (now: number) => {
+        if (!active || preview.hidden || !motion.matches) return;
+        const max = Math.max(0, root.scrollHeight - root.clientHeight);
+        root.scrollTop = Math.min(max, Math.max(0, now - start) * 0.075);
+        if (root.scrollTop < max || now < start) animation = window.requestAnimationFrame(tick);
+      };
+      animation = window.requestAnimationFrame(tick);
+    } catch { /* Preview remains static if frame access is unavailable. */ }
+  });
+  window.addEventListener('scroll', hidePreview, { passive: true });
+  window.addEventListener('resize', hidePreview);
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') hidePreview(); });
+  motion.addEventListener('change', hidePreview);
+</script>
+<style>
+  .case-preview[hidden] { display: none; }
+  .case-preview { position: fixed; z-index: 1000; width: min(420px, calc(100vw - 32px)); height: min(480px, calc(100vh - 32px)); background: #101012; border: 1px solid #66505a; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 60px #000a; pointer-events: none; }
+  .case-preview-label { height: 38px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; font-size: 10px; letter-spacing: .12em; color: #ed98a8; }
+  .case-preview-window { height: calc(100% - 38px); overflow: hidden; }
+  .case-preview iframe { display: block; border: 0; width: 100%; height: 100%; background: #101012; pointer-events: none; }
 </style>
