@@ -9,10 +9,12 @@ const skillStrip = [
   'Power BI', 'SQL', 'Python', 'Advanced Excel', 'DAX', 'Power Query',
   'Data Modelling', 'Dashboard Design', 'Data Storytelling', 'KPI Reporting',
   'Business Analysis', 'Requirements Gathering', 'Process Mapping', 'UAT',
+  'React', 'FastAPI', 'JavaScript', 'Machine Learning', 'SEO',
 ];
 const skills = [
   ['Analysis & reporting', 'Power BI', 'Power Query', 'Advanced Excel', 'KPI reporting'],
   ['Data & development', 'SQL', 'MySQL', 'Python', 'Pandas', 'FastAPI'],
+  ['Software engineering & AI', 'React', 'JavaScript', 'REST APIs', 'scikit-learn', 'Model evaluation'],
   ['Business analysis', 'Requirements gathering', 'Process mapping', 'UAT', 'Stakeholder reporting'],
 ];
 const experience = [
@@ -21,15 +23,15 @@ const experience = [
   ['Oct 2020 – Apr 2021', 'Data Analyst', 'Qatar Online', 'Analysed e-commerce activity and built SQL and Excel reports for conversion, retention, and inventory turnover.'],
 ];
 ---
-<Site title="Aleshba Riaz Ali | Analytics Portfolio" description="Business analytics, business intelligence, and IT training portfolio of Aleshba Riaz Ali.">
+<Site title="Aleshba Riaz Ali | Analytics & Software Engineering" description="Portfolio of Aleshba Riaz Ali: data analytics, business intelligence, software engineering, machine learning and IT training.">
   <section class="hero grid-backdrop" id="home">
     <div class="shell hero-grid">
       <div class="hero-copy">
         <span class="eyebrow badge"><i></i> Based in Doha, Qatar</span>
         <p class="intro">Hi, I’m</p>
         <h1>Aleshba <span class="hero-surname">Riaz Ali</span></h1>
-        <p class="hero-description">I build dashboards and reports that help teams <em>make sense of their data.</em></p>
-        <p class="hero-tools">Business Analytics · Business Intelligence · IT Trainer</p>
+        <p class="hero-description">I build dashboards and software that turn business requirements into <em>practical, data-driven solutions.</em></p>
+        <p class="hero-tools">Data Analytics · Software Engineering · IT Training</p>
         <div class="actions"><a class="button primary" href="#projects">See my work <span aria-hidden="true">↘</span></a><a class="button" href="#contact">Get in touch</a></div>
       </div>
       <figure class="portrait">
@@ -45,7 +47,7 @@ const experience = [
   </div>
   <section class="shell section about" id="about">
     <p class="eyebrow">About</p>
-    <div><h2>Analytics, web development <em>& IT training.</em></h2><p>I work with business teams to define reporting requirements, check data quality, and build dashboards. My experience spans education, airport operations, and e-commerce, where I’ve used data to answer questions about enrolment, operational records, and sales performance.</p></div>
+    <div><h2>Analytics, software engineering <em>& IT training.</em></h2><p>I work with business teams to define reporting requirements, check data quality, and build dashboards and web applications. My experience spans education, airport operations, and e-commerce, where I’ve used data to answer questions about enrolment, operational records, and sales performance.</p><p>I graduated with First Class Honours in Information Technology from Middlesex University Dubai. My technical work connects data analysis, full-stack development and applied machine learning, including financial trend analysis and forecast evaluation.</p></div>
   </section>
   <section class="shell section" id="projects">
     <p class="eyebrow">Projects</p><h2>Selected <em>case studies.</em></h2>
@@ -73,12 +75,38 @@ const experience = [
     <p class="eyebrow">Experience</p><h2>Where I’ve <em>worked.</em></h2>
     <div class="timeline">{experience.map(([date, role, company, detail]) => <article><p class="eyebrow">{date}</p><div><h3>{role}</h3><p class="company">{company}</p><p>{detail}</p></div></article>)}</div>
   </section>
+  <section class="shell section" id="milestones">
+    <p class="eyebrow">Education &amp; professional updates</p><h2>Qualifications <em>and learning.</em></h2>
+    <div class="milestone-grid">
+      <article class="panel milestone">
+        <p class="eyebrow">Education · 2025</p>
+        <h3>BSc (Hons) Information Technology</h3>
+        <p class="company">Middlesex University Dubai</p>
+        <p>First Class Honours</p>
+      </article>
+      <article class="panel milestone">
+        <p class="eyebrow">Education · 2024</p>
+        <h3>Advanced Diploma in Software Engineering</h3>
+        <p class="company">Aptech</p>
+        <p>Distinction · 90% overall</p>
+      </article>
+      <article class="panel milestone milestone-update">
+        <p class="eyebrow">LinkedIn update · Certification</p>
+        <h3>Digital marketing certification</h3>
+        <p>Completed training covering social media marketing, search engine optimisation, content planning, paid advertising and performance measurement.</p>
+        <div class="tags">
+          {['SEO', 'PPC', 'Social Media', 'Content Strategy', 'Analytics'].map(tag => <span>{tag}</span>)}
+        </div>
+        <a class="read-link" href="https://www.linkedin.com/in/aleshbaali/">View my LinkedIn profile <span aria-hidden="true">↗</span></a>
+      </article>
+    </div>
+  </section>
   <section class="shell section" id="contact">
     <div class="contact panel">
   <div>
     <p class="eyebrow">Contact</p>
     <h2>Let’s <em>talk.</em></h2>
-    <p>For analytics roles, dashboard projects, or IT training enquiries.</p>
+    <p>For analytics roles, software projects, business intelligence or IT training enquiries.</p>
   </div>
   <div class="actions">
     <a class="button primary" href="mailto:aleshba.riaz@gmail.com">Email Me <span aria-hidden="true">↗</span></a>
