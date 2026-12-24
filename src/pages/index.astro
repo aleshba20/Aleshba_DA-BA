@@ -457,3 +457,31 @@ const certifications = [
     .about-stats > div:hover dd { filter: brightness(1.18); }
   }
 </style>
+
+<script>
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const selector = '#about > .eyebrow, #projects > .eyebrow, #projects > h2, #projects .project-card, #experience > .eyebrow, #experience > h2, #experience .timeline > article, #milestones > .eyebrow, #milestones > h2, #milestones .education-entry, #certifications > h2, #certifications .certification-card, #certifications > .actions, #contact .contact';
+    const reveal = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('page-revealed');
+        reveal.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
+    document.querySelectorAll<HTMLElement>(selector).forEach(item => {
+      item.classList.add('page-reveal');
+      reveal.observe(item);
+    });
+    document.addEventListener('focusin', event => {
+      if (event.target instanceof Element) event.target.closest('.page-reveal')?.classList.add('page-revealed');
+    });
+  }
+</script>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .page-reveal { opacity: 0; translate: 0 24px; transition: opacity .7s ease, translate .7s cubic-bezier(.2,.7,.2,1); }
+    .page-reveal.page-revealed { opacity: 1; translate: 0 0; }
+    .project-card.page-reveal:nth-child(even), .certification-card.page-reveal:nth-child(even) { transition-delay: .12s; }
+    .page-reveal:focus-within { opacity: 1; translate: 0 0; transition-delay: 0s; }
+  }
+</style>
