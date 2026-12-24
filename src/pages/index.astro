@@ -198,7 +198,7 @@ const certifications = [
           <p class="education-grade">First Class Honours</p>
           <p>Graduated with First Class Honours in BSc Information Technology from Middlesex University Dubai, developing a strong foundation in software development, information systems and emerging technologies.</p>
           <p>Coursework included full-stack development, strategic information systems management, technology, innovation management and entrepreneurship, and enterprise systems. Applied structured relational data modelling, systems engineering and agile project methodologies to end-to-end software solutions.</p>
-          <div class="tags"><span>360 UK Credits</span><span>180 ECTS</span></div>
+          <div class="tags"><span>First Class Honours</span><span>Grade 1 – Full Stack Development</span><span>Grade 1 – Technology Innovation Management and Entrepreneurship</span><span>Grade 2 – Strategic Information Systems</span></div>
         </div>
       </article>
       <article class="education-entry">
@@ -373,12 +373,19 @@ const certifications = [
       if (!root) return;
       root.scrollTop = 0;
       window.cancelAnimationFrame(animation);
-      const start = performance.now() + 100;
+      root.style.setProperty('scroll-behavior', 'auto', 'important');
+      doc.documentElement.style.setProperty('scroll-behavior', 'auto', 'important');
+      const start = performance.now() + 150;
+      let previous = start;
+      let position = 0;
       const tick = (now: number) => {
         if (!active || preview.hidden || !motion.matches) return;
         const max = Math.max(0, root.scrollHeight - root.clientHeight);
-        root.scrollTop = Math.min(max, Math.max(0, now - start) * 0.55);
-        if (root.scrollTop < max || now < start) animation = window.requestAnimationFrame(tick);
+        const elapsed = Math.max(0, Math.min(40, now - previous));
+        previous = Math.max(start, now);
+        position = Math.min(max, position + elapsed * 0.32);
+        root.scrollTop = position;
+        if (position < max || now < start) animation = window.requestAnimationFrame(tick);
       };
       animation = window.requestAnimationFrame(tick);
     } catch { /* Preview remains static if frame access is unavailable. */ }
