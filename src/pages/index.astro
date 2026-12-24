@@ -372,11 +372,11 @@ const certifications = [
       if (!root) return;
       root.scrollTop = 0;
       window.cancelAnimationFrame(animation);
-      const start = performance.now() + 200;
+      const start = performance.now() + 100;
       const tick = (now: number) => {
         if (!active || preview.hidden || !motion.matches) return;
         const max = Math.max(0, root.scrollHeight - root.clientHeight);
-        root.scrollTop = Math.min(max, Math.max(0, now - start) * 0.28);
+        root.scrollTop = Math.min(max, Math.max(0, now - start) * 0.55);
         if (root.scrollTop < max || now < start) animation = window.requestAnimationFrame(tick);
       };
       animation = window.requestAnimationFrame(tick);
