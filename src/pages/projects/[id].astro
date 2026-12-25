@@ -74,11 +74,16 @@ const gallerySlides = [
           <section class="ltc-hero">
             <div>
               <p class="eyebrow">Original build · Oct 2025 – Apr 2026</p>
-              <h2>From course catalogue to <em>digital discovery.</em></h2>
+              <h2>Building an entire <em>digital ecosystem.</em></h2>
               <p>I independently developed the original Leaders Training Centre website from scratch, combining web development, course content writing and technical SEO to help prospective learners discover relevant training programmes.</p>
               <div class="actions"><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit Website </a></div>
             </div>
             <div class="ltc-preview"><div class="ltc-browser"><span>● ● ●</span><span>Original website archive</span></div><a href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer"><img src={base+'images/leaders-training-centre-website.webp'} alt="Leaders Training Centre website reference" loading="lazy" /></a></div>
+          </section>
+          <section class="ltc-section ltc-scale">
+            <p class="eyebrow">Project scale</p><h2>A diverse <em>course ecosystem.</em></h2>
+            <div class="ltc-stats"><div><strong>54</strong><span>Pages showcased</span></div><div><strong>5</strong><span>Course disciplines</span></div><div><strong>3</strong><span>Core responsibilities</span></div></div>
+            <div class="ltc-chart-grid"><div class="ltc-chart"><h3>Page distribution</h3>{[{name:'Accounting & Finance',n:7},{name:'Management',n:12},{name:'Technology',n:6},{name:'Languages',n:14},{name:'Health & Safety',n:7},{name:'Other pages',n:8}].map(item=><div class="ltc-bar-row"><span>{item.name}</span><strong>{item.n}</strong><div class="ltc-bar-track"><i style={'width:'+item.n/14*100+'%'}></i></div></div>)}</div><div class="ltc-chart ltc-donut"><div class="ltc-ring" role="img" aria-label="54 pages distributed across six categories"><div><strong>54</strong><span>Website pages</span></div></div><p>Course and institutional pages</p></div></div>
           </section>
           <section class="ltc-section">
             <p class="eyebrow">End-to-end ownership</p><h2>Three disciplines. <em>One website.</em></h2>
@@ -223,4 +228,6 @@ const gallerySlides = [
   .ltc-tour-window .ltc-browser{background:#211a21;align-items:center}
   .ltc-tour-window .ltc-browser a{color:#ffd0dd}
   .ltc-tour-window iframe{display:block;width:100%;height:clamp(420px,65vh,720px);border:0}
-.ltc-tour-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:start}.ltc-course-group{border:1px solid #765268;border-radius:10px;padding:12px}.ltc-course-group summary{cursor:pointer;color:#ffd0dd;font-weight:650}.ltc-course-group>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ltc-course-group button{padding:8px 12px;font-size:.85rem}</style>
+.ltc-tour-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));align-items:start}.ltc-course-group{border:1px solid #765268;border-radius:10px;padding:12px}.ltc-course-group summary{cursor:pointer;color:#ffd0dd;font-weight:650}.ltc-course-group>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ltc-course-group button{padding:8px 12px;font-size:.85rem}
+.ltc-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}.ltc-stats>div{border-top:1px solid #765268;padding:16px 0;display:grid;gap:6px}.ltc-stats strong{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1;color:#f5a0b5}.ltc-stats span{font-size:.85rem;color:#d0b8c2}.ltc-chart-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.ltc-chart{border:1px solid #533742;border-radius:16px;padding:24px;background:#1d181f}.ltc-bar-row{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:.85rem;margin:12px 0}.ltc-bar-track{grid-column:1/-1;background:#382833;height:8px;border-radius:99px;overflow:hidden}.ltc-bar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a65c86,#f5a0b5)}.ltc-donut{display:flex;flex-direction:column;align-items:center;justify-content:center}.ltc-ring{width:min(100%,230px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f5a0b5 0 12.96%,#d47d9d 12.96% 35.19%,#a65c86 35.19% 46.30%,#884c78 46.30% 72.22%,#654568 72.22% 85.19%,#514055 85.19% 100%)}.ltc-ring>div{width:74%;aspect-ratio:1;border-radius:50%;background:#1d181f;display:flex;flex-direction:column;align-items:center;justify-content:center}.ltc-ring strong{font-size:3rem;color:#f5a0b5}.ltc-ring span,.ltc-donut p{font-size:.8rem;color:#d0b8c2}.ltc-donut p{margin-top:16px}@media(max-width:620px){.ltc-chart-grid{grid-template-columns:1fr}.ltc-stats{gap:8px}}
+</style>
