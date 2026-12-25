@@ -4,25 +4,15 @@ interface Props { image: string; imageAlt?: string; }
 const { image, imageAlt = 'Original PlantPalace homepage' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const imageUrl = base + image;
-// Coordinates measured against the original 1450 × 649 proportional homepage image.
-const controls = [
-  {id:'home',stage:'discover',label:'Home',type:'Navigation',box:[903,22,55,27]},
-  {id:'gallery',stage:'explore',label:'Gallery',type:'Navigation',box:[967,22,65,27]},
-  {id:'catalog',stage:'browse',label:'Catalog',type:'Navigation',box:[1041,22,68,27]},
-  {id:'feedback',stage:'support',label:'Feedback',type:'Navigation',box:[1117,22,83,27]},
-  {id:'contact',stage:'support',label:'Contact',type:'Navigation',box:[1207,22,71,27]},
-  {id:'about',stage:'explore',label:'About',type:'Navigation',box:[1285,22,60,27]},
-  {id:'shop',stage:'discover',label:'Shop Now',type:'Homepage action',box:[169,350,92,48]},
-  {id:'about-us',stage:'explore',label:'About Us',type:'Homepage action',box:[268,350,87,48]},
-];
+// Measured against the original homepage at a proportional 1450 × 649 size.
 const journey = [
-  { id:'discover', title:'Discover', page:'Home / Shop Now', goal:'Understand the store offering and find a starting point.', analysis:'A first-time visitor needs to recognise what the store offers without searching through multiple pages.', solution:'The homepage headline introduces indoor and outdoor plants, with a visible Shop Now action.' },
-  { id:'browse', title:'Browse', page:'Catalog', goal:'Locate the product catalogue.', analysis:'Visitors need an identifiable route to explore the product range.', solution:'Catalog appears directly in the primary navigation.' },
-  { id:'explore', title:'Explore', page:'Gallery / About / About Us', goal:'Find visual content and business information.', analysis:'Product imagery and business information serve different browsing needs.', solution:'Gallery and About are separate navigation links; About Us is also a homepage action.' },
-  { id:'support', title:'Enquire', page:'Feedback / Contact', goal:'Locate the appropriate communication route.', analysis:'Visitors should be able to distinguish giving feedback from contacting the business.', solution:'Feedback and Contact are two separately labelled navigation links.' },
+  { id:'discover', title:'Discover', page:'Home / Shop Now', goal:'Understand what the store offers and where to start.', analysis:'A customer arriving for the first time needs a clear purpose and a direct route into the plant collection.', solution:'A homepage introducing indoor and outdoor plants, supported by a prominent Shop Now action.', box:[165,193,517,210] },
+  { id:'browse', title:'Browse', page:'Catalog', goal:'Find the range of plants on offer.', analysis:'Product discovery needs a dedicated destination separate from general company information.', solution:'The Catalog link provides a clear destination in the primary navigation.', box:[1041,22,68,27] },
+  { id:'explore', title:'Explore', page:'Gallery / About', goal:'Explore visuals and learn more about the business.', analysis:'Visual information and business context help users orient themselves before deciding what to do next.', solution:'Gallery and About are separate navigation destinations; the homepage also includes an About Us action.', box:[967,22,65,27] },
+  { id:'support', title:'Enquire', page:'Contact / Feedback', goal:'Find a way to ask a question or provide feedback.', analysis:'Support must be easy to locate without interrupting the browsing journey.', solution:'Contact and Feedback have separate links in the primary navigation.', box:[1117,22,161,27] },
 ];
-const boxStyle = (box:number[]) => `left:${box[0]/1450*100}%;top:${box[1]/649*100}%;width:${box[2]/1450*100}%;height:${box[3]/649*100}%`;
-const cropStyle = (box:number[]) => `background-image:url('${imageUrl}');background-size:${1450/box[2]*100}% ${649/box[3]*100}%;background-position:${box[0]/(1450-box[2])*100}% ${box[1]/(649-box[3])*100}%;aspect-ratio:${box[2]}/${box[3]};width:${30*box[2]/box[3]}px`;
+const extraExploreBoxes = [[1285,22,60,27],[268,350,87,48]];
+const rectStyle = (box:number[]) => `x:${box[0]}px;y:${box[1]}px;width:${box[2]}px;height:${box[3]}px`;
 const categories = [
   { id:'discovery', name:'Product discovery', color:'#ff9aad', ink:'#23151c' },
   { id:'communication', name:'Communication & trust', color:'#d25b7c', ink:'#fff4f9' },
@@ -81,19 +71,21 @@ const analysisMap = [
       </div>
       <div class="pc-explorer">
         <div class="pc-original">
-          <div class="pc-original-bar"><span>Original PlantPalace homepage</span><a href={imageUrl} target="_blank" rel="noopener noreferrer">Enlarge</a></div>
+          <div class="pc-original-bar"><span>Original PlantPalace interface</span><a href={imageUrl} target="_blank" rel="noopener noreferrer">Enlarge</a></div>
           <div class="pc-image-frame">
             <img src={imageUrl} alt={imageAlt} width="1890" height="846" loading="lazy"/>
-            {controls.map(control=><button type="button" class="pc-hotspot" data-pc-control={control.id} data-control-stage={control.stage} data-active={String(control.stage===journey[0].id)} aria-label={`Inspect ${control.label}`} title={control.label} style={boxStyle(control.box)}></button>)}
-          </div>
-          <div class="pc-evidence-inspector">
-            <p>Interface evidence <span>· Select a control to locate it</span></p>
-            <div class="pc-evidence-controls">
-              {controls.map(control=><button type="button" class="pc-evidence-control" data-pc-control={control.id} data-control-stage={control.stage} aria-pressed="false" hidden={control.stage!==journey[0].id}>
-                <span class="pc-evidence-crop" style={cropStyle(control.box)} aria-hidden="true"></span>
-                <strong>{control.label}</strong><small>{control.type}</small>
-              </button>)}
-            </div>
+            <svg class="pc-journey-spotlights" viewBox="0 0 1450 649" preserveAspectRatio="none" aria-hidden="true" focusable="false" data-stage={journey[0].id}>
+              <defs>
+                <mask id="pc-journey-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1450" height="649">
+                  <rect width="1450" height="649" fill="white"/>
+                  <rect class="pc-spot-main" data-pc-spot-main rx="5" fill="black" style={rectStyle(journey[0].box)}/>
+                  {extraExploreBoxes.map(box=><rect class="pc-spot-extra" rx="5" fill="black" style={rectStyle(box)}/>)}
+                </mask>
+              </defs>
+              <rect width="1450" height="649" fill="#402337" fill-opacity=".30" mask="url(#pc-journey-mask)"/>
+              <rect class="pc-spot-main pc-spot-outline" data-pc-spot-main rx="5" style={rectStyle(journey[0].box)}/>
+              {extraExploreBoxes.map(box=><rect class="pc-spot-extra pc-spot-outline" rx="5" style={rectStyle(box)}/>)}
+            </svg>
           </div>
           <div class="pc-evidence-facts"><span><b>6</b> navigation destinations</span><span><b>2</b> homepage actions</span></div>
         </div>
@@ -171,29 +163,29 @@ const analysisMap = [
   const root = document.getElementById('plant-case');
   if (root) {
     const get = <T extends HTMLElement>(id:string) => root.querySelector<T>('#'+id)!;
-    const data = JSON.parse(root.dataset.journey || '[]') as {id:string;page:string;goal:string;analysis:string;solution:string}[];
+    const data = JSON.parse(root.dataset.journey || '[]') as {id:string;page:string;goal:string;analysis:string;solution:string;box:number[]}[];
     const stepButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-pc-step]')];
-    const hotspots = [...root.querySelectorAll<HTMLButtonElement>('.pc-hotspot')];
-    const evidence = [...root.querySelectorAll<HTMLButtonElement>('.pc-evidence-control')];
-    function selectJourney(stage:string, focusedControl?:string) {
+    const spotlights = root.querySelector<SVGSVGElement>('.pc-journey-spotlights')!;
+    const mainRects = [...spotlights.querySelectorAll<SVGRectElement>('[data-pc-spot-main]')];
+    const detail = get('pc-journey-detail');
+    let activeJourney = data[0].id;
+    function selectJourney(stage:string) {
       const item = data.find(step=>step.id===stage);
-      if(!item) return;
+      if(!item||activeJourney===stage) return;
+      activeJourney=stage;
       stepButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pcStep===stage)));
+      spotlights.dataset.stage=stage;
+      mainRects.forEach(rect=>['x','y','width','height'].forEach((key,i)=>rect.style.setProperty(key,item.box[i]+'px')));
       get('pc-stage-page').textContent=item.page;
       get('pc-stage-goal').textContent=item.goal;
       get('pc-stage-analysis').textContent=item.analysis;
       get('pc-stage-solution').textContent=item.solution;
-      hotspots.forEach(h=>{
-        h.dataset.active=String(h.dataset.controlStage===stage);
-        h.dataset.focused=String(h.dataset.pcControl===focusedControl);
-      });
-      evidence.forEach(e=>{
-        e.hidden=e.dataset.controlStage!==stage;
-        e.setAttribute('aria-pressed',String(e.dataset.pcControl===focusedControl));
-      });
+      if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&typeof detail.animate==='function'){
+        detail.getAnimations().forEach(a=>a.cancel());
+        detail.animate([{opacity:.66,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'});
+      }
     }
-    stepButtons.forEach(button => button.addEventListener('click',()=>selectJourney(button.dataset.pcStep!)));
-    [...hotspots,...evidence].forEach(button=>button.addEventListener('click',()=>selectJourney(button.dataset.controlStage!,button.dataset.pcControl)));
+    stepButtons.forEach(button=>button.addEventListener('click',()=>selectJourney(button.dataset.pcStep!)));
     const groups = JSON.parse(root.dataset.requirements || '[]') as {id:string;name:string;count:number;color:string;ink:string}[];
     const rows = [...root.querySelectorAll<HTMLTableRowElement>('[data-pc-row]')];
     const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-pc-filter]')];
