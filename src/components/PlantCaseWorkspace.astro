@@ -26,10 +26,10 @@ const requirements = [
 ];
 const breakdown = categories.map(cat=>({...cat,count:requirements.filter(r=>r.category===cat.id).length}));
 const process = [
-  {title:'Analyse', subtitle:'Understand the challenge', note:'Identify the browsing goals and information needs of a plant-store visitor.'},
-  {title:'Document', subtitle:'Define the requirements', note:'Capture the project scope, functional needs, navigation and interface decisions.'},
-  {title:'Design', subtitle:'Translate needs into a layout', note:'Plan the frontend structure, page hierarchy and reusable components.'},
-  {title:'Build', subtitle:'Develop collaboratively', note:'Work with Abdulla and Osama to implement the responsive React frontend.'},
+  {title:'Analyse', subtitle:'Understand the challenge', note:'I identified the information needs and browsing goals of a plant-store visitor.', input:'Plant-store objective', activity:'Map customer needs and identify the main navigation and discovery challenges.', output:'Business problem and user needs'},
+  {title:'Document', subtitle:'Define the requirements', note:'I took ownership of the project documentation, connecting the scope and requirements with the team’s development decisions.', input:'Business problem and user needs', activity:'Record functional needs, navigation, scope and interface expectations.', output:'Documented project requirements'},
+  {title:'Design', subtitle:'Plan the interface', note:'I translated the requirements into a clear frontend structure and experience for desktop, tablet and mobile.', input:'Documented requirements', activity:'Plan page hierarchy, responsive layouts and reusable components.', output:'Frontend layout and component plan'},
+  {title:'Build', subtitle:'Develop collaboratively', note:'I worked with Abdulla and Osama to implement the responsive PlantPalace frontend with React, Vite and Tailwind CSS.', input:'Design and requirements', activity:'Develop and integrate the interface as a team.', output:'Responsive PlantPalace frontend'},
 ];
 const analysisMap = [
         ['A new shopper needs a starting point','Make product discovery straightforward','Homepage · Shop Now · Catalog'],
@@ -105,8 +105,32 @@ const analysisMap = [
 
   <section class="pc-section" aria-labelledby="pc-delivery">
     <header class="pc-heading" data-pc-reveal><p class="eyebrow">Delivery process</p><h2 id="pc-delivery">From analysis <em>to implementation.</em></h2></header>
-    <div class="pc-process" data-pc-reveal>
-      {process.map((step,i)=><article class="pc-process-step"><div class="pc-process-marker"><span>{String(i+1).padStart(2,'0')}</span></div><div><h3>{step.title}</h3><strong>{step.subtitle}</strong><p>{step.note}</p></div></article>)}
+    <div class="pc-workflow" data-pc-reveal data-pc-workflow>
+      <div class="pc-workflow-status">
+        <span id="pc-workflow-count" aria-live="polite">Step 1 of {process.length}</span>
+        <div class="pc-workflow-progress" role="progressbar" aria-label="Selected workflow step" aria-valuemin="1" aria-valuemax={process.length} aria-valuenow="1"><span style="width:25%"></span></div>
+      </div>
+      <div class="pc-workflow-steps" role="tablist" aria-label="Delivery workflow">
+        {process.map((step,i)=><button type="button" class="pc-workflow-step" role="tab" id={'pc-workflow-tab-'+i} aria-controls={'pc-workflow-panel-'+i} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1} data-pc-workflow-step={i}>
+          <span class="pc-workflow-number">{String(i+1).padStart(2,'0')}</span>
+          <strong>{step.title}</strong>
+          <small>{step.subtitle}</small>
+        </button>)}
+      </div>
+      <div class="pc-workflow-panels">
+        {process.map((step,i)=><section class="pc-workflow-panel" role="tabpanel" id={'pc-workflow-panel-'+i} aria-labelledby={'pc-workflow-tab-'+i} hidden={i!==0} data-pc-workflow-panel={i}>
+          <div class="pc-workflow-detail"><p class="eyebrow">{step.title}</p><h3>{step.subtitle}</h3><p>{step.note}</p></div>
+          <div class="pc-workflow-io" aria-label="Inputs, activity and output">
+            <div><span>Input</span><strong>{step.input}</strong></div>
+            <div><span>Activity</span><strong>{step.activity}</strong></div>
+            <div class="pc-workflow-output"><span>Output</span><strong>{step.output}</strong></div>
+          </div>
+        </section>)}
+      </div>
+      <div class="pc-workflow-actions">
+        <button type="button" data-pc-workflow-prev disabled><span aria-hidden="true">←</span> Previous</button>
+        <button type="button" data-pc-workflow-next>Next <span aria-hidden="true">→</span></button>
+      </div>
     </div>
     <div class="pc-team-delivery" data-pc-reveal>
       <article><p class="eyebrow">My responsibility</p><h3>Business analysis & documentation</h3><p>Owned project documentation, structured requirements, coordinated tasks and contributed to frontend architecture and implementation.</p><div class="tags"><span>Requirements</span><span>Documentation</span><span>UI/UX</span></div></article>
@@ -137,6 +161,50 @@ const analysisMap = [
     const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-pc-filter]')];
     const results = get('pc-req-results');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const workflow = root.querySelector<HTMLElement>('[data-pc-workflow]');
+    if (workflow) {
+      const steps = Array.from(workflow.querySelectorAll<HTMLButtonElement>('[data-pc-workflow-step]'));
+      const panels = Array.from(workflow.querySelectorAll<HTMLElement>('[data-pc-workflow-panel]'));
+      const previous = workflow.querySelector<HTMLButtonElement>('[data-pc-workflow-prev]')!;
+      const next = workflow.querySelector<HTMLButtonElement>('[data-pc-workflow-next]')!;
+      const progress = workflow.querySelector<HTMLElement>('.pc-workflow-progress')!;
+      const fill = progress.querySelector<HTMLElement>('span')!;
+      const count = workflow.querySelector<HTMLElement>('#pc-workflow-count')!;
+      let current = 0;
+      function selectStep(index:number, focus=false) {
+        if(index < 0 || index >= steps.length || index === current) return;
+        current = index;
+        steps.forEach((step,i)=>{
+          step.setAttribute('aria-selected',String(i===index));
+          step.tabIndex=i===index?0:-1;
+        });
+        panels.forEach((panel,i)=>panel.hidden=i!==index);
+        progress.setAttribute('aria-valuenow',String(index+1));
+        fill.style.width=((index+1)/steps.length*100)+'%';
+        count.textContent='Step '+(index+1)+' of '+steps.length;
+        previous.disabled=index===0;
+        next.disabled=index===steps.length-1;
+        if(focus)steps[index].focus();
+        if(!reducedMotion&&typeof panels[index].animate==='function'){
+          panels[index].getAnimations().forEach(a=>a.cancel());
+          panels[index].animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:220,easing:'ease-out'});
+        }
+      }
+      steps.forEach((step,index)=>{
+        step.addEventListener('click',()=>selectStep(index));
+        step.addEventListener('keydown',event=>{
+          let target:number|undefined;
+          if(event.key==='ArrowRight'||event.key==='ArrowDown')target=(current+1)%steps.length;
+          if(event.key==='ArrowLeft'||event.key==='ArrowUp')target=(current-1+steps.length)%steps.length;
+          if(event.key==='Home')target=0;
+          if(event.key==='End')target=steps.length-1;
+          if(target!==undefined){event.preventDefault();selectStep(target,true);}
+        });
+      });
+      previous.addEventListener('click',()=>selectStep(current-1));
+      next.addEventListener('click',()=>selectStep(current+1));
+    }
+
     let selected:string|null=null;
     let pie:Chart<'doughnut'>;
     const labels:Plugin<'doughnut'> = {
