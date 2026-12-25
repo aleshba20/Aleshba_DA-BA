@@ -109,6 +109,16 @@ const certifications = [
     detail: 'Foundation course in business analysis with CPD certification recognition.',
   },
   {
+    title: 'Odoo ERP Training',
+    certificate: 'images/certifications/odoo-erp-training.webp',
+    issuer: 'Odoo · Middlesex University Dubai',
+    issued: '',
+    expires: '',
+    credentialId: '',
+    skills: ['ERP', 'Business Processes', 'Vendor Management', 'CRM'],
+    detail: 'Recognition of completion of an Odoo ERP workshop covering product, vendor and customer relationship management.',
+  },
+  {
     title: 'Digital Marketing',
     certificate: 'images/certifications/excellence-digital-marketing.webp',
     issuer: 'Excellence Training Centre',
@@ -117,6 +127,16 @@ const certifications = [
     credentialId: 'ETACV1-2387',
     skills: ['SEO', 'PPC', 'Social Media', 'Content Strategy'],
     detail: 'Training in digital marketing, including search engine optimisation, paid advertising, content strategy and performance measurement.',
+  },
+  {
+    title: 'MindCraft – Certificate of Participation',
+    certificate: 'images/certifications/mindcraft-cmuq.webp',
+    issuer: 'Carnegie Mellon University Qatar',
+    issued: 'Nov 2018',
+    expires: '',
+    credentialId: '',
+    skills: ['Computer Science'],
+    detail: 'Certificate for participation in the MindCraft computer science programme on 17 November 2018.',
   },
 ];
 ---
@@ -292,11 +312,11 @@ const certifications = [
     <div class="cert-grid">
       {certifications.map(({title, issuer, issued, expires, credentialId, skills, detail, certificate}) => (
         <article class="panel certification-card">
-          <div class="cert-meta"><p class="company">{issuer}</p><p class="eyebrow">Issued {issued}{expires && ' · Expires ' + expires}</p></div>
+          <div class="cert-meta"><p class="company">{issuer}</p>{issued && <p class="eyebrow">Issued {issued}{expires && ' · Expires ' + expires}</p>}</div>
           <h3>{title}</h3>
           <p class="cert-detail">{detail}</p>
           <div class="tags">{skills.map(skill => <span>{skill}</span>)}</div>
-          <p class="cert-id"><span>Credential ID</span> {credentialId}</p>
+          {credentialId && <p class="cert-id"><span>Credential ID</span> {credentialId}</p>}
           <a class="cert-view-link" href={base + certificate} data-cert-preview data-cert-title={title} data-cert-issuer={issuer} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label={'View ' + title + ' certificate'}>View certificate</a>
         </article>
       ))}
