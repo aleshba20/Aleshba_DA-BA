@@ -94,6 +94,14 @@ const gallerySlides = [
               {[{name:'Accounting & Finance',course:'ACCA',file:'acca.html',query:'ACCA Course in Doha, Qatar'},{name:'Technology & Analytics',course:'Power BI',file:'powerbi.html',query:'Power BI Training in Doha, Qatar'},{name:'Language Training',course:'IELTS',file:'ielts.html',query:'English language and exam preparation'}].map(item=><article><span>{item.name}</span><h3>{item.course}</h3><div class="ltc-search"><small>Course discovery</small><strong>{item.query}</strong><small>Original programme page</small></div><a class="read-link" href={'https://aleshba20.github.io/Leaders_Training_Centre/'+item.file} target="_blank" rel="noopener noreferrer">Explore course page </a></article>)}
             </div>
           </section>
+          <section class="ltc-section ltc-visual-tour">
+            <p class="eyebrow">Website walkthrough</p><h2>Explore the <em>original experience.</em></h2>
+            <p>Browse the actual archived website pages below, or open them in a separate tab.</p>
+            <div class="ltc-tour-tabs" role="group" aria-label="Website preview">
+              {[{label:'Homepage',file:'home.html'},{label:'ACCA',file:'acca.html'},{label:'Power BI',file:'powerbi.html'},{label:'IELTS',file:'ielts.html'}].map((item,i)=><button type="button" data-ltc-preview={item.file} aria-pressed={i===0?'true':'false'}>{item.label}</button>)}
+            </div>
+            <div class="ltc-tour-window"><div class="ltc-browser"><span>● ● ●</span><span>Original website preview</span><a id="ltc-tour-link" href="https://aleshba20.github.io/Leaders_Training_Centre/home.html" target="_blank" rel="noopener noreferrer">Open page</a></div><iframe id="ltc-tour-frame" title="Original Leaders Training Centre website preview" src="https://aleshba20.github.io/Leaders_Training_Centre/home.html" loading="lazy" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe></div>
+          </section>
           <section class="ltc-section ltc-seo">
             <p class="eyebrow">Technical SEO · Inspect the work</p><h2>Behind the <em>search result.</em></h2>
             <div class="ltc-seo-layout">
@@ -142,6 +150,18 @@ const gallerySlides = [
     </article>
   </div>
 </Site>
+<script>
+  const tourFrame = document.querySelector<HTMLIFrameElement>('#ltc-tour-frame');
+  const tourLink = document.querySelector<HTMLAnchorElement>('#ltc-tour-link');
+  const tourButtons = document.querySelectorAll<HTMLButtonElement>('[data-ltc-preview]');
+  tourButtons.forEach(button => button.addEventListener('click', () => {
+    const file = button.dataset.ltcPreview;
+    if (!file || !tourFrame || !tourLink) return;
+    const url = 'https://aleshba20.github.io/Leaders_Training_Centre/' + file;
+    tourFrame.src = url; tourLink.href = url;
+    tourButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  }));
+</script>
 
 <style>
   .apple-case .case-header h1, .plant-case-page .case-header h1, .lec-case-page .case-header h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); max-width: 22ch; }
@@ -195,4 +215,12 @@ const gallerySlides = [
   .ltc-grid article{transition:border-color .25s,background .25s}
   .ltc-grid article:hover{border-color:#c37a95;background:#28202a}
   @media(max-width:820px){.ltc-seo-layout{grid-template-columns:1fr}.ltc-versions h3{min-height:0}}
+
+  .ltc-tour-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+  .ltc-tour-tabs button{border:1px solid #765268;border-radius:8px;background:#211a21;color:#ffd0dd;padding:12px 20px;cursor:pointer;font:inherit}
+  .ltc-tour-tabs button[aria-pressed="true"]{background:#f5a0b5;color:#21151d;border-color:#f5a0b5}
+  .ltc-tour-window{border:1px solid #765268;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 20px 45px #0004}
+  .ltc-tour-window .ltc-browser{background:#211a21;align-items:center}
+  .ltc-tour-window .ltc-browser a{color:#ffd0dd}
+  .ltc-tour-window iframe{display:block;width:100%;height:clamp(420px,65vh,720px);border:0}
 </style>
