@@ -1,0 +1,179 @@
+---
+import '../styles/plant-case.css';
+interface Props { image: string; imageAlt?: string; }
+const { image, imageAlt = 'Original PlantPalace homepage' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const imageUrl = base + image;
+const journey = [
+  { id:'discover', title:'Discover', page:'Home / Shop Now', goal:'Understand what the store offers and where to start.', analysis:'A customer arriving for the first time needs a clear purpose and a direct route into the plant collection.', solution:'A homepage introducing indoor and outdoor plants, supported by a prominent Shop Now action.', coords:[10.8,27,37.5,35.5] },
+  { id:'browse', title:'Browse', page:'Catalog', goal:'Find the range of plants on offer.', analysis:'Product discovery needs a dedicated destination separate from general company information.', solution:'The Catalog link provides a clear destination in the primary navigation.', coords:[70.65,2.1,5,6.6] },
+  { id:'explore', title:'Explore', page:'Gallery / About', goal:'Explore visuals and learn more about the business.', analysis:'Visual information and business context help users orient themselves before deciding what to do next.', solution:'Gallery and About are separate navigation destinations; the homepage also includes an About Us action.', coords:[66.2,2.1,4.6,6.6] },
+  { id:'support', title:'Enquire', page:'Contact / Feedback', goal:'Find a way to ask a question or provide feedback.', analysis:'Support must be easy to locate without interrupting the browsing journey.', solution:'Contact and Feedback have separate links in the primary navigation.', coords:[75.8,2.1,12.3,6.6] },
+];
+const categories = [
+  { id:'discovery', name:'Product discovery', color:'#ff9aad', ink:'#23151c' },
+  { id:'communication', name:'Communication & trust', color:'#d25b7c', ink:'#fff4f9' },
+  { id:'interface', name:'Interface quality', color:'#81364f', ink:'#fff4f9' },
+];
+const requirements = [
+  {id:'BR-01', category:'discovery', need:'Clear store introduction', criterion:'Present the plant offering and a clear starting action.', evidence:'Homepage headline and Shop Now action.'},
+  {id:'BR-02', category:'discovery', need:'Product-range navigation', criterion:'Provide an identifiable route to the product range.', evidence:'Catalog link in the homepage navigation.'},
+  {id:'BR-03', category:'discovery', need:'Visual exploration', criterion:'Provide a dedicated route to product imagery.', evidence:'Gallery link in the homepage navigation.'},
+  {id:'BR-04', category:'communication', need:'Customer enquiries', criterion:'Make the contact destination easy to locate.', evidence:'Contact link in the homepage navigation.'},
+  {id:'BR-05', category:'communication', need:'Customer feedback', criterion:'Provide a recognisable feedback destination.', evidence:'Feedback link in the homepage navigation.'},
+  {id:'BR-06', category:'communication', need:'Business information', criterion:'Give visitors a route to learn about the business.', evidence:'About link and About Us action.'},
+  {id:'NFR-01', category:'interface', need:'Responsive, consistent interface', criterion:'Design layouts and components for desktop, tablet and mobile.', evidence:'Responsive frontend and modular React components described in the project.'},
+];
+const breakdown = categories.map(cat=>({...cat,count:requirements.filter(r=>r.category===cat.id).length}));
+const process = [
+  {title:'Analyse', subtitle:'Understand the challenge', note:'Identify the browsing goals and information needs of a plant-store visitor.'},
+  {title:'Document', subtitle:'Define the requirements', note:'Capture the project scope, functional needs, navigation and interface decisions.'},
+  {title:'Design', subtitle:'Translate needs into a layout', note:'Plan the frontend structure, page hierarchy and reusable components.'},
+  {title:'Build', subtitle:'Develop collaboratively', note:'Work with Abdulla and Osama to implement the responsive React frontend.'},
+];
+const analysisMap = [
+        ['A new shopper needs a starting point','Make product discovery straightforward','Homepage · Shop Now · Catalog'],
+        ['Customers need visual and business context','Separate exploration from general information','Gallery and About navigation'],
+        ['Customers need a way to get help','Make communication easy to find','Contact and Feedback navigation'],
+];
+---
+<div class="pc-case" id="plant-case" data-journey={JSON.stringify(journey)} data-requirements={JSON.stringify(breakdown)}>
+  <section class="pc-overview" aria-labelledby="pc-problem">
+    <div class="pc-overview-copy" data-pc-reveal>
+      <p class="eyebrow">Business problem</p>
+      <h2 id="pc-problem">How do we make plant discovery <em>simpler?</em></h2>
+      <p>Our challenge was to design an online plant store where customers could easily understand the offering, explore the collection and find help — while giving the development team a common set of requirements.</p>
+      <div class="pc-problem-aim"><strong>My approach</strong><span>I analysed the customer journey, documented the requirements and translated them into a frontend we developed together.</span></div>
+    </div>
+    <aside class="pc-role-card" data-pc-reveal>
+      <div class="pc-role-top"><span>AR</span><div><p class="eyebrow">My role</p><h3>Business Analyst &amp;<br/>Lead Frontend Developer</h3></div></div>
+      <dl><div><dt>Project</dt><dd>Aptech Learning</dd></div><div><dt>Period</dt><dd>August 2023</dd></div><div><dt>Team</dt><dd>Aleshba · Abdulla · Osama</dd></div></dl>
+      <div class="pc-role-team"><span>AR</span><span>A</span><span>O</span><b>3 members</b></div>
+    </aside>
+  </section>
+
+  <section class="pc-section" aria-labelledby="pc-analysis">
+    <header class="pc-heading" data-pc-reveal><p class="eyebrow">Business analysis</p><h2 id="pc-analysis">From user needs <em>to design decisions.</em></h2></header>
+    <div class="pc-map" data-pc-reveal>
+      <div class="pc-map-header"><span>Business challenge</span><span>Requirement</span><span>Design response</span></div>
+      {analysisMap.map(([problem,requirement,solution]) => <div class="pc-map-row"><div><small>Challenge</small><strong>{problem}</strong></div><span aria-hidden="true" class="pc-map-arrow">→</span><div><small>Requirement</small><strong>{requirement}</strong></div><span aria-hidden="true" class="pc-map-arrow">→</span><div class="pc-map-solution"><small>Design response</small><strong>{solution}</strong></div></div>)}
+    </div>
+  </section>
+
+  <section class="pc-section" aria-labelledby="pc-journey">
+    <header class="pc-heading" data-pc-reveal><p class="eyebrow">Customer journey</p><h2 id="pc-journey">Explore the <em>shopping experience.</em></h2></header>
+    <div class="pc-journey-card" data-pc-reveal>
+      <div class="pc-journey-buttons" role="group" aria-label="Customer journey stages">
+        {journey.map((step,i)=><button type="button" data-pc-step={step.id} aria-pressed={i===0?'true':'false'} aria-controls="pc-journey-detail"><span class="pc-stage-index">0{i+1}</span><strong>{step.title}</strong><small>{step.page}</small></button>)}
+      </div>
+      <div class="pc-explorer">
+        <div class="pc-original">
+          <div class="pc-original-bar"><span>Original PlantPalace interface</span><a href={imageUrl} target="_blank" rel="noopener noreferrer">Enlarge</a></div>
+          <div class="pc-image-frame"><img src={imageUrl} alt={imageAlt} width="1890" height="846" loading="lazy"/><div class="pc-spotlight" id="pc-spotlight" aria-hidden="true" style={`--spot-x:${journey[0].coords[0]}%;--spot-y:${journey[0].coords[1]}%;--spot-w:${journey[0].coords[2]}%;--spot-h:${journey[0].coords[3]}%`}></div></div>
+          <div class="pc-evidence-facts"><span><b>6</b> navigation destinations</span><span><b>2</b> homepage actions</span></div>
+        </div>
+        <div class="pc-journey-detail" id="pc-journey-detail" aria-live="polite">
+          <p class="pc-kicker" id="pc-stage-page">{journey[0].page}</p>
+          <h3 id="pc-stage-goal">{journey[0].goal}</h3>
+          <div class="pc-detail-item"><span>My analysis</span><p id="pc-stage-analysis">{journey[0].analysis}</p></div>
+          <div class="pc-detail-item pc-detail-result"><span>Our design response</span><p id="pc-stage-solution">{journey[0].solution}</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-section" aria-labelledby="pc-requirements">
+    <header class="pc-heading" data-pc-reveal><p class="eyebrow">Requirements analysis</p><h2 id="pc-requirements">Connecting requirements <em>to the build.</em></h2></header>
+    <div class="pc-requirement-board" data-pc-reveal>
+      <div class="pc-req-chart">
+        <div class="pc-chart-top"><h3>Requirements by category</h3><span>Case-study mapping</span></div>
+        <div class="pc-donut"><canvas id="pc-req-chart" role="img" aria-label="Seven requirements: three product discovery, three communication and trust, one interface quality"></canvas></div>
+      </div>
+      <div class="pc-req-categories">
+        <div class="pc-req-summary"><div><b>Explore the requirements</b><span>Select a category to view its acceptance criteria and evidence.</span></div></div>
+        {breakdown.map(cat=><button class="pc-req-filter" type="button" data-pc-filter={cat.id} data-label={cat.name} aria-pressed="false" aria-expanded="false" aria-controls="pc-req-results"><i style={'--dot:'+cat.color}></i><span>{cat.name}</span><b>{cat.count}</b></button>)}
+        <button type="button" class="pc-req-all" data-pc-filter="all" aria-pressed="false" aria-expanded="false" aria-controls="pc-req-results">Show all requirements <span aria-hidden="true">↓</span></button>
+      </div>
+      <div class="pc-req-results" id="pc-req-results" hidden>
+        <p id="pc-req-count" role="status"></p>
+        <div class="pc-req-table-wrap" tabindex="0" aria-label="Requirements traceability table">
+          <table class="pc-req-table"><thead><tr><th>Requirement</th><th>Acceptance criterion</th><th>Project evidence</th></tr></thead><tbody>{requirements.map(r=><tr data-pc-row={r.category}><th scope="row"><span>{r.id}</span>{r.need}</th><td>{r.criterion}</td><td>{r.evidence}</td></tr>)}</tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pc-section" aria-labelledby="pc-delivery">
+    <header class="pc-heading" data-pc-reveal><p class="eyebrow">Delivery process</p><h2 id="pc-delivery">From analysis <em>to implementation.</em></h2></header>
+    <div class="pc-process" data-pc-reveal>
+      {process.map((step,i)=><article class="pc-process-step"><div class="pc-process-marker"><span>{String(i+1).padStart(2,'0')}</span></div><div><h3>{step.title}</h3><strong>{step.subtitle}</strong><p>{step.note}</p></div></article>)}
+    </div>
+    <div class="pc-team-delivery" data-pc-reveal>
+      <article><p class="eyebrow">My responsibility</p><h3>Business analysis & documentation</h3><p>Owned project documentation, structured requirements, coordinated tasks and contributed to frontend architecture and implementation.</p><div class="tags"><span>Requirements</span><span>Documentation</span><span>UI/UX</span></div></article>
+      <article><p class="eyebrow">Collaborative implementation</p><h3>Developed together</h3><p>Abdulla, Osama and I built the responsive interface with reusable components and custom transitions.</p><div class="tags"><span>React</span><span>Vite</span><span>Tailwind CSS</span></div></article>
+    </div>
+  </section>
+
+  <section class="pc-outcome" aria-labelledby="pc-outcome" data-pc-reveal><div><p class="eyebrow">Project outcome</p><h2 id="pc-outcome">A shared set of requirements.<br/> A <em>cohesive frontend.</em></h2></div><p>The team delivered a plant-store interface with clear browsing routes, prominent homepage actions and visible contact and feedback destinations. My contribution connected business analysis and documentation with real development work.</p></section>
+</div>
+<script>
+  import Chart from 'chart.js/auto';
+  import type { Plugin } from 'chart.js';
+  const root = document.getElementById('plant-case');
+  if (root) {
+    const get = <T extends HTMLElement>(id:string) => root.querySelector<T>('#'+id)!;
+    const data = JSON.parse(root.dataset.journey || '[]') as {id:string;page:string;goal:string;analysis:string;solution:string;coords:number[]}[];
+    const stepButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-pc-step]')];
+    stepButtons.forEach(button => button.addEventListener('click', () => {
+      const item = data.find(step=>step.id===button.dataset.pcStep);
+      if(!item) return;
+      stepButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+      get('pc-stage-page').textContent=item.page;get('pc-stage-goal').textContent=item.goal;get('pc-stage-analysis').textContent=item.analysis;get('pc-stage-solution').textContent=item.solution;
+      const spot=get('pc-spotlight');
+      ['x','y','w','h'].forEach((key,i)=>spot.style.setProperty('--spot-'+key,item.coords[i]+'%'));
+    }));
+    const groups = JSON.parse(root.dataset.requirements || '[]') as {id:string;name:string;count:number;color:string;ink:string}[];
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('[data-pc-row]')];
+    const filters = [...root.querySelectorAll<HTMLButtonElement>('[data-pc-filter]')];
+    const results = get('pc-req-results');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let selected:string|null=null;
+    let pie:Chart<'doughnut'>;
+    const labels:Plugin<'doughnut'> = {
+      id:'plant-requirement-counts',
+      afterDatasetsDraw(chart){
+        const ctx=chart.ctx; ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';
+        chart.getDatasetMeta(0).data.forEach((arc,i)=>{
+          const pos=arc.tooltipPosition(true);
+          ctx.font='600 20px "Geist Variable", system-ui, sans-serif';ctx.fillStyle=groups[i].ink;ctx.fillText(String(groups[i].count),pos.x,pos.y);
+        });
+        const box=chart.chartArea;const x=(box.left+box.right)/2,y=(box.top+box.bottom)/2;
+        ctx.fillStyle='#ffd0df';ctx.font='650 37px "Geist Variable",system-ui,sans-serif';ctx.fillText(String(rows.length),x,y-9);
+        ctx.fillStyle='#bcb0bb';ctx.font='500 11px "Geist Variable",system-ui,sans-serif';ctx.fillText('requirements',x,y+16);ctx.restore();
+      }
+    };
+    function applyFilter(id:string){
+      selected=selected===id?null:id;
+      filters.forEach(btn=>{const active=btn.dataset.pcFilter===selected;btn.setAttribute('aria-pressed',String(active));btn.setAttribute('aria-expanded',String(active))});
+      let count=0;rows.forEach(row=>{row.hidden=selected===null||(selected!=='all'&&row.dataset.pcRow!==selected);if(!row.hidden)count++});
+      results.hidden=selected===null;
+      if(selected!==null){
+        get('pc-req-count').textContent=selected==='all'?'All '+count+' requirements':count+' of '+rows.length+' requirements · '+groups.find(g=>g.id===selected)?.name;
+        if(!reducedMotion&&typeof results.animate==='function'){results.getAnimations().forEach(a=>a.cancel());results.animate([{opacity:.3,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'ease-out'})}
+        if(results.getBoundingClientRect().top>window.innerHeight-100) results.scrollIntoView({block:'start',behavior:reducedMotion?'instant':'smooth'});
+      }
+      if(pie){pie.data.datasets[0].offset=groups.map(g=>g.id===selected?7:0);pie.update('none')}
+    }
+    pie=new Chart(get<HTMLCanvasElement>('pc-req-chart'),{
+      type:'doughnut',
+      data:{labels:groups.map(g=>g.name),datasets:[{data:groups.map(g=>g.count),backgroundColor:groups.map(g=>g.color),borderColor:'#17131a',borderWidth:3,hoverOffset:7}]},
+      options:{responsive:true,maintainAspectRatio:false,cutout:'57%',animation:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#2c2029',borderColor:'#98566e',borderWidth:1,callbacks:{label:item=>item.raw+' requirements'}}},onClick:(_event,items)=>{if(items.length)applyFilter(groups[items[0].index].id)},onHover:(_event,items,chart)=>{chart.canvas.style.cursor=items.length?'pointer':'default'}},
+      plugins:[labels]
+    });
+    filters.forEach(button=>button.addEventListener('click',()=>applyFilter(button.dataset.pcFilter!)));
+    if(!reducedMotion&&'IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(!entry.isIntersecting)return;observer.unobserve(entry.target);entry.target.animate([{opacity:.35,transform:'translateY(15px)'},{opacity:1,transform:'translateY(0)'}],{duration:450,easing:'ease-out'})}),{threshold:.12});
+      root.querySelectorAll('[data-pc-reveal]').forEach(el=>observer.observe(el));
+    }
+  }
+</script>
