@@ -70,6 +70,7 @@ const experience = [
 const certifications = [
   {
     title: 'Atlassian Credentialed in JSM Fundamentals with AI',
+    certificate: 'images/certifications/atlassian-jsm.webp',
     issuer: 'Atlassian',
     issued: 'Oct 2026',
     expires: 'Oct 2027',
@@ -79,6 +80,7 @@ const certifications = [
   },
   {
     title: 'IBM Data Fundamentals',
+    certificate: 'images/certifications/ibm-data-fundamentals.webp',
     issuer: 'IBM',
     issued: 'Oct 2026',
     expires: '',
@@ -88,6 +90,7 @@ const certifications = [
   },
   {
     title: 'Specialization in Spreadsheet Mastery',
+    certificate: 'images/certifications/saylor-spreadsheet-mastery.webp',
     issuer: 'Saylor University',
     issued: 'Oct 2026',
     expires: '',
@@ -97,6 +100,7 @@ const certifications = [
   },
   {
     title: 'Business Analysis – Foundation',
+    certificate: 'images/certifications/alison-business-analysis.webp',
     issuer: 'Alison',
     issued: 'Oct 2026',
     expires: '',
@@ -106,6 +110,7 @@ const certifications = [
   },
   {
     title: 'Digital Marketing',
+    certificate: 'images/certifications/excellence-digital-marketing.webp',
     issuer: 'Excellence Training Centre',
     issued: 'Sep 2021',
     expires: '',
@@ -285,17 +290,34 @@ const certifications = [
   <section class="shell section" id="certifications">
     <h2>Professional <em>certifications.</em></h2>
     <div class="cert-grid">
-      {certifications.map(({title, issuer, issued, expires, credentialId, skills, detail}) => (
+      {certifications.map(({title, issuer, issued, expires, credentialId, skills, detail, certificate}) => (
         <article class="panel certification-card">
           <div class="cert-meta"><p class="company">{issuer}</p><p class="eyebrow">Issued {issued}{expires && ' · Expires ' + expires}</p></div>
           <h3>{title}</h3>
           <p class="cert-detail">{detail}</p>
           <div class="tags">{skills.map(skill => <span>{skill}</span>)}</div>
           <p class="cert-id"><span>Credential ID</span> {credentialId}</p>
+          <a class="cert-view-link" href={base + certificate} data-cert-preview data-cert-title={title} data-cert-issuer={issuer} target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-label={'View ' + title + ' certificate'}>View certificate</a>
         </article>
       ))}
     </div>
     <div class="actions"><a class="button" href="https://www.linkedin.com/in/aleshbaali/">View credentials on LinkedIn <span aria-hidden="true">↗</span></a></div>
+    <dialog class="cert-viewer" id="certificate-viewer" aria-labelledby="cert-viewer-title">
+      <header class="cert-viewer-header">
+        <div class="cert-viewer-heading">
+          <p class="eyebrow" data-cert-viewer-issuer></p>
+          <h3 id="cert-viewer-title">Certificate preview</h3>
+        </div>
+        <div class="cert-viewer-actions">
+          <button type="button" class="cert-viewer-control" data-cert-zoom aria-pressed="false"><span aria-hidden="true">＋</span> Zoom in</button>
+          <button type="button" class="cert-viewer-control cert-viewer-close" data-cert-close aria-label="Close certificate preview">Close <span aria-hidden="true">×</span></button>
+        </div>
+      </header>
+      <div class="cert-preview-frame" data-cert-frame tabindex="0" aria-label="Scrollable certificate image">
+        <img class="cert-preview-image" data-cert-image alt="" />
+      </div>
+    </dialog>
+
   </section>
   <section class="shell section" id="contact">
     <div class="contact panel">
@@ -641,4 +663,71 @@ const certifications = [
     .project-filter-buttons button { padding: 8px 10px; font-size: .75rem; }
     .hero-data-node:nth-of-type(even) { display: none; }
   }
+</style>
+
+<script>
+  const certificateDialog = document.querySelector<HTMLDialogElement>('#certificate-viewer');
+  const certificateImage = certificateDialog?.querySelector<HTMLImageElement>('[data-cert-image]');
+  const certificateTitle = certificateDialog?.querySelector<HTMLElement>('#cert-viewer-title');
+  const certificateIssuer = certificateDialog?.querySelector<HTMLElement>('[data-cert-viewer-issuer]');
+  const certificateZoom = certificateDialog?.querySelector<HTMLButtonElement>('[data-cert-zoom]');
+  const certificateFrame = certificateDialog?.querySelector<HTMLElement>('[data-cert-frame]');
+  let certificateOpener: HTMLAnchorElement | null = null;
+  function setCertificateZoom(zoom: boolean) {
+    if (!certificateDialog || !certificateZoom || !certificateFrame) return;
+    certificateDialog.classList.toggle('is-zoomed', zoom);
+    certificateZoom.setAttribute('aria-pressed', String(zoom));
+    certificateZoom.textContent = zoom ? '− Zoom out' : '＋ Zoom in';
+    certificateFrame.scrollTop = 0;
+    certificateFrame.scrollLeft = 0;
+  }
+  if (certificateDialog && certificateImage && certificateTitle && certificateIssuer && certificateZoom && typeof certificateDialog.showModal === 'function') {
+    document.querySelectorAll<HTMLAnchorElement>('[data-cert-preview]').forEach(link => link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      certificateOpener = link;
+      certificateTitle.textContent = link.dataset.certTitle || 'Certificate preview';
+      certificateIssuer.textContent = link.dataset.certIssuer || '';
+      certificateImage.alt = (link.dataset.certTitle || 'Professional') + ' certificate awarded to Aleshba Riaz by ' + (link.dataset.certIssuer || 'the issuing organisation');
+      certificateImage.src = link.href;
+      setCertificateZoom(false);
+      certificateDialog.showModal();
+      certificateDialog.querySelector<HTMLButtonElement>('[data-cert-close]')?.focus();
+    }));
+    certificateZoom.addEventListener('click', () => setCertificateZoom(!certificateDialog.classList.contains('is-zoomed')));
+    certificateDialog.querySelector('[data-cert-close]')?.addEventListener('click', () => certificateDialog.close());
+    certificateDialog.addEventListener('click', event => {
+      if (event.target !== certificateDialog) return;
+      const rect = certificateDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) certificateDialog.close();
+    });
+    certificateDialog.addEventListener('close', () => {
+      setCertificateZoom(false);
+      certificateImage.removeAttribute('src');
+      certificateOpener?.focus({ preventScroll: true });
+      certificateOpener = null;
+    });
+  }
+</script>
+<style>
+  .certification-card{position:relative;cursor:pointer;transition:border-color 180ms ease,background 180ms ease}
+  .certification-card:focus-within,.certification-card:hover{border-color:#d96b87;background:#201b22}
+  .cert-view-link{display:flex;align-items:center;justify-content:space-between;width:fit-content;gap:9px;color:#ffa6b8;font-size:.82rem;font-weight:650}
+  .cert-view-link::after{content:'';position:absolute;inset:0;border-radius:inherit}
+  .cert-view-link:hover{text-decoration:underline;text-underline-offset:3px}
+  .cert-viewer{position:fixed;inset:0;margin:auto;width:min(1050px,calc(100vw - 30px));max-width:none;max-height:calc(100dvh - 30px);padding:0;overflow:hidden;border:1px solid #92576b;border-radius:19px;color:var(--text);background:#17151a;box-shadow:0 22px 90px #0009}
+  .cert-viewer[open]{display:flex;flex-direction:column}
+  .cert-viewer::backdrop{background:#080609c9;backdrop-filter:blur(6px)}
+  .cert-viewer-header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #503843;flex-shrink:0}
+  .cert-viewer-heading{min-width:0;flex:1 1 290px}
+  .cert-viewer-heading .eyebrow{color:#f0a4b7;margin:0 0 4px}
+  .cert-viewer-heading h3{font-weight:640;line-height:1.3;font-size:clamp(.9rem,2vw,1.15rem);overflow-wrap:anywhere;margin:0}
+  .cert-viewer-actions{display:flex;gap:7px;align-items:center;flex-shrink:0}
+  .cert-viewer-control{cursor:pointer;background:#261e26;border:1px solid #674454;border-radius:999px;padding:8px 12px;font-size:.78rem;font-weight:600;white-space:nowrap;color:#ffbfcd}
+  .cert-viewer-control:hover,.cert-viewer-control[aria-pressed=true]{background:#452438;border-color:#db7894;color:white}
+  .cert-preview-frame{padding:14px;min-height:0;overflow:auto;background:#0e0d11;overscroll-behavior:contain}
+  .cert-preview-image{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 155px);margin:auto;object-fit:contain;border-radius:4px}
+  .cert-viewer.is-zoomed .cert-preview-image{width:max(100%,1100px);height:auto;max-width:none;max-height:none;margin:0}
+  @media(max-width:620px){.cert-viewer{width:calc(100vw - 18px);max-height:calc(100dvh - 18px);border-radius:12px}.cert-viewer-header{padding:12px;gap:9px}.cert-viewer-heading{flex-basis:100%}.cert-preview-frame{padding:8px}.cert-preview-image{max-height:calc(100dvh - 195px)}}
+  @media(prefers-reduced-motion:no-preference){.cert-viewer[open]{animation:cert-open 200ms ease-out}@keyframes cert-open{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}}
 </style>
