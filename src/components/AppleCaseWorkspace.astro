@@ -79,14 +79,16 @@ const minDate = history.records[0][0];
     <div class="aw-coverage">
       <div class="aw-pie-container"><canvas id="aw-pie" role="img" aria-label="Requirements by category: 2 data access and quality, 2 analysis and forecasting, 1 dashboard interaction. Use the category buttons to filter the matrix."></canvas></div>
       <div class="aw-coverage-copy"><h3>Requirements by category</h3><p class="aw-muted">Select a category to view its requirements.</p>
-        {categories.map(category => <button type="button" class="aw-filter" data-aw-filter={category.id} aria-pressed="false"><span class="aw-pie-dot" style={'background:' + category.color}></span><span>{category.name}</span><strong>{categoryCount(category.id)} {categoryCount(category.id) === 1 ? 'requirement' : 'requirements'}</strong></button>)}
-        <button type="button" class="aw-button aw-reset" data-aw-filter="all" aria-pressed="true">Show all requirements</button>
+        {categories.map(category => <button type="button" class="aw-filter" data-aw-filter={category.id} aria-pressed="false" aria-expanded="false" aria-controls="aw-matrix-results"><span class="aw-pie-dot" style={'background:' + category.color}></span><span>{category.name}</span><strong>{categoryCount(category.id)} {categoryCount(category.id) === 1 ? 'requirement' : 'requirements'}</strong></button>)}
+        <button type="button" class="aw-button aw-reset" data-aw-filter="all" aria-pressed="false" aria-expanded="false" aria-controls="aw-matrix-results">Show all requirements</button>
       </div>
     </div>
-    <p class="aw-muted aw-matrix-count" id="aw-matrix-count" role="status">Showing all 5 requirements</p>
-    <div class="aw-table-wrap" tabindex="0" aria-label="Scrollable requirements traceability matrix">
+    <div id="aw-matrix-results" hidden aria-label="Selected requirements">
+      <p class="aw-muted aw-matrix-count" id="aw-matrix-count" role="status"></p>
+      <div class="aw-table-wrap" tabindex="0" aria-label="Scrollable requirements traceability matrix">
       <table class="aw-table"><thead><tr><th scope="col">ID</th><th scope="col">Business requirement</th><th scope="col">Acceptance criteria</th><th scope="col">Project evidence</th><th scope="col">Status</th></tr></thead>
       <tbody>{requirements.map(r=><tr data-aw-requirement={r.category}><th scope="row">{r.id}</th><td>{r.requirement}</td><td>{r.acceptance}</td><td>{r.evidence}</td><td><span class:list={['aw-status',r.status]}>{r.status==='documented'?'Documented':'Pending validation'}</span></td></tr>)}</tbody></table>
+      </div>
     </div>
   </section>
 </section>

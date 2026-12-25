@@ -28,7 +28,8 @@ export function initializeAppleWorkspace() {
   });
   let activeRows = rows.slice(0, 1);
   let selected = 0;
-  let selectedFilter = 'all';
+  let selectedFilter: string | null = null;
+  const matrixResults = get('aw-matrix-results');
   let pie: Chart<'pie'> | undefined;
   const text = (id: string, value: string) => { get(id).textContent = value; };
   const axisColor = '#a99ba8';
@@ -133,13 +134,35 @@ export function initializeAppleWorkspace() {
     priceChart.setDatasetVisibility(Number(input.dataset.awSeries), input.checked);
     priceChart.update('none');
   }));
-  function setFilter(category: string) {
-    selectedFilter = selectedFilter === category ? 'all' : category;
+  function renderFilter(category: string | null, animate = true) {
+    selectedFilter = category;
+    const wasHidden = matrixResults.hidden;
     let shown = 0;
-    matrixRows.forEach(row => { row.hidden = selectedFilter !== 'all' && row.dataset.awRequirement !== selectedFilter; if (!row.hidden) shown++; });
-    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.awFilter === selectedFilter)));
-    text('aw-matrix-count', selectedFilter === 'all' ? 'Showing all ' + shown + ' requirements' : 'Showing ' + shown + ' of ' + matrixRows.length + ' requirements');
+    matrixRows.forEach(row => {
+      row.hidden = category === null || (category !== 'all' && row.dataset.awRequirement !== category);
+      if (!row.hidden) shown++;
+    });
+    filters.forEach(button => {
+      const active = button.dataset.awFilter === category;
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-expanded', String(active));
+    });
+    matrixResults.hidden = category === null;
+    text('aw-matrix-count', category === null ? '' : category === 'all' ? 'Showing all ' + shown + ' requirements' : 'Showing ' + shown + ' of ' + matrixRows.length + ' requirements');
+    if (category !== null && animate) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && typeof matrixResults.animate === 'function') {
+        matrixResults.getAnimations().forEach(animation => animation.cancel());
+        matrixResults.animate([{ opacity: 0.35, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 260, easing: 'ease-out' });
+      }
+      if (wasHidden && matrixResults.getBoundingClientRect().top > window.innerHeight - 100) {
+        matrixResults.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
+      }
+    }
     if (pie) { pie.data.datasets[0].offset = trace.categories.map(category => selectedFilter === category.id ? 10 : 0); pie.update('none'); }
+  }
+  function setFilter(category: string) {
+    renderFilter(selectedFilter === category ? null : category);
   }
   filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.awFilter!)));
   function makePie() {
@@ -175,6 +198,7 @@ export function initializeAppleWorkspace() {
     });
   }
   function showTab(tab: HTMLButtonElement, focus = false) {
+    if (tab.dataset.awTab !== 'trace' && selectedFilter !== null) renderFilter(null, false);
     tabs.forEach(item => { item.setAttribute('aria-selected', String(item === tab)); item.tabIndex = item === tab ? 0 : -1; });
     panels.forEach(panel => { panel.hidden = panel.dataset.awPanel !== tab.dataset.awTab; });
     if (focus) tab.focus();
