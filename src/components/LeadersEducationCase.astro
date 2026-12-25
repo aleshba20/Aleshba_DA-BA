@@ -1,0 +1,179 @@
+---
+import '../styles/leaders-education-case.css';
+interface Props { live?: string; image?: string; }
+const {live='https://leadersedu.qa/',image='images/leaders-education-centre.webp'}=Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
+const evidence=[
+  {id:'programmes',title:'Programme communication',subtitle:'Clarify what learners will gain',file:'programmes.webp',alt:'Leaders Communication programme section and Marketing Mavericks heading',width:1891,height:841,need:'Parents and prospective learners need to understand a programme before making an enquiry.',decision:'I communicated the course portfolio and translated programme offerings into clear, outcome-focused content and navigation.',visible:'Leaders Communication content, learning outcomes and programme navigation.'},
+  {id:'events',title:'Trust & credibility',subtitle:'Show the learning experience',file:'events.webp',alt:'Leaders Education Centre events gallery with photographs of students and staff',width:1890,height:722,need:'Families need to see the centre as an active educational institution, not just a list of courses.',decision:'I shaped the digital identity around the centre’s programmes and activities, giving institutional content a place in the website strategy.',visible:'Events gallery showcasing educational activities and learner experiences.'},
+  {id:'enquiries',title:'Enquiry journey',subtitle:'Make the next step clear',file:'enquiries.webp',alt:'Website contact form with name, email, phone and message fields, alongside a WhatsApp contact option',width:1902,height:740,need:'Interested parents and learners need an easy way to ask about courses.',decision:'I designed an enquiry-focused website structure and used PHP in the original implementation to support contact-form functionality.',visible:'Contact form and a visible WhatsApp assistance option.'},
+  {id:'location',title:'Local accessibility',subtitle:'Help families find the centre',file:'location.webp',alt:'Embedded location map showing Leaders Education Centre in Doha',width:1692,height:722,need:'Qatar-based families need practical information about where the centre is located.',decision:'I made contact and location information part of the website’s information architecture so visitors could find the centre as well as its programmes.',visible:'Embedded location map and direct contact access.'},
+];
+---
+
+<div class="lec-case" id="lec-case">
+  <section class="lec-opening" aria-labelledby="lec-problem">
+    <div class="lec-opening-main">
+      <p class="eyebrow">June 2025 · Doha, Qatar</p>
+      <h2 id="lec-problem">From no dedicated website to a <em>digital identity.</em></h2>
+      <p>When I joined Leaders Education Centre in June 2025, the centre did not have a proper institutional website. I was assigned to establish its online presence and make its educational programmes accessible to prospective students and parents.</p>
+      <div class="lec-brief">
+        <p class="eyebrow">Stakeholder discovery</p>
+        <h3>Understand the vision before building.</h3>
+        <p>I met with the directors and manager to understand their vision, programme offerings and how they wanted to present the centre. I translated that brief into the website architecture, visual direction, course content and enquiry experience.</p>
+      </div>
+      <div class="lec-quick-role"><span>My role</span><strong>Business analysis · Independent web development · Content &amp; SEO</strong></div>
+    </div>
+    <aside class="lec-impact" aria-labelledby="lec-impact-heading" data-lec-impact>
+      <p class="eyebrow" id="lec-impact-heading">Reported launch impact</p>
+      <div class="lec-impact-number"><strong data-lec-counter="34" data-prefix="+" data-suffix="%">+34%</strong><span>Online presence</span></div>
+      <p class="lec-impact-sub">Reported increase within the first 10 days after launch.</p>
+      <div class="lec-impact-chart" role="img" aria-label="Illustrative comparison of an index of 100 at baseline and 134 after a reported 34 percent increase.">
+        <div><span>Baseline</span><b>100</b></div>
+        <div class="lec-impact-track"><i style="--lec-width:74.6269%"></i></div>
+        <div><span>After 10 days</span><b>134</b></div>
+        <div class="lec-impact-track"><i class="lec-impact-result" style="--lec-width:100%"></i></div>
+      </div>
+      <p class="lec-index-note">Indexed illustration of the reported increase (baseline = 100), not traffic or enquiry counts.</p>
+      <div class="lec-impact-duration">
+        <div><strong data-lec-counter="10">10</strong><span>days to reported uplift</span></div>
+        <div><strong data-lec-counter="15">15</strong><span>months original site ran</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="lec-section lec-strategy" aria-labelledby="lec-strategy">
+    <header class="lec-heading"><p class="eyebrow">Business analysis &amp; delivery</p><h2 id="lec-strategy">Turning the brief into <em>business value.</em></h2></header>
+    <div class="lec-strategy-grid">
+      <article>
+        <div class="lec-strategy-icon" aria-hidden="true">01</div>
+        <h3>Define the digital identity</h3>
+        <p>Established the original design concept, page hierarchy and institutional visual direction from management’s vision.</p>
+        <div class="lec-deliverable"><span>Deliverable</span><strong>Website concept &amp; information architecture</strong></div>
+      </article>
+      <article>
+        <div class="lec-strategy-icon" aria-hidden="true">02</div>
+        <h3>Bring programmes to life</h3>
+        <p>Organised programme content around what learners and parents need to know, making courses easier to discover and understand.</p>
+        <div class="lec-deliverable"><span>Deliverable</span><strong>Course content &amp; enquiry journeys</strong></div>
+      </article>
+      <article>
+        <div class="lec-strategy-icon" aria-hidden="true">03</div>
+        <h3>Build and optimise</h3>
+        <p>Independently implemented the original website in HTML, CSS, JavaScript and PHP, alongside keyword research and technical SEO.</p>
+        <div class="lec-deliverable"><span>Deliverable</span><strong>Responsive website &amp; SEO foundations</strong></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="lec-section" aria-labelledby="lec-explore">
+    <header class="lec-heading"><p class="eyebrow">Interactive design evidence</p><h2 id="lec-explore">Explore the <em>business decisions.</em></h2></header>
+    <div class="lec-explorer" data-lec-explorer>
+      <div class="lec-evidence-nav" role="tablist" aria-label="Explore website design decisions" aria-orientation="vertical">
+        {evidence.map((item,i)=><button type="button" class="lec-evidence-tab" id={'lec-tab-'+item.id} role="tab" aria-controls={'lec-panel-'+item.id} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1} data-lec-tab={i}>
+          <span class="lec-tab-index">{String(i+1).padStart(2,'0')}</span><div><strong>{item.title}</strong><small>{item.subtitle}</small></div><span class="lec-tab-arrow" aria-hidden="true">›</span>
+        </button>)}
+        <div class="lec-evidence-nav-bottom"><span id="lec-evidence-count" aria-live="polite">1 of {evidence.length}</span><div><button type="button" data-lec-prev aria-label="Previous design decision" disabled>←</button><button type="button" data-lec-next aria-label="Next design decision">→</button></div></div>
+      </div>
+      <div class="lec-evidence-panels">
+        {evidence.map((item,i)=><section class="lec-evidence-panel" id={'lec-panel-'+item.id} role="tabpanel" aria-labelledby={'lec-tab-'+item.id} data-lec-panel={i} hidden={i!==0}>
+          <figure class="lec-evidence-image">
+            <div class="lec-image-bar"><span><i aria-hidden="true"></i> {item.title} · project screenshot</span><a href={base+'images/lec/'+item.file} target="_blank" rel="noopener noreferrer">Enlarge</a></div>
+            <img src={base+'images/lec/'+item.file} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
+            <figcaption>{item.visible}</figcaption>
+          </figure>
+          <div class="lec-evidence-analysis">
+            <div><span>Business need</span><p>{item.need}</p></div>
+            <div><span>My design &amp; analysis contribution</span><p>{item.decision}</p></div>
+          </div>
+        </section>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="lec-section lec-ownership" aria-labelledby="lec-ownership">
+    <header class="lec-heading"><p class="eyebrow">Ownership &amp; evolution</p><h2 id="lec-ownership">The original foundation. <em>The next evolution.</em></h2></header>
+    <div class="lec-ownership-grid">
+      <article class="lec-original">
+        <div class="lec-version-label"><span class="lec-version-dot"></span>Original website · 2025</div>
+        <h3>Designed &amp; developed by me.</h3>
+        <p>I originated the concept and independently developed the original website, establishing its design language, website architecture, digital identity and content strategy.</p>
+        <div class="lec-original-components">
+          <span>Visual design</span><span>Information architecture</span><span>Programme content</span><span>HTML / CSS / JS / PHP</span><span>Keyword research</span><span>Technical SEO</span>
+        </div>
+        <div class="lec-lifetime"><strong>1 year, 3 months</strong><span>Original website in operation</span></div>
+      </article>
+      <article class="lec-evolved">
+        <div class="lec-version-label"><span class="lec-version-dot"></span>Current website · later evolution</div>
+        <h3>My vision, a new implementation.</h3>
+        <p>The current website was developed by others, not by me. It evolved from my original concept and foundational work. My contribution was communicating the programme structure, content direction, keyword research and SEO strategy.</p>
+        <figure class="lec-current-image">
+          <a href={live} target="_blank" rel="noopener noreferrer" aria-label="Visit the current Leaders Education Centre website"><img src={base+image} alt="Current Leaders Education Centre website reference in the portfolio" width="1877" height="840" loading="lazy"/></a>
+        </figure>
+        <a class="lec-live" href={live} target="_blank" rel="noopener noreferrer">Visit the current website</a>
+      </article>
+    </div>
+  </section>
+</div>
+
+<script>
+const root=document.getElementById('lec-case');
+if(root){
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const impact=root.querySelector<HTMLElement>('[data-lec-impact]');
+  if(impact && !reduced && 'IntersectionObserver' in window){
+    impact.classList.add('lec-animate');
+    const observer=new IntersectionObserver((entries)=>{
+      if(!entries.some(e=>e.isIntersecting))return;
+      observer.disconnect();
+      impact.classList.add('lec-visible');
+      const counters=[...impact.querySelectorAll<HTMLElement>('[data-lec-counter]')];
+      const start=performance.now();
+      const tick=(now:number)=>{
+        const t=Math.min(1,(now-start)/750), eased=1-Math.pow(1-t,3);
+        counters.forEach(el=>{const value=Number(el.dataset.lecCounter);el.textContent=(el.dataset.prefix||'')+Math.round(value*eased)+(el.dataset.suffix||'')});
+        if(t<1)requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },{threshold:.25});
+    observer.observe(impact);
+  }
+  const explorer=root.querySelector<HTMLElement>('[data-lec-explorer]');
+  if(explorer){
+    const tabs=[...explorer.querySelectorAll<HTMLButtonElement>('[data-lec-tab]')];
+    const panels=[...explorer.querySelectorAll<HTMLElement>('[data-lec-panel]')];
+    const previous=explorer.querySelector<HTMLButtonElement>('[data-lec-prev]')!;
+    const next=explorer.querySelector<HTMLButtonElement>('[data-lec-next]')!;
+    const count=explorer.querySelector<HTMLElement>('#lec-evidence-count')!;
+    let active=0;
+    function select(index:number,focus=false){
+      if(index<0||index>=tabs.length)return;
+      if(index===active){if(focus)tabs[index].focus();return;}
+      active=index;
+      tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+      panels.forEach((panel,i)=>panel.hidden=i!==index);
+      count.textContent=(index+1)+' of '+tabs.length;
+      previous.disabled=index===0;
+      next.disabled=index===tabs.length-1;
+      if(focus)tabs[index].focus();
+      if(!reduced&&typeof panels[index].animate==='function'){
+        panels[index].getAnimations().forEach(a=>a.cancel());
+        panels[index].animate([{opacity:.3,transform:'translateX(5px)'},{opacity:1,transform:'translateX(0)'}],{duration:240,easing:'ease-out'});
+      }
+    }
+    tabs.forEach((tab,index)=>{
+      tab.addEventListener('click',()=>select(index));
+      tab.addEventListener('keydown',event=>{
+        let target:number|undefined;
+        if(event.key==='ArrowDown'||event.key==='ArrowRight')target=(active+1)%tabs.length;
+        if(event.key==='ArrowUp'||event.key==='ArrowLeft')target=(active-1+tabs.length)%tabs.length;
+        if(event.key==='Home')target=0;
+        if(event.key==='End')target=tabs.length-1;
+        if(target!==undefined){event.preventDefault();select(target,true);}
+      });
+    });
+    previous.addEventListener('click',()=>select(active-1));
+    next.addEventListener('click',()=>select(active+1));
+  }
+}
+</script>

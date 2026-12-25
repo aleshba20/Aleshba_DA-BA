@@ -6,6 +6,7 @@ import ProjectGallery from '../../components/ProjectGallery.astro';
 import AppleCaseWorkspace from '../../components/AppleCaseWorkspace.astro';
 import AppleCaseInsights from '../../components/AppleCaseInsights.astro';
 import PlantCaseWorkspace from '../../components/PlantCaseWorkspace.astro';
+import LeadersEducationCase from '../../components/LeadersEducationCase.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map(project => ({
@@ -19,6 +20,7 @@ const { Content } = await render(project);
 const { title, summary, tags, metrics, live, source } = project.data;
 const isApple = project.id === 'apple-financial-analytics';
 const isPlant = project.id === 'plantpalace';
+const isLEC = project.id === 'leaders-education-centre';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const projectsLink = `${base}#projects`;
 const gallerySlides = [
@@ -31,7 +33,7 @@ const gallerySlides = [
 
 <Site title={title + ' | Aleshba Riaz Ali'} description={summary}>
   <div class="grid-backdrop">
-    <article class:list={['shell', 'case-study', { 'apple-case': isApple, 'plant-case-page': isPlant }]}>
+    <article class:list={['shell', 'case-study', { 'apple-case': isApple, 'plant-case-page': isPlant, 'lec-case-page': isLEC }]}>
       <a class="read-link" href={projectsLink}>← All projects</a>
 
       <header class="case-header">
@@ -62,6 +64,11 @@ const gallerySlides = [
           <PlantCaseWorkspace image={project.data.image || 'images/plantpalace.webp'} imageAlt={project.data.imageAlt} />
           <div class="apple-back"><a class="read-link" href={projectsLink}>← All projects</a></div>
         </>
+      ) : isLEC ? (
+        <>
+          <LeadersEducationCase live={live} image={project.data.image} />
+          <div class="apple-back"><a class="read-link" href={projectsLink}>← All projects</a></div>
+        </>
       ) : (
         <>
           {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
@@ -86,7 +93,7 @@ const gallerySlides = [
 </Site>
 
 <style>
-  .apple-case .case-header h1, .plant-case-page .case-header h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); max-width: 22ch; }
+  .apple-case .case-header h1, .plant-case-page .case-header h1, .lec-case-page .case-header h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); max-width: 22ch; }
   .apple-overview { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:clamp(18px,4vw,36px); align-items:center; border:1px solid #533742; border-radius:20px; padding:clamp(18px,3.3vw,30px); background:linear-gradient(135deg,#251b22,#151519 70%); }
   .apple-overview h2 { font-size:clamp(1.7rem,3.4vw,2.7rem); line-height:1.08; letter-spacing:-.04em; margin-top:7px; font-weight:630; }
   .apple-overview h2 em {color:#ff9aa3}

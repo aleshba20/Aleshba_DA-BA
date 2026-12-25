@@ -1,28 +1,27 @@
 ---
 title: Leaders Education Centre Website
-summary: Originated the design concept and independently developed the original institutional website, shaping its visual identity, information architecture and enquiry experience.
+summary: Led stakeholder discovery, originated the website concept and independently developed the original institutional website, establishing its digital identity, course content strategy and SEO foundations.
 tags: [HTML, CSS, JavaScript, PHP, Technical SEO]
 categories: [business-analysis, software-engineering]
 order: 2
 live: https://leadersedu.qa/
 image: images/leaders-education-centre.webp
 imageAlt: Leaders Education Centre website homepage showing tuition programmes
+metrics:
+  - { value: "+34%", label: "Reported online presence in 10 days" }
+  - { value: "15 months", label: "Original website in operation" }
 ---
 
-**Project period:** Jun 2025 – Sep 2025
+**Project assignment:** June 2025 · Doha, Qatar
 
 ## The brief
 
-Leaders Education Centre needed a website where prospective students could browse professional and language courses and find the information required to make an enquiry.
+When I joined Leaders Education Centre, the centre had no proper institutional website. I was assigned to establish its online presence. I spoke with the directors and manager to understand their vision and translated it into an institutional website concept, programme content strategy and enquiry journey.
 
-## My role
+## My contribution
 
-I originated the design concept and independently developed the original website, establishing its visual direction, website architecture, content strategy and digital identity. I built responsive course pages and organised content around programme details, entry requirements and enquiry options.
+I independently designed and developed the original website using HTML, CSS, JavaScript and PHP. I established its visual direction and architecture, communicated the educational programmes, developed course content, researched keywords and implemented technical SEO.
 
-## Implementation
+## Outcome and evolution
 
-I built the frontend with HTML, CSS and JavaScript and used PHP for enquiries. I also added structured data and applied technical SEO and performance improvements across the site.
-
-## Outcome
-
-My project records show a 35% increase in digital enquiries in the first 60 days following deployment. This was a before-and-after observation. I also contributed to keyword research and SEO optimisation. The current website represents an enhanced evolution of the original design and foundational work; the live link is not a preserved copy of the original version.
+The original website recorded a reported 34% increase in online presence within 10 days and ran for one year and three months. The underlying online-presence measure was not specified. The current website is a later implementation developed by others, evolving from the original concept and foundational work. My contribution included communicating programmes, shaping content and SEO direction; I did not develop the current implementation.
