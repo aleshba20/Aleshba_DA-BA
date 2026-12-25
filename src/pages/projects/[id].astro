@@ -69,6 +69,42 @@ const gallerySlides = [
           <LeadersEducationCase live={live} image={project.data.image} />
           <div class="apple-back"><a class="read-link" href={projectsLink}>← All projects</a></div>
         </>
+      ) : project.id === 'leaders-training-centre-website' ? (
+        <>
+          <section class="ltc-hero">
+            <div>
+              <p class="eyebrow">Original build · Oct 2025 – Apr 2026</p>
+              <h2>From course catalogue to <em>digital discovery.</em></h2>
+              <p>I independently developed the original Leaders Training Centre website from scratch, combining web development, course content writing and technical SEO to help prospective learners discover relevant training programmes.</p>
+              <div class="actions"><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a></div>
+            </div>
+            <div class="ltc-preview"><div class="ltc-browser"><span>● ● ●</span><span>Original website archive</span></div><a href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer"><img src={base+'images/leaders-training-centre-website.webp'} alt="Leaders Training Centre website reference" loading="lazy" /></a></div>
+          </section>
+          <section class="ltc-section">
+            <p class="eyebrow">End-to-end ownership</p><h2>Three disciplines. <em>One website.</em></h2>
+            <div class="ltc-grid">
+              <article><span>01 / DEVELOPMENT</span><h3>Built from scratch</h3><p>Implemented the website architecture, responsive navigation, course pages and enquiry pathways using HTML, CSS, JavaScript and PHP.</p></article>
+              <article><span>02 / CONTENT</span><h3>Written for learners</h3><p>Translated training offerings into course-specific content, explaining learning outcomes, qualifications and programme information.</p></article>
+              <article><span>03 / SEARCH</span><h3>Designed for discovery</h3><p>Implemented location-focused page titles, meta descriptions, canonical URLs, social metadata and sitemap infrastructure.</p></article>
+            </div>
+          </section>
+          <section class="ltc-section">
+            <p class="eyebrow">Interactive project evidence</p><h2>Explore the <em>course portfolio.</em></h2>
+            <div class="ltc-grid">
+              {[{name:'Accounting & Finance',course:'ACCA',file:'acca.html',query:'ACCA Course in Doha, Qatar'},{name:'Technology & Analytics',course:'Power BI',file:'powerbi.html',query:'Power BI Training in Doha, Qatar'},{name:'Language Training',course:'IELTS',file:'ielts.html',query:'English language and exam preparation'}].map(item=><article><span>{item.name}</span><h3>{item.course}</h3><div class="ltc-search"><small>Course discovery</small><strong>{item.query}</strong><small>Original programme page</small></div><a class="read-link" href={'https://aleshba20.github.io/Leaders_Training_Centre/'+item.file} target="_blank" rel="noopener noreferrer">Explore course page ↗</a></article>)}
+            </div>
+          </section>
+          <section class="ltc-section">
+            <p class="eyebrow">Business analysis</p><h2>From search intent to <em>enquiry readiness.</em></h2>
+            <div class="ltc-flow">{['Identify learner needs','Structure course information','Optimise for search','Guide towards enquiries'].map((step,i)=><div><span>0{i+1}</span><strong>{step}</strong></div>)}</div>
+            <p>My approach connected prospective learners’ information needs with the centre’s programme offerings. The objective was to reduce friction between discovering a course and contacting the institution.</p>
+          </section>
+          <section class="ltc-section">
+            <p class="eyebrow">Ownership &amp; evolution</p><h2>The original build. <em>The current website.</em></h2>
+            <div class="ltc-grid ltc-versions"><article><span>ORIGINAL WEBSITE / MY WORK</span><h3>Designed, developed and written by me.</h3><p>The archived version demonstrates my original implementation, course content and SEO work.</p><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit Website ↗</a><p class="ltc-note">Static archive: server-side enquiry processing is not available on GitHub Pages.</p></article><article><span>SUBSEQUENT WEBSITE / REFERENCE</span><h3>The institution’s newer website.</h3><p>The centre subsequently launched a newer website. It is linked for context; this case study claims ownership only of my original build and contributions.</p><a class="button" href="https://leaders.qa/" target="_blank" rel="noopener noreferrer">View current website ↗</a></article></div>
+          </section>
+          <div class="apple-back"><a class="read-link" href={projectsLink}>← All projects</a></div>
+        </>
       ) : (
         <>
           {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
@@ -102,4 +138,26 @@ const gallerySlides = [
   .apple-overview :global(.gallery-caption) {padding-bottom:0}
   .apple-back {margin-top:28px}
   @media(max-width:720px){.apple-overview{grid-template-columns:1fr}}
+
+  .ltc-hero,.ltc-section{border:1px solid #533742;border-radius:20px;padding:clamp(20px,4vw,36px);background:linear-gradient(135deg,#251b22,#151519 75%);margin-bottom:24px}
+  .ltc-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+  .ltc-hero h2,.ltc-section h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.08;letter-spacing:-.04em;margin:10px 0 20px}
+  .ltc-hero em,.ltc-section em{color:#ff9aa3}
+  .ltc-hero .actions{margin-top:24px}
+  .ltc-preview{border:1px solid #765268;border-radius:12px;overflow:hidden;background:#171419}
+  .ltc-browser{display:flex;justify-content:space-between;gap:8px;padding:12px;color:#e0b4c3;font-size:.75rem}
+  .ltc-preview img{width:100%;height:auto;display:block}
+  .ltc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .ltc-grid article,.ltc-flow div{border:1px solid #533742;border-radius:14px;padding:20px;background:#1d181f;min-width:0}
+  .ltc-grid article>span,.ltc-flow span{color:#ff9aa3;font-size:.72rem;font-weight:650;letter-spacing:.06em}
+  .ltc-grid h3{font-size:1.3rem;margin:12px 0}
+  .ltc-grid p{margin:0 0 16px}
+  .ltc-search{display:grid;gap:6px;background:#121115;border-radius:10px;padding:14px;margin:16px 0}
+  .ltc-search small,.ltc-note{color:#d0b8c2;font-size:.78rem}
+  .ltc-search strong{color:#ffd0dd;font-size:1rem}
+  .ltc-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+  .ltc-flow div{display:grid;gap:10px}
+  .ltc-versions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ltc-note{margin-top:12px!important}
+  @media(max-width:820px){.ltc-hero,.ltc-grid,.ltc-versions{grid-template-columns:1fr}.ltc-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
