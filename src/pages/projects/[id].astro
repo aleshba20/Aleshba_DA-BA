@@ -51,8 +51,8 @@ const gallerySlides = [
               <p class="eyebrow">Original project</p>
               <h2 id="apple-build">Explore the <em>original build.</em></h2>
               <div class="actions">
-                {live && <a class="button primary" href={live}>Open live project ↗︎</a>}
-                <a class="button" href={source || 'https://github.com/aleshba20/aleshba-equity-analytics'}>View source ↗︎</a>
+                {live && <a class="button primary" href={live}>Open live project </a>}
+                <a class="button" href={source || 'https://github.com/aleshba20/aleshba-equity-analytics'}>View source </a>
               </div>
             </div>
             {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
@@ -76,7 +76,7 @@ const gallerySlides = [
               <p class="eyebrow">Original build · Oct 2025 – Apr 2026</p>
               <h2>From course catalogue to <em>digital discovery.</em></h2>
               <p>I independently developed the original Leaders Training Centre website from scratch, combining web development, course content writing and technical SEO to help prospective learners discover relevant training programmes.</p>
-              <div class="actions"><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit Website ↗︎</a></div>
+              <div class="actions"><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit Website </a></div>
             </div>
             <div class="ltc-preview"><div class="ltc-browser"><span>● ● ●</span><span>Original website archive</span></div><a href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer"><img src={base+'images/leaders-training-centre-website.webp'} alt="Leaders Training Centre website reference" loading="lazy" /></a></div>
           </section>
@@ -91,13 +91,13 @@ const gallerySlides = [
           <section class="ltc-section">
             <p class="eyebrow">Interactive project evidence</p><h2>Explore the <em>course portfolio.</em></h2>
             <div class="ltc-grid">
-              {[{name:'Accounting & Finance',course:'ACCA',file:'acca.html',query:'ACCA Course in Doha, Qatar'},{name:'Technology & Analytics',course:'Power BI',file:'powerbi.html',query:'Power BI Training in Doha, Qatar'},{name:'Language Training',course:'IELTS',file:'ielts.html',query:'English language and exam preparation'}].map(item=><article><span>{item.name}</span><h3>{item.course}</h3><div class="ltc-search"><small>Course discovery</small><strong>{item.query}</strong><small>Original programme page</small></div><a class="read-link" href={'https://aleshba20.github.io/Leaders_Training_Centre/'+item.file} target="_blank" rel="noopener noreferrer">Explore course page ↗︎</a></article>)}
+              {[{name:'Accounting & Finance',course:'ACCA',file:'acca.html',query:'ACCA Course in Doha, Qatar'},{name:'Technology & Analytics',course:'Power BI',file:'powerbi.html',query:'Power BI Training in Doha, Qatar'},{name:'Language Training',course:'IELTS',file:'ielts.html',query:'English language and exam preparation'}].map(item=><article><span>{item.name}</span><h3>{item.course}</h3><div class="ltc-search"><small>Course discovery</small><strong>{item.query}</strong><small>Original programme page</small></div><a class="read-link" href={'https://aleshba20.github.io/Leaders_Training_Centre/'+item.file} target="_blank" rel="noopener noreferrer">Explore course page </a></article>)}
             </div>
           </section>
           <section class="ltc-section ltc-seo">
             <p class="eyebrow">Technical SEO · Inspect the work</p><h2>Behind the <em>search result.</em></h2>
             <div class="ltc-seo-layout">
-              <div class="ltc-serp"><small>Illustrative search preview · original page metadata</small><span>leaders.qa / powerbi.html</span><h3>Power BI Training in Doha, Qatar | Leaders Training Centre</h3><p>Power BI training in Doha. Learn data analysis, dashboards, DAX, and business intelligence reporting with hands-on sessions and expert instructors.</p><a class="read-link" href="https://aleshba20.github.io/Leaders_Training_Centre/powerbi.html" target="_blank" rel="noopener noreferrer">Inspect original page ↗︎</a></div>
+              <div class="ltc-serp"><small>Illustrative search preview · original page metadata</small><span>leaders.qa / powerbi.html</span><h3>Power BI Training in Doha, Qatar | Leaders Training Centre</h3><p>Power BI training in Doha. Learn data analysis, dashboards, DAX, and business intelligence reporting with hands-on sessions and expert instructors.</p><a class="read-link" href="https://aleshba20.github.io/Leaders_Training_Centre/powerbi.html" target="_blank" rel="noopener noreferrer">Inspect original page </a></div>
               <div class="ltc-seo-details">
                 <details open><summary>01 · Search intent &amp; page titles</summary><p>Course-specific titles combine programme names with Doha and Qatar location terms.</p></details>
                 <details><summary>02 · Canonical URLs</summary><p>Canonical metadata identifies the intended institutional URL for each course page.</p></details>
@@ -114,8 +114,8 @@ const gallerySlides = [
           <section class="ltc-section">
             <p class="eyebrow">Ownership &amp; evolution</p><h2>The original build. <em>The current website.</em></h2>
             <div class="ltc-grid ltc-versions">
-              <article><span>01 / ORIGINAL WEBSITE</span><h3>Designed, developed and written by me.</h3><p>Independent website development, course content writing and technical SEO.</p><div class="ltc-chips"><span>Development</span><span>Content</span><span>SEO</span></div><div class="ltc-version-footer"><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit original website ↗︎</a><small>Archived version · PHP forms unavailable</small></div></article>
-              <article><span>02 / CURRENT WEBSITE</span><h3>Content by me. Development by others.</h3><p>Course content writing informed by prospective learners’ search intent and information needs before making an enquiry.</p><div class="ltc-chips"><span>Content writing</span><span>Learner needs</span></div><div class="ltc-version-footer"><a class="button primary" href="https://leaders.qa/" target="_blank" rel="noopener noreferrer">Visit current website ↗︎</a><small>Current institutional website</small></div></article>
+              <article><span>01 / ORIGINAL WEBSITE</span><h3>Designed, developed and written by me.</h3><p>Independent website development, course content writing and technical SEO.</p><div class="ltc-chips"><span>Development</span><span>Content</span><span>SEO</span></div><div class="ltc-version-footer"><a class="button primary" href="https://aleshba20.github.io/Leaders_Training_Centre/" target="_blank" rel="noopener noreferrer">Visit original website </a></div></article>
+              <article><span>02 / CURRENT WEBSITE</span><h3>Content by me. Development by others.</h3><p>Course content writing informed by prospective learners’ search intent and information needs before making an enquiry.</p><div class="ltc-chips"><span>Content writing</span><span>Learner needs</span></div><div class="ltc-version-footer"><a class="button primary" href="https://leaders.qa/" target="_blank" rel="noopener noreferrer">Visit current website </a></div></article>
             </div>
           </section>
           <div class="apple-back"><a class="read-link" href={projectsLink}>← All projects</a></div>
@@ -132,8 +132,8 @@ const gallerySlides = [
             <p class="case-summary">{summary}</p>
             <Content />
             {(live || source) && <div class="actions">
-              {live && <a class="button primary" href={live}>Open live project ↗︎</a>}
-              {source && <a class="button" href={source}>View source ↗︎</a>}
+              {live && <a class="button primary" href={live}>Open live project </a>}
+              {source && <a class="button" href={source}>View source </a>}
             </div>}
             <a class="read-link" href={projectsLink}>← All projects</a>
           </div>
