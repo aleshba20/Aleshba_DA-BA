@@ -11,11 +11,11 @@ imageAlt: Apple dashboard showing historical closing prices and the 20-day movin
 
 metrics:
   - { value: "1,464", label: "Daily records analysed" }
-  - { value: "$348.00", label: "29 Oct closing price" }
-  - { value: "$341.00", label: "29 Oct · 20-day average" }
+  - { value: "$348.91", label: "29 Oct closing price" }
+  - { value: "$341.54", label: "29 Oct · 20-day average" }
   - { value: "$332.37", label: "29 Oct · 50-day average" }
-  - { value: "+2.05%", label: "29 Oct · close vs. 20-day average" }
-  - { value: "+4.70%", label: "29 Oct · close vs. 50-day average" }
+  - { value: "+2.16%", label: "29 Oct · close vs. 20-day average" }
+  - { value: "+4.98%", label: "29 Oct · close vs. 50-day average" }
 ---
 
 **Project period:** Nov 2026 – Present
@@ -32,7 +32,7 @@ I used an 80/20 train–test split to evaluate the forecasting model and compare
 
 ## Key finding
 
-On 29 October, Apple closed at **$348.00**. That was **$7.00 (+2.05%) above its 20-day moving average** and **$15.63 (+4.70%) above its 50-day moving average**. The 20-day average was also higher than the 50-day average, placing the session’s close above both trend benchmarks.
+On 29 October, Apple closed at **$348.91**. That was **$7.37 (+2.16%) above its 20-day moving average** and **$16.54 (+4.98%) above its 50-day moving average**. The 20-day average was also higher than the 50-day average, placing the session’s close above both trend benchmarks.
 
 ## Trading volume
 

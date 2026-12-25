@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import Site from '../../layouts/Site.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
+import AppleCaseWorkspace from '../../components/AppleCaseWorkspace.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map(project => ({
@@ -49,12 +50,15 @@ const methodology = [
         <div class="tags">{tags.map(tag => <span>{tag}</span>)}</div>
       </header>
 
+      {isApple && <AppleCaseWorkspace />}
+
       {isApple ? (
         <section class="apple-overview" aria-labelledby="apple-finding">
           <div>
-            <p class="eyebrow">29 October snapshot</p>
-            <h2 id="apple-finding">Apple closed 4.70% above its 50-day average</h2>
+            <p class="eyebrow">Original project · 29 October snapshot</p>
+            <h2 id="apple-finding">Apple closed 4.98% above its 50-day average</h2>
             <p>{summary}</p>
+            <p>The original project screenshot is retained; the snapshot figures are recalculated from the historical dataset.</p>
           </div>
           {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
         </section>
@@ -110,6 +114,8 @@ const methodology = [
 </Site>
 
 <style>
+  .apple-case .case-header h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); max-width: 22ch; }
+
   .apple-overview {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
