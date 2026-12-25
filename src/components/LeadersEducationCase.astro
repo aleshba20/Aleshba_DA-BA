@@ -87,6 +87,8 @@ const evidence=[
         {evidence.map((item,i)=><button type="button" class="lec-evidence-tab" id={'lec-tab-'+item.id} role="tab" aria-controls={'lec-panel-'+item.id} aria-selected={i===0?'true':'false'} tabindex={i===0?0:-1} data-lec-tab={i}>
           <span class="lec-tab-index">{String(i+1).padStart(2,'0')}</span><div><strong>{item.title}</strong><small>{item.subtitle}</small></div><span class="lec-tab-arrow" aria-hidden="true">›</span>
         </button>)}
+        <a class="button" style="justify-content:center;margin-top:12px" href="https://aleshba20.github.io/Leaders-website/" target="_blank" rel="noopener noreferrer">View original website ↗</a>
+        <a class="button" style="justify-content:center" href="https://github.com/aleshba20/Leaders-website" target="_blank" rel="noopener noreferrer">View GitHub repository ↗</a>
         <div class="lec-evidence-nav-bottom"><span id="lec-evidence-count" aria-live="polite">1 of {evidence.length}</span><div><button type="button" data-lec-prev aria-label="Previous design decision" disabled>←</button><button type="button" data-lec-next aria-label="Next design decision">→</button></div></div>
       </div>
       <div class="lec-evidence-panels">
