@@ -69,6 +69,29 @@ const nav = [
         });
       }
 
+      // Reversible, staggered scroll reveals across all pages.
+      if (window.self === window.top && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const candidates = Array.from(document.querySelectorAll<HTMLElement>('#main h1, #main h2, #main h3, #main p, #main article, #main figure, #main .lec-evidence-tab, #main .actions, #main form, #main .metrics, #main .project-card'));
+        const targets = candidates.filter(el => !el.closest('[role="tabpanel"], [hidden], [aria-hidden="true"], svg, canvas') && !el.parentElement?.closest('article:not(.case-study):not(:has(section)), figure, form, .project-card, .metrics, .actions') && el.getBoundingClientRect().height > 0);
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            const el = entry.target as HTMLElement;
+            el.classList.toggle('portfolio-reveal-visible', entry.isIntersecting);
+          });
+        }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
+        const groups = new Map<Element, number>();
+        targets.forEach(el => {
+          const parent = el.parentElement;
+          const index = parent ? (groups.get(parent) || 0) : 0;
+          if (parent) groups.set(parent, index + 1);
+          el.style.setProperty('--portfolio-reveal-delay', Math.min(index, 4) * 90 + 'ms');
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('portfolio-reveal-visible');
+          el.classList.add('portfolio-reveal');
+          observer.observe(el);
+        });
+      }
+
       // Reflect current scroll position in both directions, including changes
       // to document height from filters, fonts and responsive layouts.
       const progressLine = document.querySelector<HTMLElement>('[data-scroll-progress]');
@@ -135,3 +158,10 @@ const nav = [
     </script>
   </body>
 </html>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio-reveal { opacity: 0; translate: 0 22px; transition: opacity 550ms ease, translate 650ms cubic-bezier(.22,.61,.36,1); }
+    .portfolio-reveal.portfolio-reveal-visible, .portfolio-reveal:focus-within, .portfolio-reveal:target { opacity: 1; translate: 0 0; transition-delay: var(--portfolio-reveal-delay, 0ms); }
+  }
+</style>
