@@ -1,17 +1,12 @@
 ---
 import history from '../data/apple-history.json';
+import trace from '../data/apple-requirements.json';
 import '../styles/apple-case-workspace.css';
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const requirements = [
-  { id: 'BR-01', requirement: 'Historical data access', acceptance: 'Display the historical records with dates and closing prices.', evidence: '1,464 source records', status: 'documented' },
-  { id: 'BR-02', requirement: 'Price trend analysis', acceptance: 'Calculate 20- and 50-session moving averages from closing prices.', evidence: 'Rolling averages calculated from source', status: 'documented' },
-  { id: 'BR-03', requirement: 'Date-range filtering', acceptance: 'Update price and volume charts for the same selected range.', evidence: 'Interactive dashboard', status: 'documented' },
-  { id: 'BR-04', requirement: 'Forecast evaluation', acceptance: 'Compare Random Forest with a naïve baseline on held-out data and report MAE.', evidence: 'Reported 80/20 model comparison', status: 'documented' },
-  { id: 'NFR-01', requirement: 'Data consistency validation', acceptance: 'Formally reconcile displayed values with source data and record acceptance results.', evidence: 'Formal validation not yet documented', status: 'pending' },
-];
+const { categories, requirements } = trace;
 const covered = requirements.filter(r => r.status === 'documented').length;
 const count = requirements.length;
-const percent = Math.round(covered / count * 100);
+const categoryCount = (id: string) => requirements.filter(r => r.category === id).length;
 const steps = [
   ['Historical records','OHLCV data'], ['Python / Pandas','Prepare and calculate'], ['MySQL','Structured storage'], ['FastAPI','Serve data'], ['React / Recharts','Visualise findings'],
 ];
@@ -20,7 +15,7 @@ const minDate = history.records[0][0];
 ---
 <section class="apple-workspace" id="apple-workspace" aria-label="Interactive Apple analytics and business analysis case study">
   <header class="aw-intro">
-    <div><p class="aw-eyebrow">Interactive case study</p><h2>From market data to <em>business intelligence.</em></h2><p>Explore the historical dataset, business requirements and forecast evaluation.</p></div>
+    <div><p class="aw-eyebrow">Interactive case study</p><h2>From market data to <em>business intelligence.</em></h2></div>
     <a class="aw-button aw-document" href={base + 'documents/Apple_Financial_Analytics_BRD.pdf'} download="Apple_Financial_Analytics_BRD.pdf">Download BRD <span aria-hidden="true">↓</span></a>
   </header>
   <div class="aw-tabs" role="tablist" aria-label="Case study views">
@@ -58,49 +53,41 @@ const minDate = history.records[0][0];
       <div class="aw-session-control"><label for="aw-session">Inspect a trading session</label><input type="range" id="aw-session" min="0" max="62" value="62" /><span id="aw-session-date">29 Oct 2026</span></div>
       <p class="aw-selected" id="aw-session-detail" aria-live="polite"></p>
     </section>
-    <div class="aw-insight-grid">
-      <article><h3>Key finding · 29 October</h3><p>The recorded close was 2.16% above the 20-day average and 4.98% above the 50-day average.</p></article>
-      <article><h3>Forecast evaluation</h3><p>Random Forest and naïve return MAE were reported as 3.14 and 3.142. No clear improvement was demonstrated; units require confirmation.</p></article>
-    </div>
-    <p class="aw-source">Data: <a href={history.source} target="_blank" rel="noopener noreferrer">original project dataset</a>. Not a live market feed. Moving averages use all preceding trading sessions, not just the visible range.</p>
+    <div class="aw-source-link"><a href={history.source} target="_blank" rel="noopener noreferrer">Source dataset ↗</a></div>
   </section>
   <section class="aw-panel" id="aw-panel-brd" role="tabpanel" aria-labelledby="aw-tab-brd" data-aw-panel="brd" hidden>
-    <div class="aw-toolbar"><div><h3>Business Requirements Document</h3><p class="aw-muted">Retrospective draft · Version 1.0 · For review</p></div><a class="aw-button" href={base + 'documents/Apple_Financial_Analytics_BRD.pdf'} download="Apple_Financial_Analytics_BRD.pdf">Download PDF ↓</a></div>
+    <div class="aw-toolbar"><div><h3>Business Requirements Document</h3><p class="aw-muted">Version 1.1</p></div><a class="aw-button" href={base + 'documents/Apple_Financial_Analytics_BRD.pdf'} download="Apple_Financial_Analytics_BRD.pdf">Download PDF ↓</a></div>
     <div class="aw-brd-grid">
       <article><h4>Business problem</h4><p>Raw historical market records are difficult to interpret without consolidated reporting, consistent trend measurements and an understandable comparison of forecasting methods.</p></article>
       <article><h4>Business objective</h4><p>Transform historical stock records into descriptive insights and assess whether a more complex forecasting model improves on a simple benchmark.</p></article>
-      <article><h4>Intended stakeholder · Financial analyst</h4><p>Compare historical price, volume and trend benchmarks within a selected period.</p></article>
-      <article><h4>Intended stakeholder · Business stakeholder</h4><p>Understand key findings and whether additional model complexity improves results.</p></article>
+      <article><h4>Financial analyst</h4><p>Compare historical price, volume and trend benchmarks within a selected period.</p></article>
+      <article><h4>Business stakeholder</h4><p>Understand key findings and whether additional model complexity improves results.</p></article>
     </div>
     <h3 class="aw-subhead">Scope definition</h3>
     <div class="aw-scope"><article><h4>In scope</h4><ul><li>1,464 historical stock records</li><li>Historical price, volume and filtering</li><li>20- and 50-session moving averages</li><li>Random Forest versus baseline comparison</li></ul></article>
     <article><h4>Out of scope</h4><ul><li>Automated trading or order execution</li><li>Personalised investment recommendations</li><li>Guaranteed future-price predictions</li><li>Live-feed service-level commitments</li></ul></article></div>
     <h3 class="aw-subhead">Data processing workflow</h3>
     <ol class="aw-flow">{steps.map(([name,desc])=><li><strong>{name}</strong><small>{desc}</small></li>)}</ol>
-    <h3 class="aw-subhead">Constraints and next steps</h3><p class="aw-muted">Historical data availability and consistency affect results. The forecast error units must be confirmed; walk-forward evaluation and formal acceptance testing are proposed next steps.</p>
-    <p class="aw-source">This BRD is a retrospective project case-study draft, not a client-approved specification or formal stakeholder sign-off.</p>
   </section>
   <section class="aw-panel" id="aw-panel-trace" role="tabpanel" aria-labelledby="aw-tab-trace" data-aw-panel="trace" hidden>
-    <div class="aw-toolbar"><div><h3>Requirements Traceability Matrix</h3><p class="aw-muted">Business requirements mapped to project evidence and proposed acceptance criteria.</p></div></div>
+    <div class="aw-toolbar"><div><h3>Requirements Traceability Matrix</h3></div></div>
     <div class="aw-trace-kpis">
       <div><span>Total requirements</span><strong>{count}</strong></div>
-      <div><span>Documented coverage</span><strong>{percent}%</strong></div>
-      <div><span>Pending formal validation</span><strong>{100-percent}%</strong></div>
+      <div><span>Documented</span><strong>{covered}/{count}</strong></div>
+      <div><span>Requirement categories</span><strong>{categories.length}</strong></div>
     </div>
     <div class="aw-coverage">
-      <div class="aw-pie-container"><canvas id="aw-pie" role="img" aria-label="Requirements coverage: 4 documented requirements (80 percent) and 1 proposed validation (20 percent). Use the category buttons to filter the matrix."></canvas></div>
-      <div class="aw-coverage-copy"><h3>Requirements coverage</h3><p class="aw-muted">Select a pie segment or category to filter the matrix.</p>
-        <button type="button" class="aw-filter" data-aw-filter="documented" aria-pressed="false"><span class="aw-pie-dot aw-pie-documented"></span><span>Documented project evidence</span><strong>{covered} · {percent}%</strong></button>
-        <button type="button" class="aw-filter" data-aw-filter="pending" aria-pressed="false"><span class="aw-pie-dot aw-pie-pending"></span><span>Validation proposed</span><strong>{count-covered} · {100-percent}%</strong></button>
+      <div class="aw-pie-container"><canvas id="aw-pie" role="img" aria-label="Requirements by category: 2 data access and quality, 2 analysis and forecasting, 1 dashboard interaction. Use the category buttons to filter the matrix."></canvas></div>
+      <div class="aw-coverage-copy"><h3>Requirements by category</h3><p class="aw-muted">Select a category to view its requirements.</p>
+        {categories.map(category => <button type="button" class="aw-filter" data-aw-filter={category.id} aria-pressed="false"><span class="aw-pie-dot" style={'background:' + category.color}></span><span>{category.name}</span><strong>{categoryCount(category.id)} {categoryCount(category.id) === 1 ? 'requirement' : 'requirements'}</strong></button>)}
         <button type="button" class="aw-button aw-reset" data-aw-filter="all" aria-pressed="true">Show all requirements</button>
       </div>
     </div>
     <p class="aw-muted aw-matrix-count" id="aw-matrix-count" role="status">Showing all 5 requirements</p>
     <div class="aw-table-wrap" tabindex="0" aria-label="Scrollable requirements traceability matrix">
-      <table class="aw-table"><thead><tr><th scope="col">ID</th><th scope="col">Business requirement</th><th scope="col">Proposed acceptance criteria</th><th scope="col">Project evidence</th><th scope="col">Status</th></tr></thead>
-      <tbody>{requirements.map(r=><tr data-aw-requirement={r.status}><th scope="row">{r.id}</th><td>{r.requirement}</td><td>{r.acceptance}</td><td>{r.evidence}</td><td><span class:list={['aw-status',r.status]}>{r.status==='documented'?'Documented':'Pending validation'}</span></td></tr>)}</tbody></table>
+      <table class="aw-table"><thead><tr><th scope="col">ID</th><th scope="col">Business requirement</th><th scope="col">Acceptance criteria</th><th scope="col">Project evidence</th><th scope="col">Status</th></tr></thead>
+      <tbody>{requirements.map(r=><tr data-aw-requirement={r.category}><th scope="row">{r.id}</th><td>{r.requirement}</td><td>{r.acceptance}</td><td>{r.evidence}</td><td><span class:list={['aw-status',r.status]}>{r.status==='documented'?'Documented':'Pending validation'}</span></td></tr>)}</tbody></table>
     </div>
-    <p class="aw-source">Coverage counts documented capabilities against the five draft requirements. It is not a pass rate, completed UAT or formal acceptance result.</p>
   </section>
 </section>
 <script>

@@ -1,0 +1,14 @@
+{
+  "categories": [
+    {"id": "data", "name": "Data access & quality", "color": "#ff9aad", "textColor": "#25141c"},
+    {"id": "analysis", "name": "Analysis & forecasting", "color": "#cf5478", "textColor": "#fff5f8"},
+    {"id": "dashboard", "name": "Dashboard interaction", "color": "#743049", "textColor": "#fff5f8"}
+  ],
+  "requirements": [
+    {"id": "BR-01", "category": "data", "requirement": "Historical data access", "acceptance": "Display historical records with dates and closing prices.", "evidence": "1,464 historical records", "status": "documented"},
+    {"id": "BR-02", "category": "analysis", "requirement": "Price trend analysis", "acceptance": "Calculate 20- and 50-session moving averages from closing prices.", "evidence": "Rolling averages calculated from source", "status": "documented"},
+    {"id": "BR-03", "category": "dashboard", "requirement": "Date-range filtering", "acceptance": "Update price and volume charts for the same selected range.", "evidence": "Interactive dashboard; date controls tested", "status": "documented"},
+    {"id": "BR-04", "category": "analysis", "requirement": "Forecast evaluation", "acceptance": "Compare Random Forest with a naïve baseline on held-out data and report MAE.", "evidence": "Reported return MAE comparison", "status": "documented"},
+    {"id": "NFR-01", "category": "data", "requirement": "Data consistency validation", "acceptance": "Reconcile historical dates, close and volume with the source; verify rolling averages and date filtering.", "evidence": "1,464/1,464 records reconciled; unique dates and benchmark calculations checked", "status": "documented"}
+  ]
+}

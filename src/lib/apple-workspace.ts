@@ -1,6 +1,7 @@
 import Chart from 'chart.js/auto';
 import type { ChartOptions, Plugin } from 'chart.js';
 import history from '../data/apple-history.json';
+import trace from '../data/apple-requirements.json';
 
 const usd = (value: number | null) => value === null ? '—' : new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 const signed = (value: number) => (value >= 0 ? '+' : '−') + Math.abs(value).toFixed(2) + '%';
@@ -138,21 +139,39 @@ export function initializeAppleWorkspace() {
     matrixRows.forEach(row => { row.hidden = selectedFilter !== 'all' && row.dataset.awRequirement !== selectedFilter; if (!row.hidden) shown++; });
     filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.awFilter === selectedFilter)));
     text('aw-matrix-count', selectedFilter === 'all' ? 'Showing all ' + shown + ' requirements' : 'Showing ' + shown + ' of ' + matrixRows.length + ' requirements');
-    if (pie) { pie.data.datasets[0].offset = selectedFilter === 'documented' ? [8, 0] : selectedFilter === 'pending' ? [0, 8] : 0; pie.update('none'); }
+    if (pie) { pie.data.datasets[0].offset = trace.categories.map(category => selectedFilter === category.id ? 10 : 0); pie.update('none'); }
   }
   filters.forEach(button => button.addEventListener('click', () => setFilter(button.dataset.awFilter!)));
   function makePie() {
     if (pie) { pie.resize(); return; }
-    const counts = ['documented', 'pending'].map(category => matrixRows.filter(row => row.dataset.awRequirement === category).length);
+    const counts = trace.categories.map(category => matrixRows.filter(row => row.dataset.awRequirement === category.id).length);
+    const categoryLabels: Plugin<'pie'> = {
+      id: 'apple-category-counts',
+      afterDatasetsDraw(chart) {
+        const ctx = chart.ctx;
+        ctx.save();
+        chart.getDatasetMeta(0).data.forEach((element, index) => {
+          const position = element.tooltipPosition(true);
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = trace.categories[index].textColor;
+          ctx.font = '600 25px "Geist Variable", system-ui, sans-serif';
+          ctx.fillText(String(counts[index]), position.x, position.y - 5);
+          ctx.font = '500 10px "Geist Variable", system-ui, sans-serif';
+          ctx.fillText(counts[index] === 1 ? 'requirement' : 'requirements', position.x, position.y + 15);
+        });
+        ctx.restore();
+      },
+    };
     pie = new Chart(get<HTMLCanvasElement>('aw-pie'), {
       type: 'pie',
-      data: { labels: ['Documented project evidence', 'Validation proposed'], datasets: [{ data: counts, backgroundColor: ['#ff91a7', '#943b55'], borderColor: '#171419', borderWidth: 3, hoverOffset: 7 }] },
+      data: { labels: trace.categories.map(category => category.name), datasets: [{ data: counts, backgroundColor: trace.categories.map(category => category.color), borderColor: '#171419', borderWidth: 3, hoverOffset: 7, offset: trace.categories.map(category => selectedFilter === category.id ? 10 : 0) }] },
       options: {
         responsive: true, maintainAspectRatio: false, animation: false,
-        plugins: { legend: { display: false }, tooltip: { ...common.plugins.tooltip, callbacks: { label: (item) => item.label + ': ' + item.raw + ' (' + Math.round(Number(item.raw) / matrixRows.length * 100) + '%)' } } },
-        onClick: (_event, elements) => { if (elements.length) setFilter(elements[0].index === 0 ? 'documented' : 'pending'); },
+        plugins: { legend: { display: false }, tooltip: { ...common.plugins.tooltip, callbacks: { label: (item) => item.raw + (Number(item.raw) === 1 ? ' requirement' : ' requirements') } } },
+        onClick: (_event, elements) => { if (elements.length) setFilter(trace.categories[elements[0].index].id); },
         onHover: (_event, elements, chart) => { chart.canvas.style.cursor = elements.length ? 'pointer' : 'default'; },
       },
+      plugins: [categoryLabels],
     });
   }
   function showTab(tab: HTMLButtonElement, focus = false) {

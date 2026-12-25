@@ -1,0 +1,148 @@
+---
+import history from '../data/apple-history.json';
+const rows = history.records;
+const i = rows.findIndex(r => r[0] === '2026-10-29');
+const close = Number(rows[i][1]);
+const avg = (n: number, column: number) => rows.slice(i - n + 1, i + 1).reduce((total, row) => total + Number(row[column]), 0) / n;
+const ma20 = avg(20, 1), ma50 = avg(50, 1);
+const volume = Number(rows[i][2]), volumeAvg = avg(20, 2);
+const difference = (a: number, b: number) => (a / b - 1) * 100;
+const price = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+const signed = (n: number) => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2) + '%';
+const trends = [
+  { name: 'Closing price', value: close, color: '#ff9aad' },
+  { name: '20-day moving average', value: ma20, color: '#cf5478' },
+  { name: '50-day moving average', value: ma50, color: '#a65573' },
+];
+const contributions = [
+  { title: 'Data preparation', tool: 'Python · Pandas · MySQL', description: 'Cleaned and organised historical stock records and calculated rolling measures for analysis.' },
+  { title: 'Exploratory analysis', tool: 'Python · SQL', description: 'Compared market trends, trading volumes and historical price behaviour.' },
+  { title: 'Model evaluation', tool: 'scikit-learn', description: 'Compared a Random Forest return forecast with a naïve baseline and assessed the error.' },
+  { title: 'Data storytelling', tool: 'FastAPI · React · Recharts', description: 'Turned financial data into a filterable dashboard for communicating insights.' },
+];
+const future = [
+  { title: 'Volume benchmarking', detail: 'Extend the rolling volume benchmark across the interactive dashboard and annotate unusual trading sessions.' },
+  { title: 'Risk analysis', detail: 'Measure historical volatility and drawdown.' },
+  { title: 'Forecast validation', detail: 'Confirm error units and test across successive time windows.' },
+  { title: 'Automated reporting', detail: 'Schedule market data refreshes and reporting.' },
+];
+---
+<section class="ac-insights" aria-labelledby="ac-findings">
+  <header class="ac-section-head" data-ac-reveal>
+    <p class="eyebrow">Analytical findings</p>
+    <h2 id="ac-findings">What the data <em>reveals.</em></h2>
+    <span class="ac-date">29 October 2026</span>
+  </header>
+  <div class="ac-finding-grid">
+    <article class="ac-card ac-trend" data-ac-reveal>
+      <div class="ac-card-head"><h3>Price against trend benchmarks</h3><span>USD</span></div>
+      <div class="ac-bars" aria-label="Closing price and two moving averages, compared on the same scale">
+        {trends.map(t => <div class="ac-bar-item"><div><span>{t.name}</span><strong>{price(t.value)}</strong></div><div class="ac-track"><span style={'--bar-width:'+(t.value/360*100)+'%;--bar-color:'+t.color}></span></div></div>)}
+      </div>
+      <div class="ac-gap-grid">
+        <div><strong>{signed(difference(close, ma20))}</strong><span>vs. 20-day MA</span></div>
+        <div><strong>{signed(difference(close, ma50))}</strong><span>vs. 50-day MA</span></div>
+      </div>
+      <p class="ac-finding">The close was above both moving averages, indicating positive historical price momentum for this session.</p>
+    </article>
+    <article class="ac-card ac-volume" data-ac-reveal>
+      <div class="ac-card-head"><h3>Volume context</h3><span>Shares traded</span></div>
+      <strong class="ac-hero-number">{(volume / 1e6).toFixed(2)}<small>M</small></strong>
+      <div class="ac-bars">
+        {[{ name: 'Session volume', value: volume, color: '#ff9aad' }, { name: '20-day average', value: volumeAvg, color: '#a65573' }].map(t => <div class="ac-bar-item"><div><span>{t.name}</span><strong>{(t.value/1e6).toFixed(2)}M</strong></div><div class="ac-track"><span style={'--bar-width:'+(t.value/Math.max(volume,volumeAvg)*100)+'%;--bar-color:'+t.color}></span></div></div>)}
+      </div>
+      <p class="ac-finding"><b>{signed(difference(volume, volumeAvg))}</b> relative to the 20-session average. {volume < volumeAvg ? 'The price close was above its trend benchmarks despite below-average trading volume.' : 'The above-trend close coincided with above-average trading volume.'}</p>
+    </article>
+  </div>
+</section>
+<section class="ac-insights" aria-labelledby="ac-model">
+  <header class="ac-section-head" data-ac-reveal><p class="eyebrow">Model evaluation</p><h2 id="ac-model">When simpler <em>works just as well.</em></h2></header>
+  <div class="ac-card ac-model-card" data-ac-reveal>
+    <div class="ac-model-comparison">
+      <div class="ac-model">
+        <span>Random Forest</span><strong>3.14</strong><small>Reported return MAE</small><div class="ac-track"><span style="--bar-width:98.125%;--bar-color:#ff9aad"></span></div>
+      </div>
+      <div class="ac-model">
+        <span>Naïve baseline</span><strong>3.142</strong><small>Reported return MAE</small><div class="ac-track"><span style="--bar-width:98.1875%;--bar-color:#a65573"></span></div>
+      </div>
+    </div>
+    <aside class="ac-model-decision"><p class="eyebrow">Analytical decision</p><h3>No clear advantage</h3><p>The reported errors are nearly identical. Additional model complexity did not show a meaningful improvement over the simple benchmark.</p><p class="ac-model-note">Next test: confirm error units and evaluate using walk-forward validation.</p></aside>
+  </div>
+</section>
+<section class="ac-insights" aria-labelledby="ac-contributions">
+  <header class="ac-section-head" data-ac-reveal><p class="eyebrow">My contributions</p><h2 id="ac-contributions">From raw records <em>to insights.</em></h2></header>
+  <div class="ac-contribution-grid">
+    {contributions.map((item) => <article class="ac-card ac-contribution" data-ac-reveal><h3>{item.title}</h3><p>{item.description}</p><span>{item.tool}</span></article>)}
+  </div>
+</section>
+<section class="ac-insights" aria-labelledby="ac-roadmap">
+  <header class="ac-section-head" data-ac-reveal><p class="eyebrow">Future recommendations</p><h2 id="ac-roadmap">What I would <em>improve next.</em></h2></header>
+  <ol class="ac-roadmap">
+    {future.map((item) => <li data-ac-reveal><div class="ac-node"></div><div><h3>{item.title}</h3><p>{item.detail}</p></div></li>)}
+  </ol>
+</section>
+<style>
+  .ac-insights{margin:clamp(42px,7vw,90px) 0;min-width:0}
+  .ac-section-head{position:relative;margin-bottom:20px}
+  .ac-section-head .eyebrow{color:#bc9da8;margin-bottom:5px}
+  .ac-section-head h2{font-size:clamp(2rem,4.6vw,3.7rem);line-height:1.05;font-weight:630;letter-spacing:-.052em;max-width:24ch}
+  .ac-section-head h2 em{color:#ff9aa3;letter-spacing:-.02em}
+  .ac-date{display:block;font-size:.76rem;color:var(--muted);margin-top:8px}
+  .ac-finding-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+  .ac-card{min-width:0;border:1px solid #5a3442;background:linear-gradient(135deg,#241a22,#151519 70%);padding:clamp(17px,2.7vw,29px);border-radius:17px}
+  .ac-card h3{font-weight:650;font-size:1.02rem;line-height:1.4}
+  .ac-card-head{display:flex;gap:10px;align-items:baseline;justify-content:space-between;margin-bottom:21px}
+  .ac-card-head>span{font-size:.73rem;color:var(--muted);white-space:nowrap}
+  .ac-bars{display:grid;gap:15px}
+  .ac-bar-item>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.8rem;margin-bottom:6px;color:#d6c5cf}
+  .ac-bar-item strong{color:#ffb5c7;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ac-track{height:9px;border-radius:20px;background:#5333464a;overflow:hidden}
+  .ac-track>span{display:block;width:var(--bar-width);height:100%;background:var(--bar-color);border-radius:20px;transform-origin:left}
+  .ac-gap-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 13px;gap:10px}
+  .ac-gap-grid>div{border-left:2px solid #df7894;padding:2px 12px}
+  .ac-gap-grid strong{display:block;font-size:clamp(1.45rem,3vw,2rem);font-weight:660;letter-spacing:-.05em;color:#ff9aad}
+  .ac-gap-grid span{color:var(--muted);font-size:.76rem}
+  .ac-finding{font-size:.86rem;color:#c9bdc6;line-height:1.65;margin-top:16px;border-top:1px solid #49343e;padding-top:13px}
+  .ac-finding b{color:#ffb8c9}
+  .ac-hero-number{display:block;font-size:clamp(2.4rem,5.5vw,4.5rem);line-height:1.02;letter-spacing:-.07em;font-weight:650;color:#ffc0cd;margin-bottom:25px}
+  .ac-hero-number small{font-size:.48em;margin-left:2px}
+  .ac-model-card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:27px;align-items:stretch}
+  .ac-model-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;align-items:stretch}
+  .ac-model{border:1px solid #4b3540;background:#17151a;padding:17px;border-radius:12px;display:flex;flex-direction:column;gap:6px}
+  .ac-model>span{font-size:.88rem;color:#e3cad5;font-weight:600}
+  .ac-model strong{font-size:clamp(1.8rem,4vw,3.1rem);font-weight:650;color:#ffb5c7;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+  .ac-model small{color:var(--muted);font-size:.71rem}
+  .ac-model .ac-track{margin-top:auto}
+  .ac-model-decision{border-left:2px solid #d45d7d;padding-left:23px;align-self:center}
+  .ac-model-decision .eyebrow{color:#eaa5b8}
+  .ac-model-decision h3{font-size:1.3rem;color:#ffb4c5;margin:4px 0 6px}
+  .ac-model-decision p:not(.eyebrow){font-size:.86rem;color:#c9bdc6;line-height:1.6}
+  .ac-model-decision p.ac-model-note{margin-top:9px;font-size:.76rem;color:var(--muted)}
+  .ac-contribution-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .ac-contribution{transition:background .2s,border-color .2s}
+  .ac-contribution:hover{border-color:#e57591;background:#292027}
+  .ac-contribution h3{color:#ffc2cf;margin-bottom:6px}
+  .ac-contribution p{color:#c9bdc6;font-size:.88rem;line-height:1.6}
+  .ac-contribution>span{color:#e6a0b3;font-size:.73rem;display:block;margin-top:14px}
+  .ac-roadmap{padding:0 0 0 9px;margin:0;list-style:none;display:grid;gap:0;position:relative}
+  .ac-roadmap::before{content:'';position:absolute;left:15px;top:21px;bottom:30px;width:2px;background:linear-gradient(#fe8199,#a73557)}
+  .ac-roadmap li{position:relative;display:grid;grid-template-columns:16px 1fr;gap:20px;align-items:start;padding:13px 0}
+  .ac-node{position:relative;border:2px solid #ff8fa6;background:#281a22;width:14px;height:14px;border-radius:50%;margin-top:6px;box-shadow:0 0 0 4px #37232e}
+  .ac-roadmap li>div:last-child{border:1px solid #49313d;background:#17151a;border-radius:11px;padding:15px 19px;margin-top:-6px}
+  .ac-roadmap h3{font-weight:640;font-size:1.02rem;color:#ffc2cf;margin-bottom:4px}
+  .ac-roadmap p{color:var(--muted);font-size:.86rem;line-height:1.55}
+  @media(max-width:740px){.ac-finding-grid,.ac-model-card{grid-template-columns:1fr}.ac-model-decision{padding-left:15px}.ac-card-head{margin-bottom:15px}}
+  @media(max-width:440px){.ac-contribution-grid{grid-template-columns:1fr}.ac-model{padding:12px}.ac-card-head>span{font-size:.66rem}.ac-model strong{font-size:2rem}.ac-gap-grid>div{padding-left:8px}}
+</style>
+<script>
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const card = entry.target as HTMLElement;
+      card.animate([{opacity:.3,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.22,.7,.25,1)'});
+      card.querySelectorAll('.ac-track>span').forEach(bar => bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:770,easing:'cubic-bezier(.22,.7,.25,1)'}));
+    }), { threshold: .15 });
+    document.querySelectorAll('[data-ac-reveal]').forEach(el=>observer.observe(el));
+  }
+</script>

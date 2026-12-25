@@ -4,6 +4,7 @@ import Site from '../../layouts/Site.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import ProjectGallery from '../../components/ProjectGallery.astro';
 import AppleCaseWorkspace from '../../components/AppleCaseWorkspace.astro';
+import AppleCaseInsights from '../../components/AppleCaseInsights.astro';
 
 export async function getStaticPaths() {
   return (await getCollection('projects')).map(project => ({
@@ -23,20 +24,7 @@ const gallerySlides = [
   ...project.data.gallery,
 ];
 
-const methodology = [
-  {
-    title: 'Prepare the data',
-    detail: 'I processed the daily records in Pandas and stored them in MySQL so prices and trading volume could be queried by date.',
-  },
-  {
-    title: 'Compare price and volume',
-    detail: 'I used 20- and 50-session moving averages to put the closing price in context and displayed trading volume over the same period.',
-  },
-  {
-    title: 'Test the forecast',
-    detail: 'I used an 80/20 train–test split and compared the Random Forest’s return forecast error with a naïve baseline.',
-  },
-];
+
 ---
 
 <Site title={title + ' | Aleshba Riaz Ali'} description={summary}>
@@ -50,271 +38,54 @@ const methodology = [
         <div class="tags">{tags.map(tag => <span>{tag}</span>)}</div>
       </header>
 
-      {isApple && <AppleCaseWorkspace />}
-
       {isApple ? (
-        <section class="apple-overview" aria-labelledby="apple-finding">
-          <div>
-            <p class="eyebrow">Original project · 29 October snapshot</p>
-            <h2 id="apple-finding">Apple closed 4.98% above its 50-day average</h2>
-            <p>{summary}</p>
-            <p>The original project screenshot is retained; the snapshot figures are recalculated from the historical dataset.</p>
-          </div>
-          {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
-        </section>
-      ) : gallerySlides.length > 0 ? (
-        <ProjectGallery slides={gallerySlides} />
+        <>
+          <AppleCaseWorkspace />
+          <AppleCaseInsights />
+          <section class="apple-overview" aria-labelledby="apple-build">
+            <div>
+              <p class="eyebrow">Original project</p>
+              <h2 id="apple-build">Explore the <em>original build.</em></h2>
+              <div class="actions">
+                {live && <a class="button primary" href={live}>Open live project ↗</a>}
+                <a class="button" href={source || 'https://github.com/aleshba20/aleshba-equity-analytics'}>View source ↗</a>
+              </div>
+            </div>
+            {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
+          </section>
+          <div class="apple-back"><a class="read-link" href={projectsLink}>← All projects</a></div>
+        </>
       ) : (
-        <ProjectVisual project={project.data} />
-      )}
-
-      {metrics.length > 0 && (
-        <div class:list={{ 'apple-section': isApple }}>
-          {isApple && <h2>Key metrics</h2>}
-          <dl class="metrics case-metrics">
-            {metrics.map(metric => (
-              <div>
-                <dt>{metric.label}</dt>
-                <dd class:list={{ 'metric-gap': isApple && metric.value.startsWith('+') }}>
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      )}
-
-      {isApple && (
-        <section class="apple-section" aria-labelledby="apple-methodology">
-          <h2 id="apple-methodology">Methodology</h2>
-          <div class="apple-methods">
-            {methodology.map(({ title, detail }) => (
-              <div>
-                <h3>{title}</h3>
-                <p>{detail}</p>
-              </div>
-            ))}
+        <>
+          {gallerySlides.length > 0 ? <ProjectGallery slides={gallerySlides} /> : <ProjectVisual project={project.data} />}
+          {metrics.length > 0 && (
+            <dl class="metrics case-metrics">
+              {metrics.map(metric => <div><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}
+            </dl>
+          )}
+          <div class="case-body">
+            <p class="case-summary">{summary}</p>
+            <Content />
+            {(live || source) && <div class="actions">
+              {live && <a class="button primary" href={live}>Open live project ↗</a>}
+              {source && <a class="button" href={source}>View source ↗</a>}
+            </div>}
+            <a class="read-link" href={projectsLink}>← All projects</a>
           </div>
-        </section>
+        </>
       )}
-
-      <div class="case-body">
-        {!isApple && <p class="case-summary">{summary}</p>}
-        <Content />
-        {(live || source) && (
-          <div class="actions">
-            {live && <a class="button primary" href={live}>Open live project ↗</a>}
-            {source && <a class="button" href={source}>View source ↗</a>}
-          </div>
-        )}
-        <a class="read-link" href={projectsLink}>← All projects</a>
-      </div>
     </article>
   </div>
 </Site>
 
 <style>
   .apple-case .case-header h1 { font-size: clamp(2.5rem, 5.6vw, 4.6rem); max-width: 22ch; }
-
-  .apple-overview {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-    align-items: center;
-    gap: clamp(20px, 4vw, 44px);
-    padding: clamp(20px, 4vw, 36px);
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    background: linear-gradient(135deg, #2a1b23, var(--panel) 65%);
-  }
-
-  .apple-overview h2 {
-    margin: 8px 0 12px;
-    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
-    font-weight: 650;
-    line-height: 1.12;
-  }
-
-  .apple-overview p:not(.eyebrow),
-  .apple-methods p {
-    color: var(--muted);
-  }
-
-  .apple-overview :global(.project-image) {
-    border: 1px solid var(--line);
-    border-radius: 14px;
-  }
-
-  .apple-section {
-    margin-top: clamp(32px, 5vw, 56px);
-  }
-
-  .apple-section h2 {
-    margin-bottom: 16px;
-    font-size: clamp(1.4rem, 2.6vw, 2rem);
-    font-weight: 650;
-  }
-
-  .apple-case .case-metrics,
-  .apple-methods {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-
-  .apple-case .case-metrics {
-    margin: 0;
-    padding: 0;
-    border: 0;
-  }
-
-  .apple-case .case-metrics > div,
-  .apple-methods > div {
-    padding: clamp(14px, 2.5vw, 24px);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    background: var(--panel);
-  }
-
-  .apple-case .case-metrics dd {
-    font-size: clamp(1.35rem, 3vw, 2.1rem);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .apple-case .case-metrics dt {
-    margin-top: 4px;
-    font-size: 0.8rem;
-    letter-spacing: 0.02em;
-  }
-
-  .metric-gap {
-    color: #ff9aa3;
-  }
-
-  .apple-methods h3 {
-    margin-bottom: 6px;
-    font-size: 1.1rem;
-    font-weight: 650;
-  }
-
-  .apple-case .case-body {
-    max-width: 900px;
-  }
-
-    @media (max-width: 760px) {
-    .apple-overview,
-    .apple-methods {
-      grid-template-columns: 1fr;
-    }
-
-    .apple-case .case-metrics {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .apple-case .case-metrics > div,
-  .apple-case .apple-methods > div {
-    border-color: #c7364c;
-  }
-
-  .apple-case .apple-section h2,
-  .apple-case .case-body :global(h2),
-  .apple-case .case-metrics dt,
-  .apple-case .apple-methods h3 {
-    color: #ff7b8a;
-  }
-
-  @media (hover: hover) {
-    .apple-case .case-metrics > div:hover,
-    .apple-case .apple-methods > div:hover {
-      border-color: #ff6379;
-      box-shadow: 0 0 20px #ff354d55;
-    }
-  }
-
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .apple-case .case-metrics > div,
-    .apple-case .apple-methods > div {
-      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
-    }
-
-    .apple-case .case-metrics > div:hover,
-    .apple-case .apple-methods > div:hover {
-      transform: translateY(-4px);
-    }
-  }
-</style>
-
-<script>
-  const cards = document.querySelectorAll(
-    '.apple-case .case-metrics > div, .apple-case .apple-methods > div'
-  );
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (cards.length && !reduceMotion.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-
-        observer.unobserve(entry.target);
-        entry.target.animate(
-          [
-            { opacity: 0.35, translate: '0 14px' },
-            { opacity: 1, translate: '0 0' },
-          ],
-          { duration: 450, easing: 'ease-out' }
-        );
-      }
-    }, { threshold: 0.2 });
-
-    cards.forEach((card) => observer.observe(card));
-  }
-  </script>
-  <style>
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .apple-case .case-metrics > div {
-      position: relative;
-      overflow: hidden;
-      transition: transform 280ms cubic-bezier(.2, .8, .2, 1),
-        border-color 200ms ease, box-shadow 280ms ease;
-    }
-
-    .apple-case .case-metrics > div::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(110deg, transparent 30%, #ff637930 50%, transparent 70%);
-      transform: translateX(-100%);
-    }
-
-    .apple-case .case-metrics > div:hover {
-      transform: translateY(-7px);
-      border-color: #ff6379;
-      box-shadow: 0 14px 32px #c7364c40;
-    }
-
-    .apple-case .case-metrics > div:hover::after {
-      animation: apple-metric-sweep 550ms ease-out both;
-    }
-
-    .apple-case .case-metrics dd {
-      transform-origin: left center;
-    }
-
-    .apple-case .case-metrics > div:hover dd {
-      color: #ff8b9b;
-      animation: apple-metric-bounce 460ms cubic-bezier(.2, .7, .25, 1) both;
-    }
-
-    @keyframes apple-metric-bounce {
-      0% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-5px) scale(1.16); }
-      70% { transform: translateY(1px) scale(1.04); }
-      100% { transform: translateY(0) scale(1.08); }
-    }
-
-    @keyframes apple-metric-sweep {
-      to { transform: translateX(100%); }
-    }
-  }
+  .apple-overview { display:grid; grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr); gap:clamp(18px,4vw,36px); align-items:center; border:1px solid #533742; border-radius:20px; padding:clamp(18px,3.3vw,30px); background:linear-gradient(135deg,#251b22,#151519 70%); }
+  .apple-overview h2 { font-size:clamp(1.7rem,3.4vw,2.7rem); line-height:1.08; letter-spacing:-.04em; margin-top:7px; font-weight:630; }
+  .apple-overview h2 em {color:#ff9aa3}
+  .apple-overview .actions {margin-top:18px}
+  .apple-overview :global(.gallery-image) {max-height:280px}
+  .apple-overview :global(.gallery-caption) {padding-bottom:0}
+  .apple-back {margin-top:28px}
+  @media(max-width:720px){.apple-overview{grid-template-columns:1fr}}
 </style>
