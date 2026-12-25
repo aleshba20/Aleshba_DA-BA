@@ -4,10 +4,24 @@ interface Props { live?: string; image?: string; }
 const {live='https://leadersedu.qa/',image='images/leaders-education-centre.webp'}=Astro.props;
 const base=import.meta.env.BASE_URL.replace(/\/?$/,'/');
 const evidence=[
-  {id:'programmes',title:'Programme communication',subtitle:'Clarify what learners will gain',file:'programmes.webp',alt:'Leaders Communication programme section and Marketing Mavericks heading',width:1891,height:841,need:'Parents and prospective learners need to understand a programme before making an enquiry.',decision:'I communicated the course portfolio and translated programme offerings into clear, outcome-focused content and navigation.',visible:'Leaders Communication content, learning outcomes and programme navigation.'},
-  {id:'events',title:'Trust & credibility',subtitle:'Show the learning experience',file:'events.webp',alt:'Leaders Education Centre events gallery with photographs of students and staff',width:1890,height:722,need:'Families need to see the centre as an active educational institution, not just a list of courses.',decision:'I shaped the digital identity around the centre’s programmes and activities, giving institutional content a place in the website strategy.',visible:'Events gallery showcasing educational activities and learner experiences.'},
-  {id:'enquiries',title:'Enquiry journey',subtitle:'Make the next step clear',file:'enquiries.webp',alt:'Website contact form with name, email, phone and message fields, alongside a WhatsApp contact option',width:1902,height:740,need:'Interested parents and learners need an easy way to ask about courses.',decision:'I designed an enquiry-focused website structure and used PHP in the original implementation to support contact-form functionality.',visible:'Contact form and a visible WhatsApp assistance option.'},
-  {id:'location',title:'Local accessibility',subtitle:'Help families find the centre',file:'location.webp',alt:'Embedded location map showing Leaders Education Centre in Doha',width:1692,height:722,need:'Qatar-based families need practical information about where the centre is located.',decision:'I made contact and location information part of the website’s information architecture so visitors could find the centre as well as its programmes.',visible:'Embedded location map and direct contact access.'},
+  {id:'programmes',title:'Programme communication',subtitle:'Clarify what learners will gain',need:'Parents and prospective learners need to understand a programme before making an enquiry.',decision:'I communicated the course portfolio and translated programme offerings into clear, outcome-focused content and navigation.',images:[
+    {label:'Leaders Communication',file:'programmes.webp',alt:'Leaders Communication programme section and Marketing Mavericks heading',width:1891,height:841,visible:'Leaders Communication content, learning outcomes and programme navigation.'},
+    {label:'IELTS Academic',file:'ielts-academic.webp',alt:'IELTS Academic preparation programme section describing listening, reading, writing and speaking',width:1896,height:722,visible:'IELTS Academic preparation content highlighting the four test components, mock tests and feedback.'},
+    {label:'IB Curriculum',file:'ib-curriculum.webp',alt:'IB Curriculum tuition programme section describing PYP, MYP and DP levels',width:1902,height:752,visible:'IB curriculum support content explaining the three educational levels, subjects and assessment preparation.'},
+  ]},
+  {id:'identity',title:'Institutional identity',subtitle:'Communicate the centre’s mission',need:'Families need to understand the centre’s purpose, teaching approach and educational environment.',decision:'I translated management’s vision into an institutional identity and content structure, communicating the centre’s mission, values and educational offering.',images:[
+    {label:'Our Story',file:'our-story.webp',alt:'Leaders Education Centre Our Story section explaining the mission and educational approach',width:1892,height:857,visible:'Our Story section explaining the centre’s purpose, mission and commitment to academic and personal growth.'},
+    {label:'Who We Are',file:'who-we-are.webp',alt:'Who We Are section showing academic growth, qualified teachers, Doha location and a safe learning environment',width:1907,height:872,visible:'Who We Are section presenting the centre’s educational approach and key strengths.'},
+  ]},
+  {id:'events',title:'Trust & credibility',subtitle:'Show the learning experience',need:'Families need to see the centre as an active educational institution, not just a list of courses.',decision:'I shaped the digital identity around the centre’s programmes and activities, giving institutional content a place in the website strategy.',images:[
+    {label:'Events gallery',file:'events.webp',alt:'Leaders Education Centre events gallery with photographs of students and staff',width:1890,height:722,visible:'Events gallery showcasing educational activities and learner experiences.'},
+  ]},
+  {id:'enquiries',title:'Enquiry journey',subtitle:'Make the next step clear',need:'Interested parents and learners need an easy way to ask about courses.',decision:'I designed an enquiry-focused website structure and used PHP in the original implementation to support contact-form functionality.',images:[
+    {label:'Contact form',file:'enquiries.webp',alt:'Website contact form with name, email, phone and message fields, alongside a WhatsApp contact option',width:1902,height:740,visible:'Contact form and a visible WhatsApp assistance option.'},
+  ]},
+  {id:'location',title:'Local accessibility',subtitle:'Help families find the centre',need:'Qatar-based families need practical information about where the centre is located.',decision:'I made contact and location information part of the website’s information architecture so visitors could find the centre as well as its programmes.',images:[
+    {label:'Location map',file:'location.webp',alt:'Embedded location map showing Leaders Education Centre in Doha',width:1692,height:722,visible:'Embedded location map and direct contact access.'},
+  ]},
 ];
 ---
 
@@ -77,11 +91,14 @@ const evidence=[
       </div>
       <div class="lec-evidence-panels">
         {evidence.map((item,i)=><section class="lec-evidence-panel" id={'lec-panel-'+item.id} role="tabpanel" aria-labelledby={'lec-tab-'+item.id} data-lec-panel={i} hidden={i!==0}>
-          <figure class="lec-evidence-image">
-            <div class="lec-image-bar"><span><i aria-hidden="true"></i> {item.title} · project screenshot</span><a href={base+'images/lec/'+item.file} target="_blank" rel="noopener noreferrer">Enlarge</a></div>
-            <img src={base+'images/lec/'+item.file} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
-            <figcaption>{item.visible}</figcaption>
-          </figure>
+          {item.images.length>1 && <div class="lec-screenshot-switch" role="group" aria-label={item.title+' screenshots'}>
+            {item.images.map((shot,j)=><button type="button" data-lec-shot-select={j} aria-controls={'lec-shot-'+item.id+'-'+j} aria-pressed={j===0?'true':'false'}>{shot.label}</button>)}
+          </div>}
+          {item.images.map((shot,j)=><figure class="lec-evidence-image" id={'lec-shot-'+item.id+'-'+j} data-lec-shot={j} hidden={j!==0}>
+            <div class="lec-image-bar"><span><i aria-hidden="true"></i> {shot.label} · project screenshot</span><a href={base+'images/lec/'+shot.file} target="_blank" rel="noopener noreferrer">Enlarge</a></div>
+            <img src={base+'images/lec/'+shot.file} alt={shot.alt} width={shot.width} height={shot.height} loading="lazy" />
+            <figcaption>{shot.visible}</figcaption>
+          </figure>)}
           <div class="lec-evidence-analysis">
             <div><span>Business need</span><p>{item.need}</p></div>
             <div><span>My design &amp; analysis contribution</span><p>{item.decision}</p></div>
@@ -146,6 +163,19 @@ if(root){
     const next=explorer.querySelector<HTMLButtonElement>('[data-lec-next]')!;
     const count=explorer.querySelector<HTMLElement>('#lec-evidence-count')!;
     let active=0;
+    panels.forEach(panel=>{
+      const selectors=[...panel.querySelectorAll<HTMLButtonElement>('[data-lec-shot-select]')];
+      const shots=[...panel.querySelectorAll<HTMLElement>('[data-lec-shot]')];
+      selectors.forEach((button,index)=>button.addEventListener('click',()=>{
+        if(button.getAttribute('aria-pressed')==='true')return;
+        selectors.forEach((control,i)=>control.setAttribute('aria-pressed',String(i===index)));
+        shots.forEach((shot,i)=>shot.hidden=i!==index);
+        if(!reduced&&typeof shots[index].animate==='function'){
+          shots[index].getAnimations().forEach(a=>a.cancel());
+          shots[index].animate([{opacity:.4},{opacity:1}],{duration:200,easing:'ease-out'});
+        }
+      }));
+    });
     function select(index:number,focus=false){
       if(index<0||index>=tabs.length)return;
       if(index===active){if(focus)tabs[index].focus();return;}
